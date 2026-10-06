@@ -49,7 +49,7 @@ Edits to `content/site.json` reload live, including new top-level keys (the buil
 
 ### Content (`content/site.json`)
 - **hero**: `slides` is a list of `{ "image", "alt", "motion" }` entries that crossfade in order. `motion` is optional: `zoom-in`, `zoom-out`, `pan-left`, `pan-right` or `none` (without it, slides cycle through those four) (add, remove or reorder freely; one slide means no slideshow). `slideSeconds` is how long each slide stays up; the fade length is `--hero-fade` in `src/css/tokens.css`. Set `video` to a path like `/assets/video/hero.mp4` to play a full-screen, muted, looping video instead of the slides. `poster` is the still image shown while the video loads (falls back to the first slide).
-- **nav.primary**: links shown inline in the desktop header and in the menu panel (with optional `children`). **nav.additional**: the small links under the search field in the menu.
+- **nav.primary**: links shown inline in the desktop header and in the menu panel (with optional `children`). **nav.additional**: the small links under the main links in the menu.
 - **modules**: the stacked project cards, rendered in order. Reorder, add or remove freely.
   - `{"type": "single", "align": "center" | "left" | "right", "card": {...}}`: one large card. Every other single card gets a gentle parallax drift.
   - `{"type": "double", "overlap": "down-up" | "up-down", "cards": [{...}, {...}]}`: two cards that overlap on a diagonal. The overlap proportions are picked automatically from the two cards' orientations. The second card sits behind the first, and hovering it brings it to the front.
@@ -63,7 +63,7 @@ Edits to `content/site.json` reload live, including new top-level keys (the buil
   - `{"type": "pair", "images": [{ "image", "alt" }, { "image", "alt" }]}`: two 3:4 images side by side (stacked on phones).
   - `{"type": "video", "video", "poster", "size"}`: a muted, looping video, edge to edge by default; `"size": "wide"` keeps it to the 96rem column (better for low-resolution clips).
   Remove a product's entry from `stubPages` once it has a `products` entry.
-- **footer.links / footer.legal**: each entry takes either `href` (with an optional `"external": true`) or `dialog` (`"newsletter"` or `"inquiry"`), which opens that modal.
+- **footer.links / footer.legal**: each entry takes either `href` (with an optional `"external": true`) or `"dialog": "contact"`, which opens the contact form modal.
 - **stubPages**: placeholder pages generated so nav links don't 404. Remove an entry once a real page exists.
 
 ### Images
@@ -86,7 +86,7 @@ Don't use another site's licensed font files. Webfont licences are tied to the p
 - **Header:** on the desktop homepage it starts on the hero's bottom edge and rises gradually as you scroll, landing at the top exactly as the hero leaves. Its text and logo blend from white to ink along the way, and the background fills in once the hero is past. On smaller screens it's fixed at the top and turns solid after the hero. On inner pages it slides up out of view once you've scrolled down a little and glides back when you scroll up (timing and easing: `--header-hide` / `--header-show` in `src/css/tokens.css`).
 - **Hero slideshow:** the first slide fades in once loaded, then each slide crossfades to the next after `slideSeconds`. The incoming image fades in on top of the outgoing one, so the hero never washes out mid-fade. A slide is only shown once its image has loaded, and the slideshow pauses while the hero is off-screen or the tab is hidden. While on screen, each slide drifts slowly: about a 6% zoom or a 1.2% pan, at an even speed, from the moment it starts fading in until it's fully covered by the next, so it never stops or jumps. The moves are the `hero-*` keyframes in `src/css/components/home.css`. Like parallax, the drift runs even with Reduce Motion on. Without JavaScript the first slide shows on its own, without motion.
 - **Menu:** the "…" button slides in a panel from the right. Escape, the backdrop or the × closes it.
-- **Dialogs:** any element with `data-dialog-open="newsletter|inquiry"` opens that dialog. Required fields are checked before the success message shows.
+- **Dialogs:** any element with `data-dialog-open="contact"` opens the contact form. Required fields are checked before the success message shows.
 - **Page transitions:** internal links fade the page out and show a thin loading bar at the top.
 - **Image fade-in:** every photo starts hidden over its grey placeholder and fades in over 1.2s once it has loaded and scrolled into view.
 - **Parallax:** cards marked `data-parallax` drift up to 4rem (8rem for vertical cards in mixed pairs). They sit lower as they enter and rise slightly faster than the page as they leave. The amount comes from the container's top edge relative to the viewport.
@@ -94,5 +94,4 @@ Don't use another site's licensed font files. Webfont licences are tied to the p
 
 ## Not done yet
 - Built: homepage, Work, and the Atmosfar, Kype Pro and Endurance 3 product pages. The other pages are stubs.
-- The newsletter and inquiry forms only show a success message. Look for the `TODO`s in `src/_includes/partials/dialogs.njk` and `src/js/main.js` to wire them to a real endpoint.
-- Search submits to the `/search/` stub.
+- The contact form only shows a success message. Look for the `TODO`s in `src/_includes/partials/dialogs.njk` and `src/js/main.js` to wire them to a real endpoint.

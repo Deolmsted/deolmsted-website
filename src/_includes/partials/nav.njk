@@ -20,13 +20,6 @@
       {% endfor %}
     </ul>
     <div class="nav__additional">
-      <form class="search-field" action="/search/" role="search">
-        <input id="nav-search" class="search-field__input" type="search" name="q" placeholder=" " aria-label="{{ nav.searchPlaceholder }}">
-        <label class="search-field__label" for="nav-search">{{ nav.searchPlaceholder }}</label>
-        <button class="search-field__button" type="submit" aria-label="Submit search">
-          <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="6" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M12 12l5 5" stroke="currentColor" stroke-width="1.2"/></svg>
-        </button>
-      </form>
       <ul class="nav__extra">
         {% for item in nav.additional %}<li>{{ link(item) }}</li>{% endfor %}
       </ul>

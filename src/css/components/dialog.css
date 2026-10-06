@@ -1,4 +1,4 @@
-/* Native <dialog> modals (newsletter, inquiry). Centered card on a dim backdrop;
+/* Native <dialog> modal (contact form). Centered card on a dim backdrop;
    full-screen sheet on small phones. */
 .dialog {
   width: 100vw; max-width: none;
@@ -70,30 +70,6 @@
 .field--area { margin-top: 1rem; }
 .field--area .field__input { padding: 1rem; border: 1px solid var(--color-line); }
 .field--area .field__label { top: 1rem; left: 1rem; }
-
-/* Interest checkboxes: small square, accent tick. */
-.checks__intro { width: 100%; margin: 1.7rem 0 1rem; font-size: var(--text-sm); line-height: var(--lh-sm); text-align: center; }
-.checks__group { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 2rem; font-size: var(--text-xs); line-height: var(--lh-xs); color: var(--color-accent); }
-.check { position: relative; display: inline-flex; align-items: center; gap: 1rem; padding: 1rem 0; cursor: pointer; user-select: none; }
-.check input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.check__box {
-  position: relative;
-  width: 1.5rem; height: 1.5rem;
-  border: 1px solid var(--color-line);
-  transition: background-color var(--fast) var(--ease);
-}
-.check__box::after {
-  content: "";
-  position: absolute; left: .45rem; top: .15rem;
-  width: .4rem; height: .8rem;
-  border: solid var(--color-accent);
-  border-width: 0 1px 1px 0;
-  transform: rotate(45deg);
-  opacity: 0;
-  transition: opacity var(--fast) var(--ease);
-}
-.check input:checked + .check__box::after { opacity: 1; }
-.check input:focus-visible + .check__box { background: color-mix(in srgb, var(--color-accent) 15%, transparent); }
 
 .form__footer { display: flex; justify-content: center; margin-top: 3rem; }
 .form__submit {

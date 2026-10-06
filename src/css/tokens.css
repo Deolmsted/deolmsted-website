@@ -16,7 +16,6 @@
   --color-accent: #7b665f;      /* dialog titles, sub-links on hover, form labels */
   --color-placeholder: #daddd3; /* image loading background */
   --color-line: #d4d4d4;        /* rules, field underlines, info text on images */
-  --color-line-strong: #b7b8b3; /* search underline */
   --color-on-media: #ffffff;    /* text over images */
   --color-error: #b22222;
   --scrim: rgb(0 0 0 / .5);     /* menu + dialog backdrops, cookie banner */

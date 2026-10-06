@@ -24,25 +24,10 @@
         "href": "/leadership/"
       }
     ],
-    "searchPlaceholder": "Search",
     "additional": [
       {
-        "label": "Newsletter",
-        "dialog": "newsletter"
-      },
-      {
-        "label": "Project Inquiries",
-        "dialog": "inquiry"
-      },
-      {
-        "label": "Instagram",
-        "href": "https://instagram.com/",
-        "external": true
-      },
-      {
-        "label": "LinkedIn",
-        "href": "https://linkedin.com/",
-        "external": true
+        "label": "Contact",
+        "dialog": "contact"
       }
     ]
   },
@@ -114,53 +99,20 @@
   "footer": {
     "links": [
       {
-        "label": "Newsletter",
-        "dialog": "newsletter"
-      },
-      {
-        "label": "Inquiries",
-        "dialog": "inquiry"
-      },
-      {
-        "label": "FAQs",
-        "href": "/faqs/"
-      },
-      {
-        "label": "Instagram",
-        "href": "https://instagram.com/",
-        "external": true
+        "label": "Contact",
+        "dialog": "contact"
       }
     ],
     "legal": [
       {
         "label": "© 2026 De Olmsted"
-      },
-      {
-        "label": "Accessibility",
-        "href": "/accessibility/"
-      },
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy-policy/"
       }
     ]
   },
   "dialogs": {
-    "newsletter": {
-      "title": "Newsletter",
-      "description": "Placeholder: sign up to receive occasional news from the studio.",
-      "interestsLabel": "I'm interested in",
-      "interests": [
-        "Studio news",
-        "New projects",
-        "Events"
-      ],
-      "submit": "Subscribe",
-      "success": "Thank you — you're on the list."
-    },
-    "inquiry": {
-      "title": "Project Inquiry",
-      "description": "Placeholder: tell us a little about your project and we'll be in touch.",
+    "contact": {
+      "title": "Contact",
+      "description": "Send us a note and we'll get back to you.",
       "submit": "Send",
       "success": "Thank you — we'll be in touch soon."
     }
@@ -187,22 +139,6 @@
     {
       "path": "/leadership/",
       "title": "Leadership"
-    },
-    {
-      "path": "/faqs/",
-      "title": "FAQs"
-    },
-    {
-      "path": "/accessibility/",
-      "title": "Accessibility"
-    },
-    {
-      "path": "/privacy-policy/",
-      "title": "Privacy Policy"
-    },
-    {
-      "path": "/search/",
-      "title": "Search"
     }
   ],
   "work": {

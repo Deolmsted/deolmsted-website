@@ -1,56 +1,25 @@
-{% set d = dialogs.newsletter %}
-<dialog class="dialog" data-dialog="newsletter" aria-labelledby="dialog-newsletter-title">
+{% set d = dialogs.contact %}
+<dialog class="dialog" data-dialog="contact" aria-labelledby="dialog-contact-title">
   <div class="dialog__box">
     <button class="dialog__close" type="button" aria-label="Close" data-dialog-close>
       <svg viewBox="0 0 15 15" aria-hidden="true"><path d="M1 1l13 13M14 1L1 14" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
     </button>
     <div class="dialog__content">
-      <h2 class="dialog__title" id="dialog-newsletter-title">{{ d.title }}</h2>
-      <p class="dialog__desc">{{ d.description }}</p>
-      <!-- TODO: point this form at a real endpoint (Mailchimp, ConvertKit, etc.) -->
-      <form class="form" data-form novalidate>
-        <div class="field">
-          <input class="field__input" id="nl-email" type="email" name="email" placeholder=" " required autocomplete="email">
-          <label class="field__label" for="nl-email">Email address*</label>
-        </div>
-        <fieldset class="checks">
-          <legend class="checks__intro">{{ d.interestsLabel }}</legend>
-          <div class="checks__group">
-            {% for interest in d.interests %}
-            <label class="check"><input type="checkbox" name="interests" value="{{ interest }}"><span class="check__box" aria-hidden="true"></span><span>{{ interest }}</span></label>
-            {% endfor %}
-          </div>
-        </fieldset>
-        <div class="form__footer"><button class="form__submit" type="submit">{{ d.submit }}</button></div>
-        <div class="form__success" role="status" aria-live="polite" data-form-success><p>{{ d.success }}</p></div>
-      </form>
-    </div>
-  </div>
-</dialog>
-
-
-{% set d = dialogs.inquiry %}
-<dialog class="dialog" data-dialog="inquiry" aria-labelledby="dialog-inquiry-title">
-  <div class="dialog__box">
-    <button class="dialog__close" type="button" aria-label="Close" data-dialog-close>
-      <svg viewBox="0 0 15 15" aria-hidden="true"><path d="M1 1l13 13M14 1L1 14" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
-    </button>
-    <div class="dialog__content">
-      <h2 class="dialog__title" id="dialog-inquiry-title">{{ d.title }}</h2>
+      <h2 class="dialog__title" id="dialog-contact-title">{{ d.title }}</h2>
       <p class="dialog__desc">{{ d.description }}</p>
       <!-- TODO: point this form at a real endpoint (Formspree, Netlify Forms, etc.) -->
       <form class="form" data-form novalidate>
         <div class="field">
-          <input class="field__input" id="iq-name" type="text" name="name" placeholder=" " required autocomplete="name">
-          <label class="field__label" for="iq-name">Name*</label>
+          <input class="field__input" id="contact-name" type="text" name="name" placeholder=" " required autocomplete="name">
+          <label class="field__label" for="contact-name">Name*</label>
         </div>
         <div class="field">
-          <input class="field__input" id="iq-email" type="email" name="email" placeholder=" " required autocomplete="email">
-          <label class="field__label" for="iq-email">Email address*</label>
+          <input class="field__input" id="contact-email" type="email" name="email" placeholder=" " required autocomplete="email">
+          <label class="field__label" for="contact-email">Email address*</label>
         </div>
         <div class="field field--area">
-          <textarea class="field__input" id="iq-message" name="message" rows="6" placeholder=" " required></textarea>
-          <label class="field__label" for="iq-message">Tell us about your project*</label>
+          <textarea class="field__input" id="contact-message" name="message" rows="6" placeholder=" " required></textarea>
+          <label class="field__label" for="contact-message">Message*</label>
         </div>
         <div class="form__footer"><button class="form__submit" type="submit">{{ d.submit }}</button></div>
         <div class="form__success" role="status" aria-live="polite" data-form-success><p>{{ d.success }}</p></div>
