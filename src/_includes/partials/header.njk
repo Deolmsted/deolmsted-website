@@ -3,7 +3,9 @@
     <a class="header__logo" href="/" aria-label="{{ site.name }} — Home">{{ site.logoSvg | safe }}</a>
     <ul class="header__menu">
       {% for item in nav.primary %}
-      <li><a class="hover-line" href="{{ item.href }}"><span>{{ item.label }}</span></a></li>
+      {#- Current section: the link's own page or anything under it (e.g. /work/ and /work/atmosfar/). #}
+      {%- set current = page.url.startsWith(item.href) %}
+      <li><a class="hover-line{% if current %} is-current{% endif %}" href="{{ item.href }}"{% if current %} aria-current="{{ 'page' if page.url == item.href else 'true' }}"{% endif %}><span>{{ item.label }}</span></a></li>
       {% endfor %}
     </ul>
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav" data-nav-open>

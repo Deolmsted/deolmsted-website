@@ -7,8 +7,9 @@
     </button>
     <ul class="nav__list">
       {% for item in nav.primary %}
+      {%- set current = page.url.startsWith(item.href) %}
       <li class="nav__item">
-        <a class="nav__link hover-line" href="{{ item.href }}"><span>{{ item.label }}</span></a>
+        <a class="nav__link hover-line{% if current %} is-current{% endif %}" href="{{ item.href }}"{% if current %} aria-current="{{ 'page' if page.url == item.href else 'true' }}"{% endif %}><span>{{ item.label }}</span></a>
         {% if item.children %}
         <ul class="nav__sublist">
           {% for child in item.children %}

@@ -71,7 +71,8 @@ ul { list-style: none; }
   transition: transform var(--fast) var(--ease);
 }
 .hover-line:hover span::after,
-.hover-line:focus-visible span::after { transform: scaleX(1); transform-origin: left center; }
+.hover-line:focus-visible span::after,
+.hover-line.is-current span::after { transform: scaleX(1); transform-origin: left center; }
 .hover-line--base span::before { opacity: 1; background: var(--color-line); }
 
 /* Aspect-ratio media boxes */
