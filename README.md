@@ -61,7 +61,7 @@ Edits to `content/site.json` reload live, including new top-level keys (the buil
   - `{"type": "description"}`: where the description text goes.
   - `{"type": "image", "size", "image", "alt"}`: one image at its own shape. `size` is `narrow` (56rem, centered; add `"align": "left"` or `"right"` to push it to one side of the column), `wide` (the full 96rem column) or `full` (edge to edge).
   - `{"type": "pair", "images": [{ "image", "alt" }, { "image", "alt" }]}`: two 3:4 images side by side (stacked on phones).
-  - `{"type": "video", "video", "poster"}`: a muted, looping, edge-to-edge video.
+  - `{"type": "video", "video", "poster", "size"}`: a muted, looping video, edge to edge by default; `"size": "wide"` keeps it to the 96rem column (better for low-resolution clips).
   Remove a product's entry from `stubPages` once it has a `products` entry.
 - **footer.links / footer.legal**: each entry takes either `href` (with an optional `"external": true`) or `dialog` (`"newsletter"` or `"inquiry"`), which opens that modal.
 - **stubPages**: placeholder pages generated so nav links don't 404. Remove an entry once a real page exists.
@@ -93,6 +93,6 @@ Don't use another site's licensed font files. Webfont licences are tied to the p
 - **Reduce Motion:** parallax, the image fade and the inner-page header slide always run (client decision). Page transitions and other CSS transitions are still switched off for visitors with Reduce Motion on. To make parallax respect it too, restore the `reducedMotion.matches` check in `initParallax()` in `src/js/main.js`.
 
 ## Not done yet
-- Built: homepage, Work, and the Atmosfar product page. Kype Pro, Endurance 3 and the other pages are stubs.
+- Built: homepage, Work, and the Atmosfar, Kype Pro and Endurance 3 product pages. The other pages are stubs.
 - The newsletter and inquiry forms only show a success message. Look for the `TODO`s in `src/_includes/partials/dialogs.njk` and `src/js/main.js` to wire them to a real endpoint.
 - Search submits to the `/search/` stub.

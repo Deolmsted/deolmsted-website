@@ -171,14 +171,6 @@
   },
   "stubPages": [
     {
-      "path": "/work/kype-pro/",
-      "title": "Kype Pro"
-    },
-    {
-      "path": "/work/endurance-3/",
-      "title": "Endurance 3"
-    },
-    {
       "path": "/work/alma-mater/",
       "title": "Alma Mater",
       "subnav": "work"
@@ -314,6 +306,127 @@
           "size": "narrow",
           "image": "/assets/images/atmosfar-img5.webp",
           "alt": "Runner in Atmosfär 1 shoes crossing a sunlit walkway striped with shadows"
+        }
+      ]
+    },
+    {
+      "slug": "kype-pro",
+      "title": "Craft – Kype Pro",
+      "hero": {
+        "image": "/assets/images/kype-pro-img11.webp",
+        "alt": "Orange Kype Pro shoe hanging by its laces in a dark locker"
+      },
+      "description": [
+        "Reach new levels of performance with the Kype Pro, the pinnacle of Craft’s road running innovation. Designed for top-tier marathoners, this shoe blends cutting-edge technology with unparalleled efficiency, delivering a race-ready experience like no other. At its core, the Xx Foam with Pebax midsole provides nitrogen-infused cushioning, offering a light, durable, and highly responsive ride. Paired with an Arris carbon fiber plate, it ensures lightweight strength, tuned stiffness, and enhanced propulsion, keeping you stable and fast at high speeds. The unique split heel construction allows for independent suspension, delivering smooth deceleration, stable energy transfer, and maximized propulsion through every stride. A lightweight, open-weave upper offers exceptional breathability and comfort, keeping you cool and focused. For runners who push limits and chase records, the Kype Pro is built to match your ambition—delivering elite speed, efficiency, and control when it matters most."
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "size": "narrow",
+          "image": "/assets/images/kype-pro-img9.webp",
+          "alt": "Motion-blurred runner in green Kype Pro shoes and white Craft socks"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/kype-pro-img6.webp",
+              "alt": "Close-up of the green Kype Pro Aeromesh upper and collar"
+            },
+            {
+              "image": "/assets/images/kype-pro-img7.webp",
+              "alt": "Green Kype Pro outsole showing the split heel and carbon plate"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "align": "left",
+          "image": "/assets/images/kype-pro-img5.webp",
+          "alt": "A pair of blue Kype Pro shoes on brushed steel"
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "align": "right",
+          "image": "/assets/images/kype-pro-img1.webp",
+          "alt": "Runner standing on a wet city sidewalk in green Kype Pro shoes and Craft socks"
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "image": "/assets/images/kype-pro-img11.webp",
+          "alt": "Orange Kype Pro shoe hanging by its laces in a dark locker"
+        },
+        {
+          "type": "image",
+          "size": "full",
+          "image": "/assets/images/kype-pro-img10.webp",
+          "alt": "Runners in pink Kype Pro shoes crossing a city street"
+        }
+      ]
+    },
+    {
+      "slug": "endurance-3",
+      "title": "Craft – Endurance 3",
+      "hero": {
+        "image": "/assets/images/endurance-3-img1.webp",
+        "alt": "A white Endurance 3 running shoe floating above a soft shadow on a pale backdrop"
+      },
+      "description": [
+        "Endurance 3 is a versatile all around running shoe built to deliver comfort, support, and performance across a wide range of terrains and conditions. Designed with enhanced breathability and a supportive feel, it is a dependable choice for everyday runs and runners seeking a smooth and efficient ride. A sleek and aerodynamic design supports speed and agility, while balanced cushioning provides comfort from the first step through longer efforts. Built for both roads and light trails, Endurance 3 adapts easily to changing surfaces and daily training demands. A full Px Foam midsole delivers explosive toe off and soft landings to promote a smooth and efficient stride. The highly breathable one piece engineered mesh upper adapts naturally to the foot, offering a snug and supportive fit throughout the run. Craft Endurance Fit® provides a narrow heel cup for stability, secure mid foot lock in for confidence, and a spacious forefoot that allows natural movement for lasting comfort across varying terrain. Px Foam is an ultra lightweight midsole material engineered for high energy return, shock absorption, and flexibility. Produced using a single natural foaming agent without chemical cross linking, the material is non toxic and fully reusable. Its extremely low density delivers reduced weight and explosive rebound, making it ideal for everyday running."
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "size": "narrow",
+          "image": "/assets/images/endurance-3-img4.webp",
+          "alt": "Woman wearing Endurance 3 shoes sitting in the open back of a van"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "align": "right",
+          "image": "/assets/images/endurance-3-img2.webp",
+          "alt": "Close-up of the Endurance 3 engineered mesh upper and midsole"
+        },
+        {
+          "type": "video",
+          "size": "full",
+          "video": "/assets/video/endurance-3-video1.mp4",
+          "poster": "/assets/video/endurance-3-video1-poster.jpg"
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "align": "left",
+          "image": "/assets/images/endurance-3-img3.webp",
+          "alt": "Close-up of a runner's legs in white Endurance 3 shoes on asphalt"
+        },
+        {
+          "type": "image",
+          "size": "full",
+          "image": "/assets/images/endurance-3-img6.webp",
+          "alt": "Runner on a quiet road between rock walls, seen from an open van"
+        },
+        {
+          "type": "video",
+          "size": "wide",
+          "video": "/assets/video/endurance-3-video2.mp4",
+          "poster": "/assets/video/endurance-3-video2-poster.jpg"
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "image": "/assets/images/endurance-3-img1.webp",
+          "alt": "A white Endurance 3 running shoe floating above a soft shadow on a pale backdrop"
         }
       ]
     }
