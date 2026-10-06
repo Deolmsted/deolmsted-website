@@ -117,10 +117,6 @@
       "success": "Thank you — we'll be in touch soon."
     }
   },
-  "cookies": {
-    "text": "This site uses cookies to deliver a better experience.",
-    "button": "Accept"
-  },
   "stubPages": [
     {
       "path": "/work/alma-mater/",

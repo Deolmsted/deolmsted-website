@@ -18,7 +18,7 @@
   --color-line: #d4d4d4;        /* rules, field underlines, info text on images */
   --color-on-media: #ffffff;    /* text over images */
   --color-error: #b22222;
-  --scrim: rgb(0 0 0 / .5);     /* menu + dialog backdrops, cookie banner */
+  --scrim: rgb(0 0 0 / .5);     /* menu + dialog backdrops */
 
   /* Type scale (rem = 10px) */
   --text-body: 1.8rem;   --lh-body: 2.6rem;
@@ -26,7 +26,7 @@
   --text-card: 2.4rem;   --lh-card: 3rem;    /* card titles */
   --text-md: 2rem;       --lh-md: 2.8rem;    /* header and menu */
   --text-sm: 1.6rem;     --lh-sm: 2.4rem;    /* dialog copy, form fields */
-  --text-xs: 1.4rem;     --lh-xs: 2rem;      /* footer legal, cookie text */
+  --text-xs: 1.4rem;     --lh-xs: 2rem;      /* footer legal */
   --label-lg: 1.6rem;    /* section headings */
   --label-md: 1.4rem;    /* footer links, card info */
   --label-sm: 1.2rem;    /* buttons, dates */

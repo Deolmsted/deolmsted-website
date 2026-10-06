@@ -44,7 +44,7 @@ ul { list-style: none; }
 
 /* Uppercase tracked label style, shared by several components. */
 .label, .home-card__info, .news-strip__info, .news-strip__heading, .footer__links,
-.dialog__title, .form__submit, .cookies__button {
+.dialog__title, .form__submit {
   font-family: var(--font-label);
   font-weight: var(--font-label-weight);
   letter-spacing: var(--label-tracking);

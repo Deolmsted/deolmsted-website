@@ -110,36 +110,3 @@
   .dialog__box { width: 100%; min-height: 100%; margin: 0; box-shadow: none; }
   .dialog__content { padding: 6rem 2rem; }
 }
-
-/* ---------- Cookie banner (bottom-right; sits above the homepage header) ---------- */
-.cookies {
-  position: fixed; right: 0; bottom: 0;
-  z-index: 70;
-  display: flex;
-  flex-direction: column;
-  width: 40rem;
-  max-width: 100%;
-  padding: 2rem;
-  background: var(--scrim);
-  color: var(--color-on-media);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity var(--slow) var(--ease), visibility 0s linear var(--slow), transform var(--slow) var(--ease);
-}
-.cookies.is-visible { opacity: 1; visibility: visible; transition-delay: 0s; }
-@media (min-width: 520px) {
-  .template-home .cookies { transform: translateY(calc(var(--header-height) * -1)); }
-  .template-home .cookies.is-down { transform: none; }
-}
-.cookies__text { font-size: var(--text-xs); line-height: var(--lh-xs); }
-.cookies__button { align-self: flex-end; margin: 0 -1rem -1rem auto; padding: 1rem; font-size: var(--label-sm); line-height: 2.2rem; white-space: nowrap; }
-.cookies__button span { position: relative; display: inline-block; }
-.cookies__button span::after {
-  content: "";
-  position: absolute; left: 0; right: 0; bottom: 0;
-  height: 1px;
-  background: currentColor;
-  transform-origin: left center;
-  transition: transform var(--fast) var(--ease);
-}
-.cookies__button:hover span::after, .cookies__button:focus-visible span::after { transform: scaleX(0); transform-origin: right center; }

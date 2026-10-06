@@ -1,5 +1,5 @@
 // Site behavior. Vanilla ES module, no dependencies.
-//   Header states · menu panel · dialogs + forms · cookie banner
+//   Header states · menu panel · dialogs + forms
 //   card parallax · hero slideshow · reveal on scroll · image fade-in · loading bar + page fades
 
 const root = document.documentElement;
@@ -44,7 +44,6 @@ function initHeader() {
   if (!header) return;
   const hero = document.querySelector('[data-hero]');
   const pageHero = document.querySelector('[data-page-hero]');
-  const cookies = document.querySelector('[data-cookies]');
   const tokens = getComputedStyle(document.documentElement);
   const fromColor = parseColor(tokens.getPropertyValue('--color-on-media'), [255, 255, 255]);
   const toColor = parseColor(tokens.getPropertyValue('--color-ink'), [19, 19, 15]);
@@ -62,15 +61,12 @@ function initHeader() {
       header.style.setProperty('--header-offset', progress.toFixed(4));
       header.style.setProperty('--header-color', mixColor(fromColor, toColor, progress));
       header.toggleAttribute('data-solid', progress >= 1);
-      cookies?.classList.toggle('is-down', y > 0);
     } else if (hero) {
       // Smaller screens: header is fixed at the top; solid once the hero is behind it.
       header.style.removeProperty('--header-offset');
       header.style.removeProperty('--header-color');
       const solid = y >= hero.offsetHeight - h * 1.5 - 1;
       header.toggleAttribute('data-solid', solid);
-      // Cookie banner sits above the header until the header leaves the bottom edge.
-      cookies?.classList.toggle('is-down', y > 0);
     } else if (!locks.size) {
       // Inner pages: tuck away while scrolling down, return on scroll up.
       // Over a product hero the header stays transparent until the hero is past.
@@ -162,21 +158,6 @@ function initDialogs() {
       if (firstInvalid) { firstInvalid.focus(); return; }
       form.classList.add('is-sent');
     });
-  });
-}
-
-// ---------- Cookie banner ----------
-function initCookies() {
-  const banner = document.querySelector('[data-cookies]');
-  if (!banner) return;
-  const KEY = 'cookies-accepted';
-  let accepted = false;
-  try { accepted = localStorage.getItem(KEY) === '1'; } catch {}
-  if (accepted) { banner.remove(); return; }
-  setTimeout(() => banner.classList.add('is-visible'), 800);
-  banner.querySelector('[data-cookies-accept]').addEventListener('click', () => {
-    banner.classList.remove('is-visible');
-    try { localStorage.setItem(KEY, '1'); } catch {}
   });
 }
 
@@ -340,7 +321,6 @@ if (!CSS.supports('height', '100svh')) {
 initHeader();
 initNav();
 initDialogs();
-initCookies();
 initParallax();
 initHeroSlideshow();
 initReveal();

@@ -23,7 +23,7 @@ src/
   product.njk            one page per entry in products, at /work/<slug>/
   stub.njk               generates the placeholder pages listed in stubPages
   _includes/
-    layouts/base.njk     <head>, menu, footer, dialogs, cookie banner
+    layouts/base.njk     <head>, menu, footer, dialogs
     partials/            header, nav, dialogs, card (macro), link (macro)
   css/                   tokens.css (design settings), base.css, components/
   js/main.js             all behavior
