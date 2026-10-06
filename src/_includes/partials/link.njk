@@ -1,0 +1,10 @@
+{#- A link that is either a URL (href, optional external) or a dialog trigger (dialog). -#}
+{%- macro link(item) -%}
+{%- if item.dialog -%}
+<button type="button" class="link-button" data-dialog-open="{{ item.dialog }}">{{ item.label }}</button>
+{%- elif item.href -%}
+<a href="{{ item.href }}"{% if item.external %} target="_blank" rel="noopener"{% endif %}>{{ item.label }}</a>
+{%- else -%}
+<span>{{ item.label }}</span>
+{%- endif -%}
+{%- endmacro -%}

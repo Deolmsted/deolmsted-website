@@ -1,0 +1,28 @@
+/* ==========================================================================
+   FONTS: the single place web fonts get loaded.
+   To swap fonts:
+     1. Load the new font here (Google Fonts @import OR @font-face below).
+     2. Update --font-body / --font-label in tokens.css.
+   ========================================================================== */
+
+/* Default: News Cycle (free, SIL Open Font License), in the News Gothic style. */
+@import url("https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&display=swap");
+
+/* Self-hosted / licensed fonts: put .woff2 files in assets/fonts/ and uncomment.
+   Paths are relative to this file (css/). */
+/*
+@font-face {
+  font-family: "Client Sans";
+  src: url("../assets/fonts/client-sans-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Client Sans Display";
+  src: url("../assets/fonts/client-sans-medium.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+*/

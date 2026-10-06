@@ -1,0 +1,18 @@
+---
+# One placeholder page per entry in content/site.json → stubPages.
+pagination:
+  data: stubPages
+  size: 1
+  alias: stub
+permalink: "{{ stub.path }}"
+layout: layouts/base.njk
+template: stub
+eleventyComputed:
+  title: "{{ stub.title }} | {{ site.name }}"
+---
+{% if stub.subnav == "work" %}{% include "partials/work-subnav.njk" %}{% endif %}
+<section class="stub container">
+  <h1 class="stub__title">{{ stub.title }}</h1>
+  <p class="stub__text">Placeholder page. Only the homepage is built so far.</p>
+  <a class="stub__back" href="/">Back to home</a>
+</section>

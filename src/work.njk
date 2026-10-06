@@ -1,0 +1,28 @@
+---
+# Work page: the "Featured" project grid. Projects come from content/site.json → work.projects.
+layout: layouts/base.njk
+template: work
+permalink: /work/
+eleventyComputed:
+  title: "{{ work.title }} | {{ site.name }}"
+---
+<h1 class="visually-hidden">{{ work.title }}</h1>
+
+{% include "partials/work-subnav.njk" %}
+
+<section class="work-grid">
+  {% for project in work.projects %}
+  {%- set sizes = "(min-width: 768px) 32vw, 70vw" if project.orientation == "vertical" else "(min-width: 768px) 45vw, 100vw" %}
+  <article class="work-card work-card--{{ project.orientation }}{% if project.align == 'left' %} work-card--left{% endif %}" data-reveal>
+    <a class="work-card__link" href="{{ project.href }}">
+      <div class="media media--{{ project.orientation }}">
+        <img src="{{ project.image }}" alt="{{ project.alt }}" sizes="{{ sizes }}">
+      </div>
+      <div class="work-card__content">
+        <h2 class="work-card__title">{{ project.title }}</h2>
+        {% if project.info %}<p class="work-card__info">{{ project.info }}</p>{% endif %}
+      </div>
+    </a>
+  </article>
+  {% endfor %}
+</section>

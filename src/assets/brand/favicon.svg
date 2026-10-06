@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- De Olmsted "D" favicon. The letter is a drawn path (not text), so it looks
+       the same everywhere. Colors match the ink and background colors in tokens.css.
+       favicon.png and apple-touch-icon.png are rendered from this file:
+         rsvg-convert -w 64 favicon.svg -o favicon.png
+         rsvg-convert -w 180 favicon.svg -o apple-touch-icon.png -->
+  <rect width="64" height="64" fill="#13130f"/>
+  <path d="M21 17H28A15 15 0 0 1 28 47H21Z" fill="none" stroke="#f1f2ed" stroke-width="5"/>
+</svg>

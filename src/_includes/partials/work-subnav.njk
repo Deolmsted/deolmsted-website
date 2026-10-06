@@ -1,0 +1,10 @@
+{#- Work section subnav (Craft / Alma Mater / Spartan). The item matching the current URL is highlighted. #}
+<nav class="subnav" aria-label="Work">
+  <ul class="subnav__list">
+    {% for item in work.subnav %}
+    <li class="subnav__item{% if page.url == item.href %} is-current{% endif %}">
+      <a class="subnav__link" href="{{ item.href }}"{% if page.url == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+</nav>

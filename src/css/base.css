@@ -1,0 +1,147 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 10px; /* 1rem = 10px */
+  background: var(--color-bg);
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+/* Small phones: scale the whole rem system with the viewport. */
+@media (max-width: 519px) { html { font-size: 2.6666667vw; } }
+html.is-locked { overflow: hidden; }
+
+body {
+  --vh: 1vh;
+  margin: 0;
+  min-height: calc(var(--vh) * 100);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+@supports (height: 100svh) { body { --vh: 1svh; } }
+
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, p, ul, figure, fieldset, legend { margin: 0; padding: 0; border: 0; font: inherit; }
+ul { list-style: none; }
+[hidden] { display: none !important; }
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Uppercase tracked label style, shared by several components. */
+.label, .home-card__info, .news-strip__info, .news-strip__heading, .footer__links,
+.dialog__title, .form__submit, .cookies__button {
+  font-family: var(--font-label);
+  font-weight: var(--font-label-weight);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+
+/* Hover underline: draws in from the left, retracts to the right.
+   Markup: <a class="hover-line"><span>Text</span></a>
+   Add .hover-line--base for a permanent light rule underneath. */
+.hover-line { display: inline-block; }
+.hover-line span { position: relative; display: block; }
+.hover-line span::before,
+.hover-line span::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: currentColor;
+  pointer-events: none;
+}
+.hover-line span::before { opacity: 0; }
+.hover-line span::after {
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--fast) var(--ease);
+}
+.hover-line:hover span::after,
+.hover-line:focus-visible span::after { transform: scaleX(1); transform-origin: left center; }
+.hover-line--base span::before { opacity: 1; background: var(--color-line); }
+
+/* Aspect-ratio media boxes */
+.media { position: relative; overflow: hidden; background: var(--color-placeholder); }
+.media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media--vertical, .media--tall { aspect-ratio: 3 / 4; }
+.media--horizontal { aspect-ratio: 3 / 2; }
+
+/* Images fade in over their placeholder as they load into view (main.js adds
+   .is-shown). Without JS they simply show. */
+.js .media img { opacity: 0; }
+.js .media img.is-shown { opacity: 1; animation: img-appear 1.2s ease; }
+@keyframes img-appear { from { opacity: 0; } to { opacity: 1; } }
+
+/* Bottom scrim behind white text on images (eased so it has no hard edge). */
+.scrim-bottom {
+  background-image: linear-gradient(to bottom,
+    rgb(0 0 0 / 0) 0%, rgb(0 0 0 / .03) 15%, rgb(0 0 0 / .09) 32%, rgb(0 0 0 / .18) 50%,
+    rgb(0 0 0 / .28) 68%, rgb(0 0 0 / .36) 84%, rgb(0 0 0 / .4) 100%);
+}
+
+.main { flex: 1; }
+
+/* Thin top progress bar shown during page navigation (see main.js). */
+.loading-bar {
+  position: fixed; top: 0; left: 0; z-index: 9995;
+  width: 100%; height: 2px;
+  background: var(--color-ink);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .4s var(--ease), opacity var(--fast) var(--ease) var(--fast);
+}
+.loading-bar.is-active { opacity: 1; transition-delay: 0s; }
+
+/* Page fade used for in/out transitions between pages. */
+.main, .footer { transition: opacity .4s var(--ease); }
+html.is-leaving .main, html.is-leaving .footer { opacity: 0; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed; top: 1rem; left: 1rem; z-index: 9999;
+  padding: 1rem 1.6rem; background: var(--color-ink); color: var(--color-bg);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+
+/* Stub pages */
+.stub { padding-block: 12rem; text-align: center; }
+.stub__title { font-size: var(--text-lg); line-height: var(--lh-lg); margin-bottom: 2rem; }
+.stub__text { color: var(--color-muted); margin-bottom: 3rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  /* Opacity-only image fade is kept: nothing moves. */
+  .js .media img.is-shown { animation-duration: 1.2s !important; }
+  .home-hero__slide { transition-duration: var(--hero-fade) !important; }
+  .home-hero__slide.is-moving { animation-duration: var(--hero-move-duration, 12s) !important; }
+  .js [data-reveal].is-revealed { animation-duration: 1.4s !important; }
+  /* Header slide on inner pages is kept too (client decision, like parallax). */
+  .header:not(.header--home) { transition-duration: var(--fast), var(--fast), .65s !important; }
+  .header[data-collapsed]:not(.header--home) { transition-duration: var(--fast), var(--fast), .45s !important; }
+  .subnav { transition-duration: .65s !important; }
+  html.header-collapsed .subnav { transition-duration: .45s !important; }
+}

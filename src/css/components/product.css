@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Product page (/work/<slug>/):
+     hero         full-screen still, title top-left in white under the header
+     description  one short column of text, left half of the content column
+     blocks       a single centered column (--product-col) of images:
+                    narrow  single image, natural shape (centered, or .--left/.--right)
+                    wide    single image across the full column, natural shape
+                    full    edge to edge (used for video)
+                    pair    two 3:4 images side by side
+   Every block fades up into view ([data-reveal], see work.css).
+   ========================================================================== */
+.product {
+  --product-col: 96rem;
+  --product-gap: 8rem;
+}
+
+/* ---------- Hero ---------- */
+.product-hero {
+  position: relative;
+  height: calc(var(--vh) * 100);
+  overflow: hidden;
+  color: var(--color-on-media);
+}
+.product-hero__media { position: absolute; inset: 0; }
+/* Darkens the top so the header and title stay readable over light photos. */
+.product-hero__media::after {
+  content: "";
+  position: absolute; inset: 0 0 auto;
+  height: 50%;
+  background-image: linear-gradient(to top, rgb(0 0 0 / 0), rgb(0 0 0 / .12) 55%, rgb(0 0 0 / .35));
+  pointer-events: none;
+}
+.product-hero__content {
+  position: relative;
+  z-index: 1;
+  padding-top: calc(var(--header-height) + 3.6rem);
+}
+.product-hero__title {
+  max-width: 90rem;
+  font-size: 7.2rem;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+}
+
+/* ---------- Body ---------- */
+.product__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--product-gap);
+  padding: var(--product-gap) 0 12rem;
+}
+.product__body > * {
+  width: min(var(--product-col), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.product-description { padding-block: 2rem; }
+.product-description__text { max-width: 50%; }
+.product-description__text p + p { margin-top: var(--lh-body); }
+
+/* Single images keep their own shape; the placeholder holds the space while they load. */
+.product-media img { position: static; height: auto; }
+.product-media--narrow { width: min(56rem, 100% - 2 * var(--gutter)); }
+.product-media--left  { margin-left: max(var(--gutter), (100% - var(--product-col)) / 2); }
+.product-media--right { margin-right: max(var(--gutter), (100% - var(--product-col)) / 2); }
+.product__body > .product-media--full { width: 100%; }
+.product-media video { width: 100%; height: auto; }
+
+.product-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--product-gap);
+}
+.product-pair__item { aspect-ratio: 3 / 4; }
+
+@media (max-width: 991px) {
+  .product { --product-gap: 4rem; }
+  .product-hero__title { font-size: 5.2rem; }
+  .product-description__text { max-width: 66.666%; }
+}
+@media (max-width: 767px) {
+  .product-hero__content { padding-top: calc(var(--header-height) + 2rem); }
+  .product-hero__title { max-width: 80%; font-size: 3.6rem; }
+  .product-description { padding-block: 2rem; }
+  .product-description__text { max-width: none; }
+  .product-media--narrow { width: min(100% - 2 * var(--gutter), 48rem); }
+  .product-pair { grid-template-columns: 1fr; row-gap: var(--product-gap); }
+}

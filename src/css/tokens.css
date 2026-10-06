@@ -1,0 +1,69 @@
+/* ==========================================================================
+   DESIGN TOKENS: colors, fonts, type scale, spacing, motion.
+   Change values here, not in components.
+   ========================================================================== */
+:root {
+  /* Fonts (loaded in fonts.css) */
+  --font-body: "News Cycle", "Helvetica Neue", Arial, sans-serif;
+  --font-label: "News Cycle", "Helvetica Neue", Arial, sans-serif; /* uppercase tracked labels */
+  --font-label-weight: 700;
+
+  /* Colors */
+  --color-bg: #f1f2ed;          /* page background */
+  --color-bg-alt: #e6e8e1;      /* alternate band background (currently unused) */
+  --color-ink: #13130f;         /* primary text */
+  --color-muted: #828282;       /* secondary text, footer */
+  --color-accent: #7b665f;      /* dialog titles, sub-links on hover, form labels */
+  --color-placeholder: #daddd3; /* image loading background */
+  --color-line: #d4d4d4;        /* rules, field underlines, info text on images */
+  --color-line-strong: #b7b8b3; /* search underline */
+  --color-on-media: #ffffff;    /* text over images */
+  --color-error: #b22222;
+  --scrim: rgb(0 0 0 / .5);     /* menu + dialog backdrops, cookie banner */
+
+  /* Type scale (rem = 10px) */
+  --text-body: 1.8rem;   --lh-body: 2.6rem;
+  --text-lg: 2.6rem;     --lh-lg: 3.2rem;    /* large text: placeholder page titles */
+  --text-card: 2.4rem;   --lh-card: 3rem;    /* card titles */
+  --text-md: 2rem;       --lh-md: 2.8rem;    /* header and menu */
+  --text-sm: 1.6rem;     --lh-sm: 2.4rem;    /* dialog copy, form fields */
+  --text-xs: 1.4rem;     --lh-xs: 2rem;      /* footer legal, cookie text */
+  --label-lg: 1.6rem;    /* section headings */
+  --label-md: 1.4rem;    /* footer links, card info */
+  --label-sm: 1.2rem;    /* buttons, dates */
+  --label-tracking: .2rem;
+  --tracking: .01em;
+
+  /* Layout */
+  --container-max: 168rem;
+  --content-max: 140rem;   /* homepage modules */
+  --gutter: 3rem;
+  --header-height: 8.4rem;
+  --module-gap: 6rem;
+
+  /* Motion */
+  --ease: ease;
+  --fast: .3s;
+  --slow: .6s;
+  --hero-fade: 2.5s;
+  /* Inner-page header sliding away on scroll-down and back on scroll-up. Leaving is a
+     little quicker than returning, and both ease out so neither starts abruptly. */
+  --header-hide: .45s cubic-bezier(.4, 0, .2, 1);
+  --header-show: .65s cubic-bezier(.16, 1, .3, 1);       /* hero slideshow crossfade (time per slide is hero.slideSeconds in site.json) */
+}
+
+@media (max-width: 767px) {
+  :root {
+    --text-body: 1.6rem; --lh-body: 2.4rem;
+    --text-lg: 2rem;     --lh-lg: 2.6rem;
+    --text-card: 2rem;   --lh-card: 2.6rem;
+    --text-md: 1.8rem;   --lh-md: 2.6rem;
+    --label-lg: 1.4rem;
+    --label-md: 1.2rem;
+    --header-height: 6.4rem;
+    --module-gap: 3rem;
+  }
+}
+@media (max-width: 519px) {
+  :root { --gutter: 1rem; --text-card: 1.8rem; }
+}

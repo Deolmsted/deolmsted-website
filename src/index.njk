@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+template: home
+isHome: true
+permalink: /
+---
+{%- from "partials/card.njk" import card -%}
+<h1 class="visually-hidden">{{ site.name }}</h1>
+
+<section class="home-hero" data-hero data-slide-seconds="{{ hero.slideSeconds or 7 }}">
+  <div class="home-hero__media">
+    {% if hero.video %}
+    <video src="{{ hero.video }}" poster="{{ hero.poster or hero.slides[0].image }}" autoplay muted loop playsinline aria-hidden="true"></video>
+    {% else %}
+    {%- set motions = ["zoom-in", "pan-left", "zoom-out", "pan-right"] %}
+    {% for slide in hero.slides %}
+    <img class="home-hero__slide{% if loop.first %} is-first{% endif %}" data-motion="{{ slide.motion or motions[loop.index0 % 4] }}" src="{{ slide.image }}" alt="{{ slide.alt }}" sizes="100vw" loading="eager"{% if loop.first %} fetchpriority="high"{% else %} fetchpriority="low" aria-hidden="true"{% endif %}>
+    {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% include "partials/header.njk" %}
+
+
+<article class="home-modules">
+  {% for module in modules %}
+  {% if module.type == "single" %}
+  <div class="promo-single align--{{ module.align }}"{% if module.parallax %} data-parallax{% endif %}>
+    <div class="promo-single__card">{{ card(module.card) }}</div>
+  </div>
+  {% elif module.type == "double" %}
+  <div class="promo-double shape--{{ module.shape }} overlap--{{ module.overlap }}{% if module.emphasis %} emphasis--{{ module.emphasis }}{% endif %}">
+    {% for item in module.cards %}
+    <div class="promo-double__card" data-parallax>
+      {{ card(item) }}
+      {%- if loop.first %}
+      <div class="promo-double__clone">{{ card(item, true) }}</div>
+      {%- endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endfor %}
+</article>

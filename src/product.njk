@@ -1,0 +1,57 @@
+---
+# One page per product in content/site.json → products, at /work/<slug>/.
+# Layout: full-screen hero with the title top-left, then a short description
+# and a column of images, pairs and video.
+pagination:
+  data: products
+  size: 1
+  alias: product
+permalink: "/work/{{ product.slug }}/"
+layout: layouts/base.njk
+template: product
+headerOverlay: true
+eleventyComputed:
+  title: "{{ product.title }} | {{ site.name }}"
+---
+<article class="product">
+  <header class="product-hero" data-page-hero>
+    <div class="product-hero__media media">
+      <img src="{{ product.hero.image }}" alt="{{ product.hero.alt }}" sizes="100vw" loading="eager" fetchpriority="high">
+    </div>
+    <div class="product-hero__content container">
+      <h1 class="product-hero__title">{{ product.title }}</h1>
+    </div>
+  </header>
+
+  <div class="product__body">
+    {% for block in product.blocks %}
+    {% if block.type == "description" %}
+    <section class="product-description">
+      <div class="product-description__text">
+        {% for paragraph in product.description %}<p>{{ paragraph }}</p>{% endfor %}
+      </div>
+    </section>
+
+    {% elif block.type == "pair" %}
+    <div class="product-pair">
+      {% for item in block.images %}
+      <figure class="product-pair__item media" data-reveal{% if loop.index0 %} style="animation-delay: .3s"{% endif %}>
+        <img src="{{ item.image }}" alt="{{ item.alt }}" sizes="(min-width: 992px) 44rem, 100vw">
+      </figure>
+      {% endfor %}
+    </div>
+
+    {% elif block.type == "video" %}
+    <figure class="product-media product-media--{{ block.size or 'full' }}" data-reveal>
+      <video src="{{ block.video }}" poster="{{ block.poster }}" autoplay muted loop playsinline aria-hidden="true"></video>
+    </figure>
+
+    {% else %}
+    {%- set sizes = "100vw" if block.size == "full" else ("(min-width: 992px) 56rem, 100vw" if block.size == "narrow" else "(min-width: 992px) 96rem, 100vw") %}
+    <figure class="product-media product-media--{{ block.size or 'wide' }}{% if block.align %} product-media--{{ block.align }}{% endif %} media" data-reveal>
+      <img src="{{ block.image }}" alt="{{ block.alt }}" sizes="{{ sizes }}">
+    </figure>
+    {% endif %}
+    {% endfor %}
+  </div>
+</article>

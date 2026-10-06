@@ -1,0 +1,35 @@
+{%- from "partials/link.njk" import link -%}
+<nav class="nav" id="nav" aria-label="Main" data-nav aria-hidden="true">
+  <div class="nav__backdrop" data-nav-close></div>
+  <div class="nav__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="nav__close" type="button" aria-label="Close menu" data-nav-close>
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+    </button>
+    <ul class="nav__list">
+      {% for item in nav.primary %}
+      <li class="nav__item">
+        <a class="nav__link hover-line" href="{{ item.href }}"><span>{{ item.label }}</span></a>
+        {% if item.children %}
+        <ul class="nav__sublist">
+          {% for child in item.children %}
+          <li><a class="nav__sublink" href="{{ child.href }}">{{ child.label }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="nav__additional">
+      <form class="search-field" action="/search/" role="search">
+        <input id="nav-search" class="search-field__input" type="search" name="q" placeholder=" " aria-label="{{ nav.searchPlaceholder }}">
+        <label class="search-field__label" for="nav-search">{{ nav.searchPlaceholder }}</label>
+        <button class="search-field__button" type="submit" aria-label="Submit search">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="6" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M12 12l5 5" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+      </form>
+      <ul class="nav__extra">
+        {% for item in nav.additional %}<li>{{ link(item) }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</nav>

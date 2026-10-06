@@ -1,0 +1,199 @@
+/* ---------- Hero ---------- */
+.home-hero {
+  position: relative;
+  height: calc(var(--vh) * 100);
+  background: var(--color-placeholder);
+  overflow: hidden;
+}
+.home-hero__media { position: absolute; inset: 0; }
+.home-hero__media img,
+.home-hero__media video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+/* Dims the photos slightly (same as brightness .85). Done as a layer on top rather
+   than a filter on the images, so the moving photos never need repainting. */
+.home-hero__media::before {
+  content: "";
+  position: absolute; inset: 0;
+  z-index: 3;
+  background: rgb(0 0 0 / .15);
+  pointer-events: none;
+}
+
+/* Slideshow: slides are stacked; main.js fades the next one in on top (.is-active)
+   while the previous stays fully visible underneath (.is-prev) until the fade ends,
+   so the hero never washes out mid-transition. Without JS the first slide shows. */
+.home-hero__slide {
+  position: absolute; inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity var(--hero-fade) ease-in-out;
+}
+.home-hero__slide.is-active { z-index: 2; opacity: 1; }
+.home-hero__slide.is-prev { z-index: 1; opacity: 1; transition: none; }
+html:not(.js) .home-hero__slide.is-first { opacity: 1; }
+
+/* Slow drift while a slide is on screen (main.js adds .is-moving when it starts
+   fading in, and sets --hero-move-duration to cover its whole time on screen, so it
+   never stops or jumps while visible). Kept small: ~6% zoom or ~1.2% pan. */
+.home-hero__slide { will-change: opacity, transform; backface-visibility: hidden; }
+.home-hero__slide.is-moving {
+  animation-duration: var(--hero-move-duration, 12s);
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+.home-hero__slide.is-moving[data-motion="zoom-in"]   { animation-name: hero-zoom-in; }
+.home-hero__slide.is-moving[data-motion="zoom-out"]  { animation-name: hero-zoom-out; }
+.home-hero__slide.is-moving[data-motion="pan-left"]  { animation-name: hero-pan-left; }
+.home-hero__slide.is-moving[data-motion="pan-right"] { animation-name: hero-pan-right; }
+@keyframes hero-zoom-in   { from { transform: scale3d(1, 1, 1); }          to { transform: scale3d(1.06, 1.06, 1); } }
+@keyframes hero-zoom-out  { from { transform: scale3d(1.06, 1.06, 1); }    to { transform: scale3d(1, 1, 1); } }
+@keyframes hero-pan-left  { from { transform: scale3d(1.06, 1.06, 1) translate3d(1.2%, 0, 0); }  to { transform: scale3d(1.06, 1.06, 1) translate3d(-1.2%, 0, 0); } }
+@keyframes hero-pan-right { from { transform: scale3d(1.06, 1.06, 1) translate3d(-1.2%, 0, 0); } to { transform: scale3d(1.06, 1.06, 1) translate3d(1.2%, 0, 0); } }
+
+/* Scrim under the header: bottom edge on desktop, top edge on smaller screens. */
+.home-hero__media::after {
+  content: "";
+  position: absolute; inset: auto 0 0;
+  z-index: 3;
+  height: 30%;
+  background-image: linear-gradient(to bottom, rgb(0 0 0 / 0), rgb(0 0 0 / .12) 55%, rgb(0 0 0 / .3));
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .home-hero { height: calc(var(--vh) * 100 - 14rem); }
+  .home-hero__media::after { inset: 0 0 auto; background-image: linear-gradient(to top, rgb(0 0 0 / 0), rgb(0 0 0 / .12) 55%, rgb(0 0 0 / .3)); }
+}
+@media (max-width: 767px) {
+  .home-hero { height: calc(var(--vh) * 100 - 9.5rem); }
+}
+
+/* ---------- Cards (image with title overlaid at the bottom) ---------- */
+.home-card { position: relative; display: block; }
+.home-card::after {
+  content: "";
+  position: absolute; inset: 0;
+  z-index: 6;
+  background: color-mix(in srgb, var(--color-bg) 10%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--slow) var(--ease);
+}
+.home-card:hover::after, .home-card:focus-visible::after { opacity: 1; }
+
+.home-card__content {
+  position: absolute; left: 0; bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-end;
+  align-content: flex-end;
+  gap: .2rem 1rem;
+  width: 100%;
+  min-height: 12rem;
+  padding: 2rem;
+  color: var(--color-on-media);
+}
+.home-card__content { background-image: linear-gradient(to bottom, rgb(0 0 0 / 0), rgb(0 0 0 / .1) 45%, rgb(0 0 0 / .32)); }
+.home-card__title { font-size: var(--text-card); line-height: var(--lh-card); }
+.home-card__info { font-size: var(--label-md); line-height: 2.2rem; color: var(--color-line); }
+
+/* Homepage horizontal cards are capped to roughly one screen tall. */
+.home-modules .media--horizontal {
+  aspect-ratio: auto;
+  padding-top: clamp(50%, calc(var(--vh) * 100 - var(--header-height) - 3rem), 75%);
+}
+.home-modules .media--vertical { aspect-ratio: auto; padding-top: 133%; }
+
+/* ---------- Module stack ---------- */
+.home-modules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--module-gap);
+  /* Extra room below the last card so it doesn't crowd the footer. */
+  padding-block: var(--module-gap) 14rem;
+}
+@media (max-width: 767px) {
+  .home-modules { padding-bottom: 8rem; }
+}
+.promo-single,
+.promo-double {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Single promo: one large card. align--center | align--left | align--right */
+.promo-single__card { max-width: min(117.2rem, 83.7%); margin-inline: auto; }
+.promo-single.align--left .promo-single__card { margin-left: 0; }
+.promo-single.align--right .promo-single__card { margin-right: 0; }
+
+/* Double promo: two cards overlapping on a diagonal.
+   Columns: [lead] [card 1] [overlap] [card 2] [trail]; card 1 spans cols 2–3,
+   card 2 spans cols 3–4, so they share the overlap column.
+   Rows: [top] [overlap] [bottom]; overlap--down-up lifts card 2, up-down lifts card 1.
+   Proportions depend on the card shapes (x = horizontal, y = vertical). */
+.promo-double {
+  --lead: 1fr; --first: 3fr; --overlap-x: .35fr; --second: 3fr; --trail: 1fr;
+  --overlap-y: min(40.5rem, 29vw);
+  display: grid;
+  grid-template-columns: var(--lead) var(--first) var(--overlap-x) var(--second) var(--trail);
+  grid-template-rows: auto var(--overlap-y) auto;
+  isolation: isolate;
+}
+.shape--xx { --first: 5.12fr; --overlap-x: 3.72fr; --second: 9.94fr; --overlap-y: min(24.5rem, 17.5vw); }
+.shape--xy { --first: 12.15fr; --overlap-x: 1.51fr; --second: 5.12fr; }
+.shape--yx { --first: 5.12fr; --overlap-x: 1.51fr; --second: 12.15fr; }
+/* emphasis: "second" in site.json makes the second card the large one in a horizontal + vertical pair. */
+.shape--xy.emphasis--second { --first: 6fr; --overlap-x: 1.5fr; --second: 5.5fr; }
+.shape--yy { --first: 3.78fr; --overlap-x: .65fr; --second: 2.28fr; --overlap-y: min(40.5rem, 40vh); max-width: min(140rem, 135vh); }
+
+.promo-double__card { position: relative; pointer-events: none; }
+.promo-double__card .home-card { pointer-events: auto; }
+.promo-double__card:nth-child(1) { grid-column: 2 / span 2; z-index: 0; }
+.promo-double__card:nth-child(2) { grid-column: 3 / span 2; z-index: 1; }
+.overlap--down-up .promo-double__card:nth-child(1) { grid-row: 2 / span 2; }
+.overlap--down-up .promo-double__card:nth-child(2) { grid-row: 1 / span 2; }
+.overlap--up-down .promo-double__card:nth-child(1) { grid-row: 1 / span 2; }
+.overlap--up-down .promo-double__card:nth-child(2) { grid-row: 2 / span 2; }
+
+/* The second card sits on top of the first. Hovering the
+   first card's visible part fades in a copy above both so its whole image shows. */
+.promo-double__clone {
+  position: absolute; inset: 0;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--slow) var(--ease);
+}
+.promo-double__card:nth-child(1):has(> .home-card:hover) { z-index: 2; }
+.promo-double__card:nth-child(1):has(> .home-card:hover) .promo-double__clone,
+.promo-double__card:nth-child(1):has(> .home-card:focus-visible) .promo-double__clone { opacity: 1; }
+.promo-double__clone .home-card::after { opacity: 1; }
+
+/* Parallax: main.js sets --p on each [data-parallax] container from 1 (its top a
+   full viewport below the top edge) through 0 (top edge at the top of the viewport)
+   to -1 (a viewport past it). Cards sit lower on the way in and rise a little
+   faster than the page. Only the lifted card in each pair moves; vertical cards in
+   mixed pairs travel twice as far. */
+.promo-single__card,
+.promo-double__card .home-card,
+.promo-double__clone .home-card {
+  transform: translate3d(0, calc(var(--p, 0) * var(--shift, 0rem)), 0);
+  will-change: transform;
+}
+.promo-single[data-parallax] { --shift: 4rem; }
+.overlap--up-down .promo-double__card:nth-child(1),
+.overlap--down-up .promo-double__card:nth-child(2) { --shift: 4rem; }
+.overlap--up-down.shape--yx .promo-double__card:nth-child(1),
+.overlap--down-up.shape--xy .promo-double__card:nth-child(2) { --shift: 8rem; }
+
+@media (max-width: 519px) {
+  .promo-single { padding-inline: 0; }
+  .promo-single__card { max-width: none; }
+  .promo-double { --lead: 0fr; --trail: 0fr; }
+  .home-card__content { padding: 1rem; }
+}

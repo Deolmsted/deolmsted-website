@@ -1,0 +1,321 @@
+{
+  "site": {
+    "name": "De Olmsted",
+    "title": "De Olmsted",
+    "description": "De Olmsted. Placeholder description for search engines.",
+    "logo": "/assets/brand/logo.svg",
+    "favicon": "/assets/brand/favicon.svg",
+    "faviconPng": "/assets/brand/favicon.png",
+    "appleTouchIcon": "/assets/brand/apple-touch-icon.png",
+    "lang": "en"
+  },
+  "nav": {
+    "primary": [
+      {
+        "label": "Work",
+        "href": "/work/"
+      },
+      {
+        "label": "Disciplines",
+        "href": "/disciplines/"
+      },
+      {
+        "label": "Leadership",
+        "href": "/leadership/"
+      }
+    ],
+    "searchPlaceholder": "Search",
+    "additional": [
+      {
+        "label": "Newsletter",
+        "dialog": "newsletter"
+      },
+      {
+        "label": "Project Inquiries",
+        "dialog": "inquiry"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://instagram.com/",
+        "external": true
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://linkedin.com/",
+        "external": true
+      }
+    ]
+  },
+  "hero": {
+    "video": "/assets/video/atmosfar-video1.mp4",
+    "poster": "/assets/video/atmosfar-video1-poster.jpg",
+    "slides": [],
+    "slideSeconds": 7
+  },
+  "modules": [
+    {
+      "type": "double",
+      "overlap": "down-up",
+      "cards": [
+        {
+          "title": "Kype Pro",
+          "info": "Running shoe",
+          "href": "/work/kype-pro/",
+          "image": "/assets/images/kype-pro-img10.webp",
+          "orientation": "horizontal",
+          "alt": "Runners in pink Kype Pro shoes crossing a city street"
+        },
+        {
+          "title": "Disciplines",
+          "info": "",
+          "href": "/disciplines/",
+          "image": "/assets/images/craft-fit-img2.jpg",
+          "orientation": "vertical",
+          "alt": "Model in a grey jacket and running tights standing in profile against a pale backdrop"
+        }
+      ]
+    },
+    {
+      "type": "single",
+      "align": "left",
+      "card": {
+        "title": "Atmosfar",
+        "info": "Running shoe",
+        "href": "/work/atmosfar/",
+        "image": "/assets/images/atmosfar-img4.webp",
+        "orientation": "horizontal",
+        "alt": "Three Atmosfär 1 running shoes in white, black and orange"
+      }
+    },
+    {
+      "type": "double",
+      "overlap": "up-down",
+      "emphasis": "second",
+      "cards": [
+        {
+          "title": "Leadership",
+          "info": "",
+          "href": "/leadership/",
+          "image": "/assets/images/endurance-3-img6.webp",
+          "orientation": "horizontal",
+          "alt": "Runner on a quiet road between rock walls, seen from an open van"
+        },
+        {
+          "title": "Endurance 3",
+          "info": "Running shoe",
+          "href": "/work/endurance-3/",
+          "image": "/assets/images/endurance-3-img4.webp",
+          "orientation": "vertical",
+          "alt": "Woman wearing Endurance 3 shoes sitting in the open back of a van"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "links": [
+      {
+        "label": "Newsletter",
+        "dialog": "newsletter"
+      },
+      {
+        "label": "Inquiries",
+        "dialog": "inquiry"
+      },
+      {
+        "label": "FAQs",
+        "href": "/faqs/"
+      },
+      {
+        "label": "Instagram",
+        "href": "https://instagram.com/",
+        "external": true
+      }
+    ],
+    "legal": [
+      {
+        "label": "© 2026 De Olmsted"
+      },
+      {
+        "label": "Accessibility",
+        "href": "/accessibility/"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy/"
+      }
+    ]
+  },
+  "dialogs": {
+    "newsletter": {
+      "title": "Newsletter",
+      "description": "Placeholder: sign up to receive occasional news from the studio.",
+      "interestsLabel": "I'm interested in",
+      "interests": [
+        "Studio news",
+        "New projects",
+        "Events"
+      ],
+      "submit": "Subscribe",
+      "success": "Thank you — you're on the list."
+    },
+    "inquiry": {
+      "title": "Project Inquiry",
+      "description": "Placeholder: tell us a little about your project and we'll be in touch.",
+      "submit": "Send",
+      "success": "Thank you — we'll be in touch soon."
+    }
+  },
+  "cookies": {
+    "text": "This site uses cookies to deliver a better experience.",
+    "button": "Accept"
+  },
+  "stubPages": [
+    {
+      "path": "/work/kype-pro/",
+      "title": "Kype Pro"
+    },
+    {
+      "path": "/work/endurance-3/",
+      "title": "Endurance 3"
+    },
+    {
+      "path": "/work/alma-mater/",
+      "title": "Alma Mater",
+      "subnav": "work"
+    },
+    {
+      "path": "/work/spartan/",
+      "title": "Spartan",
+      "subnav": "work"
+    },
+    {
+      "path": "/disciplines/",
+      "title": "Disciplines"
+    },
+    {
+      "path": "/leadership/",
+      "title": "Leadership"
+    },
+    {
+      "path": "/faqs/",
+      "title": "FAQs"
+    },
+    {
+      "path": "/accessibility/",
+      "title": "Accessibility"
+    },
+    {
+      "path": "/privacy-policy/",
+      "title": "Privacy Policy"
+    },
+    {
+      "path": "/search/",
+      "title": "Search"
+    }
+  ],
+  "work": {
+    "title": "Work",
+    "projects": [
+      {
+        "title": "Atmosfar 1",
+        "info": "Running shoe",
+        "href": "/work/atmosfar/",
+        "image": "/assets/images/atmosfar-img5.webp",
+        "orientation": "vertical",
+        "alt": "Runner in Atmosfär 1 shoes crossing a sunlit walkway striped with shadows"
+      },
+      {
+        "title": "Kype Pro",
+        "info": "Running shoe",
+        "href": "/work/kype-pro/",
+        "image": "/assets/images/kype-pro-img11.webp",
+        "orientation": "horizontal",
+        "alt": "Orange Kype Pro shoe hanging by its laces in a dark locker"
+      },
+      {
+        "title": "Endurance 3",
+        "info": "Running shoe",
+        "href": "/work/endurance-3/",
+        "image": "/assets/images/endurance-3-img3.webp",
+        "orientation": "vertical",
+        "alt": "Close-up of a runner's legs in white Endurance 3 shoes on asphalt"
+      }
+    ],
+    "subnav": [
+      {
+        "label": "Craft",
+        "href": "/work/"
+      },
+      {
+        "label": "Alma Mater",
+        "href": "/work/alma-mater/"
+      },
+      {
+        "label": "Spartan",
+        "href": "/work/spartan/"
+      }
+    ]
+  },
+  "products": [
+    {
+      "slug": "atmosfar",
+      "title": "Craft – Atmosfar",
+      "hero": {
+        "image": "/assets/images/atmosfar-img6.webp",
+        "alt": "A pair of white and blue Atmosfär 1 shoes on speckled terrazzo in hard sunlight"
+      },
+      "description": [
+        "Atmosfär 1 is a max-cushion running shoe engineered to deliver exceptional comfort, impact protection, and effortless performance on long-distance runs. Developed in collaboration with Craft Elite Team athlete Tommy Rivs, this innovative running shoe was designed to help runners go farther while reducing the physical strain of high-mileage training. Inspired by the ultrafast Kype Pro, Atmosfär 1 features an ultra-high stack height of over 50 mm and an updated Px Foam midsole with a softer formula that delivers an ideal balance of plush cushioning, lightweight responsiveness, and energy return for a smooth, protected ride. A lightweight two-layer engineered mesh upper made with 55% recycled materials enhances breathability and comfort, while the high-traction outsole provides confident grip on roads and light gravel paths. Finished with Craft Endurance Fit®, featuring a secure heel, locked-in midfoot, and spacious forefoot, Atmosfär 1 offers lasting comfort and stability whether you're marathon training or logging easy long runs."
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "size": "narrow",
+          "image": "/assets/images/atmosfar-img7.webp",
+          "alt": "Low-angle view of a runner in Atmosfär 1 shoes striding along a concrete underpass"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "image": "/assets/images/atmosfar-img2.webp",
+          "alt": "Runner in Atmosfär 1 shoes on a wide stone staircase below a modern stadium",
+          "align": "right"
+        },
+        {
+          "type": "video",
+          "size": "full",
+          "video": "/assets/video/atmosfar-video1.mp4",
+          "poster": "/assets/video/atmosfar-video1-poster.jpg"
+        },
+        {
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/atmosfar-img3.webp",
+              "alt": "Close-up of the Atmosfär 1 engineered mesh upper and blue foam midsole"
+            },
+            {
+              "image": "/assets/images/atmosfar-img1.webp",
+              "alt": "Runner seated on concrete steps tying the laces of white and blue Atmosfär 1 shoes"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "size": "wide",
+          "image": "/assets/images/atmosfar-img4.webp",
+          "alt": "Three Atmosfär 1 running shoes in white, black and orange"
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "image": "/assets/images/atmosfar-img5.webp",
+          "alt": "Runner in Atmosfär 1 shoes crossing a sunlit walkway striped with shadows"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+// Site behavior. Vanilla ES module, no dependencies.
+//   Header states · menu panel · dialogs + forms · cookie banner
+//   card parallax · hero slideshow · reveal on scroll · image fade-in · loading bar + page fades
+
+const root = document.documentElement;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const desktop = window.matchMedia('(min-width: 1024px)');
+
+const onScroll = (fn) => {
+  let queued = false;
+  window.addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; fn(); });
+  }, { passive: true });
+  window.addEventListener('resize', fn);
+  fn();
+};
+
+// ---------- Scroll lock (menu + dialogs) ----------
+const locks = new Set();
+function lockScroll(key, on) {
+  on ? locks.add(key) : locks.delete(key);
+  root.classList.toggle('is-locked', locks.size > 0);
+}
+
+// ---------- Color helpers ----------
+// Accepts #rgb, #rrggbb or rgb()/rgba(); returns [r, g, b] or the fallback.
+function parseColor(value, fallback) {
+  const v = value.trim();
+  let m = v.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (m) {
+    const hex = m[1].length === 3 ? [...m[1]].map((c) => c + c).join('') : m[1];
+    return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  }
+  m = v.match(/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/i);
+  return m ? m.slice(1, 4).map(Number) : fallback;
+}
+const mixColor = (a, b, t) => `rgb(${a.map((c, i) => Math.round(c + (b[i] - c) * t)).join(',')})`;
+
+// ---------- Header ----------
+function initHeader() {
+  const header = document.querySelector('[data-header]');
+  if (!header) return;
+  const hero = document.querySelector('[data-hero]');
+  const pageHero = document.querySelector('[data-page-hero]');
+  const cookies = document.querySelector('[data-cookies]');
+  const tokens = getComputedStyle(document.documentElement);
+  const fromColor = parseColor(tokens.getPropertyValue('--color-on-media'), [255, 255, 255]);
+  const toColor = parseColor(tokens.getPropertyValue('--color-ink'), [19, 19, 15]);
+  let lastY = window.scrollY;
+  let travel = 0; // distance scrolled in the current direction (+ down, - up)
+
+  onScroll(() => {
+    const y = window.scrollY;
+    const h = header.offsetHeight;
+
+    if (hero && desktop.matches) {
+      // Desktop homepage: progress through the hero drives position and color
+      // continuously; the background fills in once the hero is fully past.
+      const progress = Math.max(0, Math.min(1, y / hero.offsetHeight));
+      header.style.setProperty('--header-offset', progress.toFixed(4));
+      header.style.setProperty('--header-color', mixColor(fromColor, toColor, progress));
+      header.toggleAttribute('data-solid', progress >= 1);
+      cookies?.classList.toggle('is-down', y > 0);
+    } else if (hero) {
+      // Smaller screens: header is fixed at the top; solid once the hero is behind it.
+      header.style.removeProperty('--header-offset');
+      header.style.removeProperty('--header-color');
+      const solid = y >= hero.offsetHeight - h * 1.5 - 1;
+      header.toggleAttribute('data-solid', solid);
+      // Cookie banner sits above the header until the header leaves the bottom edge.
+      cookies?.classList.toggle('is-down', y > 0);
+    } else if (!locks.size) {
+      // Inner pages: tuck away while scrolling down, return on scroll up.
+      // Over a product hero the header stays transparent until the hero is past.
+      if (pageHero) header.toggleAttribute('data-solid', y >= pageHero.offsetHeight - h);
+      // Waits for a deliberate scroll in one direction, so small wobbles don't flick it.
+      const delta = y - lastY;
+      travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta;
+      if (y <= h) header.removeAttribute('data-collapsed');
+      else if (travel > 12) header.setAttribute('data-collapsed', '');
+      else if (travel < -24) header.removeAttribute('data-collapsed');
+      // Lets sticky elements below the header (e.g. the Work subnav) follow it.
+      root.classList.toggle('header-collapsed', header.hasAttribute('data-collapsed'));
+    }
+    lastY = y;
+  });
+}
+
+// ---------- Focus trap ----------
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), textarea, select, [tabindex]:not([tabindex="-1"])';
+function trapFocus(container, event) {
+  if (event.key !== 'Tab') return;
+  const items = [...container.querySelectorAll(FOCUSABLE)].filter((el) => el.offsetParent !== null);
+  if (!items.length) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (event.shiftKey && document.activeElement === first) { last.focus(); event.preventDefault(); }
+  else if (!event.shiftKey && document.activeElement === last) { first.focus(); event.preventDefault(); }
+}
+
+// ---------- Menu panel ----------
+function initNav() {
+  const nav = document.querySelector('[data-nav]');
+  const opener = document.querySelector('[data-nav-open]');
+  if (!nav || !opener) return;
+  const panel = nav.querySelector('.nav__panel');
+
+  const setOpen = (open) => {
+    nav.classList.toggle('is-open', open);
+    nav.setAttribute('aria-hidden', String(!open));
+    opener.setAttribute('aria-expanded', String(open));
+    lockScroll('nav', open);
+    if (open) setTimeout(() => nav.querySelector('.nav__close')?.focus({ preventScroll: true }), 50);
+    else opener.focus({ preventScroll: true });
+  };
+
+  opener.addEventListener('click', () => setOpen(true));
+  nav.querySelectorAll('[data-nav-close]').forEach((el) => el.addEventListener('click', () => setOpen(false)));
+  nav.addEventListener('keydown', (e) => (e.key === 'Escape' ? setOpen(false) : trapFocus(panel, e)));
+  // Opening a dialog from the menu closes the menu first.
+  nav.addEventListener('click', (e) => { if (e.target.closest('[data-dialog-open]')) setOpen(false); });
+}
+
+// ---------- Dialogs + forms ----------
+function initDialogs() {
+  const dialogs = document.querySelectorAll('[data-dialog]');
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-dialog-open]');
+    if (!trigger) return;
+    const dialog = document.querySelector(`[data-dialog="${trigger.dataset.dialogOpen}"]`);
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    lockScroll('dialog', true);
+  });
+
+  dialogs.forEach((dialog) => {
+    dialog.addEventListener('close', () => {
+      lockScroll('dialog', false);
+      // Reset a sent form so it's fresh next time.
+      const form = dialog.querySelector('[data-form]');
+      if (form?.classList.contains('is-sent')) { form.reset(); form.classList.remove('is-sent'); }
+    });
+    dialog.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog.close());
+    // Click outside the box closes.
+    dialog.addEventListener('click', (e) => { if (!e.target.closest('.dialog__box')) dialog.close(); });
+  });
+
+  // Front-end validation + success state. TODO: send to a real endpoint.
+  document.querySelectorAll('[data-form]').forEach((form) => {
+    form.addEventListener('input', (e) => e.target.closest('.field')?.classList.remove('has-error'));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let firstInvalid = null;
+      form.querySelectorAll('.field__input').forEach((input) => {
+        const bad = !input.checkValidity();
+        input.closest('.field').classList.toggle('has-error', bad);
+        if (bad && !firstInvalid) firstInvalid = input;
+      });
+      if (firstInvalid) { firstInvalid.focus(); return; }
+      form.classList.add('is-sent');
+    });
+  });
+}
+
+// ---------- Cookie banner ----------
+function initCookies() {
+  const banner = document.querySelector('[data-cookies]');
+  if (!banner) return;
+  const KEY = 'cookies-accepted';
+  let accepted = false;
+  try { accepted = localStorage.getItem(KEY) === '1'; } catch {}
+  if (accepted) { banner.remove(); return; }
+  setTimeout(() => banner.classList.add('is-visible'), 800);
+  banner.querySelector('[data-cookies-accept]').addEventListener('click', () => {
+    banner.classList.remove('is-visible');
+    try { localStorage.setItem(KEY, '1'); } catch {}
+  });
+}
+
+// ---------- Parallax ----------
+// Sets --p on each [data-parallax] container from its top edge's position:
+// 1 when the top is a full viewport below the top of the screen, 0 at the top
+// edge, -1 a viewport above it. CSS turns --p into a small translateY on the
+// card inside, so the container itself never moves and measurements stay stable.
+function initParallax() {
+  const targets = [...document.querySelectorAll('[data-parallax]')];
+  if (!targets.length) return;
+  const visible = new Set();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => (en.isIntersecting ? visible.add(en.target) : visible.delete(en.target)));
+  }, { rootMargin: '50% 0px' });
+  targets.forEach((el) => io.observe(el));
+
+  const update = () => {
+    // Runs regardless of Reduce Motion (client decision).
+    const vh = window.innerHeight;
+    visible.forEach((el) => {
+      const p = Math.max(-1, Math.min(1, el.getBoundingClientRect().top / vh));
+      el.style.setProperty('--p', p.toFixed(4));
+    });
+  };
+  onScroll(update);
+}
+
+// ---------- Hero slideshow ----------
+// Fades the first slide in once loaded, then crossfades to the next every
+// data-slide-seconds. Pauses while the hero is off-screen or the tab is hidden,
+// and never shows a slide before its image has loaded and decoded.
+function initHeroSlideshow() {
+  const hero = document.querySelector('[data-hero]');
+  const slides = hero ? [...hero.querySelectorAll('.home-hero__slide')] : [];
+  if (!slides.length) return;
+
+  const holdMs = (Number(hero.dataset.slideSeconds) || 7) * 1000;
+  const loaded = (img) => (img.complete && img.naturalWidth)
+    ? Promise.resolve()
+    : new Promise((resolve) => {
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+      });
+  // Download *and* decode before showing, so the crossfade's first frame isn't a stall.
+  const ready = (img) => loaded(img).then(() => img.decode?.()).catch(() => {});
+  const fadeMs = () => parseFloat(getComputedStyle(slides[0]).transitionDuration) * 1000 || 0;
+
+  let current = 0;
+  let inView = true;
+  const show = (i) => {
+    slides.forEach((s, k) => s.setAttribute('aria-hidden', String(k !== i)));
+    // Restart the slow zoom/pan from its first frame.
+    slides[i].classList.remove('is-moving');
+    void slides[i].offsetWidth;
+    slides[i].classList.add('is-moving', 'is-active');
+  };
+
+  ready(slides[0]).then(() => {
+    // A slide is on screen for holdMs + one fade; one more fade of slack means the
+    // drift never reaches its end and stops while the slide is still visible.
+    hero.style.setProperty('--hero-move-duration', `${(holdMs + 2 * fadeMs()) / 1000}s`);
+    show(0);
+    if (slides.length < 2) return;
+
+    new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }).observe(hero);
+
+    const advance = async () => {
+      if (document.hidden || !inView) { setTimeout(advance, 1000); return; }
+      const next = (current + 1) % slides.length;
+      await ready(slides[next]);
+      const prev = slides[current];
+      // Keep the outgoing slide fully visible underneath until the new one has faded in.
+      prev.classList.remove('is-active');
+      prev.classList.add('is-prev');
+      show(next);
+      current = next;
+      // Once the new slide fully covers it, the old one can stop moving and hide.
+      setTimeout(() => prev.classList.remove('is-prev', 'is-moving'), fadeMs());
+      setTimeout(advance, holdMs);
+    };
+    setTimeout(advance, holdMs);
+  });
+}
+
+// ---------- Reveal on scroll ----------
+// Elements marked [data-reveal] (Work cards) fade in and rise as they enter the viewport, once.
+function initReveal() {
+  const items = [...document.querySelectorAll('[data-reveal]')];
+  if (!items.length) return;
+  const reveal = (el) => el.classList.add('is-revealed');
+  if (!('IntersectionObserver' in window)) { items.forEach(reveal); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      io.unobserve(entry.target);
+      reveal(entry.target);
+    });
+  }, { rootMargin: '0px 0px -5% 0px' });
+  items.forEach((el) => io.observe(el));
+}
+
+// ---------- Image fade-in ----------
+// Each photo fades in over its placeholder once it has loaded and scrolled into view.
+function initImageReveal() {
+  const images = [...document.querySelectorAll('.media img')];
+  if (!images.length) return;
+  const show = (img) => img.classList.add('is-shown');
+  // The fade runs even with Reduce Motion on: it changes opacity only, nothing moves.
+  if (!('IntersectionObserver' in window)) { images.forEach(show); return; }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(({ isIntersecting, target: img }) => {
+      if (!isIntersecting) return;
+      io.unobserve(img);
+      if (img.complete && img.naturalWidth) show(img);
+      else {
+        img.addEventListener('load', () => show(img), { once: true });
+        img.addEventListener('error', () => show(img), { once: true });
+      }
+    });
+  }, { rootMargin: '0px 0px -5% 0px' });
+  images.forEach((img) => io.observe(img));
+}
+
+// ---------- Loading bar + page fade between internal pages ----------
+function initPageTransitions() {
+  const bar = document.querySelector('[data-loading-bar]');
+  const isInternal = (a) =>
+    a && a.origin === location.origin && !a.target && !a.hasAttribute('download') &&
+    !(a.pathname === location.pathname && a.hash);
+
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!isInternal(a) || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (reducedMotion.matches) return;
+    e.preventDefault();
+    root.classList.add('is-leaving');
+    if (bar) {
+      bar.classList.add('is-active');
+      requestAnimationFrame(() => bar.style.setProperty('--progress', '.7'));
+    }
+    setTimeout(() => { location.href = a.href; }, 400);
+  });
+
+  // Coming back via the browser's back/forward cache: undo the fade.
+  window.addEventListener('pageshow', () => {
+    root.classList.remove('is-leaving');
+    bar?.classList.remove('is-active');
+    bar?.style.setProperty('--progress', '0');
+  });
+}
+
+// --vh fallback for browsers without svh units.
+if (!CSS.supports('height', '100svh')) {
+  const setVh = () => document.body.style.setProperty('--vh', `${window.innerHeight * 0.01}px`);
+  setVh();
+  window.addEventListener('resize', setVh);
+}
+
+initHeader();
+initNav();
+initDialogs();
+initCookies();
+initParallax();
+initHeroSlideshow();
+initReveal();
+initImageReveal();
+initPageTransitions();

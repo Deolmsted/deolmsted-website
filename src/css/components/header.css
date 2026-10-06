@@ -1,0 +1,103 @@
+/* Header
+   - Inner pages: sticky at the top, solid background. Slides up when scrolling
+     down, back in when scrolling up (main.js sets [data-collapsed]).
+   - Product pages (.header--overlay): fixed over the hero in white, solid once
+     past it, and otherwise behaves like the inner-page header.
+   - Homepage (.header--home): rendered after the hero.
+       ≥1024px: overlaps the bottom edge of the hero in white, then sticks to
+                the top once scrolled and turns solid ([data-solid]).
+       <1024px: fixed at the top over the hero in white, solid once past it. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  width: 100%;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  font-size: var(--text-md);
+  line-height: var(--lh-md);
+  transition: background-color var(--fast) linear, color var(--fast) linear, transform var(--header-show);
+}
+.header[data-collapsed] {
+  transform: translate3d(0, -100%, 0);
+  transition: background-color var(--fast) linear, color var(--fast) linear, transform var(--header-hide);
+}
+
+.header--home, .header--overlay { color: var(--color-on-media); background-color: transparent; }
+.header--home[data-solid], .header--overlay[data-solid] { color: var(--color-ink); background-color: color-mix(in srgb, var(--color-bg) 90%, transparent); }
+
+/* Desktop homepage: the header starts on the hero's bottom edge and is driven by
+   --header-offset (0 → 1 as the hero scrolls away, set in main.js). It sticks one
+   header-height above the viewport and the offset slides it down into place, so it
+   rises a little slower than the page and lands at the top exactly as the hero
+   leaves. --header-color blends white → ink over the same range. No transitions
+   on color/transform here: they follow the scroll directly. */
+@media (min-width: 1024px) {
+  .header--home {
+    margin-top: calc(var(--header-height) * -1);
+    top: calc(var(--header-height) * -1);
+    color: var(--header-color, var(--color-on-media));
+    transform: translate3d(0, calc(var(--header-offset, 0) * var(--header-height)), 0);
+    transition: background-color var(--fast) linear;
+  }
+}
+@media (max-width: 1023px) {
+  .header--home { position: fixed; top: 0; left: 0; }
+}
+
+/* Product pages (.header--overlay): fixed over the full-screen hero in white,
+   solid once past it; hides on scroll-down like other inner pages. */
+.header--overlay { position: fixed; top: 0; left: 0; }
+
+.header__container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+}
+
+.header__logo { display: block; padding: 1.5rem; margin: -1.5rem; }
+.header__logo svg, .header__logo img { width: 20.8rem; height: auto; }
+
+/* Inline primary links, centered (desktop only). */
+.header__menu {
+  position: absolute; inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.header__menu a { padding: 1rem 2.5rem; pointer-events: auto; }
+
+/* "…" menu button with a soft circle on hover. */
+.burger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 5.2rem;
+  padding: 0 1.5rem;
+  margin: 0 -1.5rem;
+}
+.burger svg { width: 2.2rem; fill: currentColor; overflow: visible; }
+.burger::before {
+  content: "";
+  position: absolute; top: 50%; left: 50%;
+  width: 3.6rem; height: 3.6rem;
+  margin: -1.8rem 0 0 -1.8rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--fast) var(--ease);
+  pointer-events: none;
+}
+.burger:hover::before, .burger:focus-visible::before { opacity: .1; }
+
+@media (max-width: 1023px) {
+  .header__menu { display: none; }
+}
+@media (max-width: 767px) {
+  .header__logo { padding: 1rem; margin: -1rem; }
+  .header__logo svg, .header__logo img { width: 17.3rem; }
+  .burger { padding: 0 1rem; margin: 0 -1rem; }
+}

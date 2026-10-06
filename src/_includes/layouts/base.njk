@@ -1,0 +1,47 @@
+{%- from "partials/link.njk" import link -%}
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="icon" href="{{ site.faviconPng }}" sizes="64x64">
+  <link rel="icon" href="{{ site.favicon }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ site.appleTouchIcon }}">
+  <link rel="stylesheet" href="/css/main.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body class="template-{{ template or 'page' }}" data-page>
+  <div class="loading-bar" data-loading-bar></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  {#- The homepage renders the header itself, after the hero. #}
+  {% if not isHome %}{% include "partials/header.njk" %}{% endif %}
+
+  {% include "partials/nav.njk" %}
+
+  <main id="main" class="main">
+    {{ content | safe }}
+  </main>
+
+  <footer class="footer">
+    <div class="footer__container container">
+      <ul class="footer__links">
+        {% for item in footer.links %}<li>{{ link(item) }}</li>{% endfor %}
+      </ul>
+      <ul class="footer__legal">
+        {% for item in footer.legal %}<li>{{ link(item) }}</li>{% endfor %}
+      </ul>
+    </div>
+  </footer>
+
+  {% include "partials/dialogs.njk" %}
+
+  <div class="cookies" role="region" aria-label="Cookie notice" data-cookies>
+    <p class="cookies__text">{{ cookies.text }}</p>
+    <button class="cookies__button" type="button" data-cookies-accept><span>{{ cookies.button }}</span></button>
+  </div>
+</body>
+</html>
