@@ -70,8 +70,10 @@
 }
 .header__menu a { padding: 1rem 2.5rem; pointer-events: auto; }
 
-/* "…" menu button with a soft circle on hover. */
-.burger {
+.header__actions { display: flex; align-items: center; gap: 1.6rem; }
+
+/* "…" menu button and theme toggle, each with a soft circle on hover. */
+.burger, .theme-toggle {
   position: relative;
   display: flex;
   align-items: center;
@@ -80,7 +82,10 @@
   margin: 0 -1.5rem;
 }
 .burger svg { width: 2.2rem; fill: currentColor; overflow: visible; }
-.burger::before {
+.theme-toggle svg { width: 2rem; }
+.theme-toggle__sun, [data-theme="dark"] .theme-toggle__moon { display: none; }
+[data-theme="dark"] .theme-toggle__sun { display: block; }
+.burger::before, .theme-toggle::before {
   content: "";
   position: absolute; top: 50%; left: 50%;
   width: 3.6rem; height: 3.6rem;
@@ -91,7 +96,8 @@
   transition: opacity var(--fast) var(--ease);
   pointer-events: none;
 }
-.burger:hover::before, .burger:focus-visible::before { opacity: .1; }
+.burger:hover::before, .burger:focus-visible::before,
+.theme-toggle:hover::before, .theme-toggle:focus-visible::before { opacity: .1; }
 
 @media (max-width: 1023px) {
   .header__menu { display: none; }
@@ -99,5 +105,6 @@
 @media (max-width: 767px) {
   .header__logo { padding: 1rem; margin: -1rem; }
   .header__logo svg, .header__logo img { width: 17.3rem; }
-  .burger { padding: 0 1rem; margin: 0 -1rem; }
+  .header__actions { gap: 1rem; }
+  .burger, .theme-toggle { padding: 0 1rem; margin: 0 -1rem; }
 }

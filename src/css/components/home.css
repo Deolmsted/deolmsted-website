@@ -98,7 +98,7 @@ html:not(.js) .home-hero__slide.is-first { opacity: 1; }
 }
 .home-card__content { background-image: linear-gradient(to bottom, rgb(0 0 0 / 0), rgb(0 0 0 / .1) 45%, rgb(0 0 0 / .32)); }
 .home-card__title { font-size: var(--text-card); line-height: var(--lh-card); }
-.home-card__info { font-size: var(--label-md); line-height: 2.2rem; color: var(--color-line); }
+.home-card__info { font-size: var(--label-md); line-height: 2.2rem; color: var(--color-on-media-muted); }
 
 /* Homepage horizontal cards are capped to roughly one screen tall. */
 .home-modules .media--horizontal {

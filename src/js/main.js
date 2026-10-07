@@ -1,5 +1,5 @@
 // Site behavior. Vanilla ES module, no dependencies.
-//   Header states · menu panel · dialogs + forms
+//   Theme toggle · header states · menu panel · dialogs + forms
 //   card parallax · hero slideshow · reveal on scroll · image fade-in · loading bar + page fades
 
 const root = document.documentElement;
@@ -38,6 +38,30 @@ function parseColor(value, fallback) {
 }
 const mixColor = (a, b, t) => `rgb(${a.map((c, i) => Math.round(c + (b[i] - c) * t)).join(',')})`;
 
+// ---------- Theme toggle ----------
+// Light is the default; dark is remembered in localStorage (applied before paint
+// by the inline script in base.njk). Fires 'themechange' on <html> when switched.
+function initTheme() {
+  const buttons = document.querySelectorAll('[data-theme-toggle]');
+  const sync = () => {
+    const dark = root.dataset.theme === 'dark';
+    buttons.forEach((b) => b.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`));
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const dark = root.dataset.theme !== 'dark';
+    // Switch with transitions off so everything (e.g. the header's color fade) changes at once.
+    root.classList.add('theme-switching');
+    if (dark) root.dataset.theme = 'dark';
+    else delete root.dataset.theme;
+    void document.body.offsetHeight; // apply the new colors before transitions come back
+    root.classList.remove('theme-switching');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+    sync();
+    root.dispatchEvent(new Event('themechange'));
+  }));
+  sync();
+}
+
 // ---------- Header ----------
 function initHeader() {
   const header = document.querySelector('[data-header]');
@@ -46,11 +70,11 @@ function initHeader() {
   const pageHero = document.querySelector('[data-page-hero]');
   const tokens = getComputedStyle(document.documentElement);
   const fromColor = parseColor(tokens.getPropertyValue('--color-on-media'), [255, 255, 255]);
-  const toColor = parseColor(tokens.getPropertyValue('--color-ink'), [19, 19, 15]);
+  let toColor = parseColor(tokens.getPropertyValue('--color-ink'), [19, 19, 15]);
   let lastY = window.scrollY;
   let travel = 0; // distance scrolled in the current direction (+ down, - up)
 
-  onScroll(() => {
+  const update = () => {
     const y = window.scrollY;
     const h = header.offsetHeight;
 
@@ -81,6 +105,12 @@ function initHeader() {
       root.classList.toggle('header-collapsed', header.hasAttribute('data-collapsed'));
     }
     lastY = y;
+  };
+  onScroll(update);
+  // The homepage header blends toward the ink color, which differs per theme.
+  root.addEventListener('themechange', () => {
+    toColor = parseColor(getComputedStyle(root).getPropertyValue('--color-ink'), toColor);
+    update();
   });
 }
 
@@ -318,6 +348,7 @@ if (!CSS.supports('height', '100svh')) {
   window.addEventListener('resize', setVh);
 }
 
+initTheme();
 initHeader();
 initNav();
 initDialogs();

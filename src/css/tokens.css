@@ -15,10 +15,13 @@
   --color-muted: #828282;       /* secondary text, footer */
   --color-accent: #7b665f;      /* dialog titles, sub-links on hover, form labels */
   --color-placeholder: #daddd3; /* image loading background */
-  --color-line: #d4d4d4;        /* rules, field underlines, info text on images */
+  --color-line: #d4d4d4;        /* rules, field underlines */
   --color-on-media: #ffffff;    /* text over images */
+  --color-on-media-muted: #d4d4d4; /* info text over images */
+  --color-button-hover: #ffffff; /* outlined button fill on hover */
   --color-error: #b22222;
   --scrim: rgb(0 0 0 / .5);     /* menu + dialog backdrops */
+  color-scheme: light;
 
   /* Type scale (rem = 10px) */
   --text-body: 1.8rem;   --lh-body: 2.6rem;
@@ -49,6 +52,22 @@
      little quicker than returning, and both ease out so neither starts abruptly. */
   --header-hide: .45s cubic-bezier(.4, 0, .2, 1);
   --header-show: .65s cubic-bezier(.16, 1, .3, 1);       /* hero slideshow crossfade (time per slide is hero.slideSeconds in site.json) */
+}
+
+/* Dark theme: navy background. Set by the header toggle (html[data-theme="dark"]),
+   remembered in localStorage. Colors over images stay the same in both themes. */
+:root[data-theme="dark"] {
+  --color-bg: #0f1b2d;
+  --color-bg-alt: #16243a;
+  --color-ink: #eceee8;
+  --color-muted: #9aa5b8;
+  --color-accent: #c3cee0;
+  --color-placeholder: #1b2a42;
+  --color-line: #314363;
+  --color-button-hover: rgb(255 255 255 / .06);
+  --color-error: #ff8a80;
+  --scrim: rgb(2 8 18 / .65);
+  color-scheme: dark;
 }
 
 @media (max-width: 767px) {

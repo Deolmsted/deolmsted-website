@@ -64,6 +64,11 @@
   transition: opacity var(--fast) var(--ease) var(--fast);
 }
 .field__input:not(:placeholder-shown) ~ .field__label { opacity: 0; transition-delay: 0s; }
+/* Keeps browser autofill from painting a light box on the dark theme. */
+[data-theme="dark"] .field__input:autofill {
+  box-shadow: inset 0 0 0 100rem var(--color-bg);
+  -webkit-text-fill-color: var(--color-ink);
+}
 .field.has-error .field__input { border-color: var(--color-error); }
 .field.has-error .field__label { color: var(--color-error); }
 
@@ -81,11 +86,12 @@
   color: var(--color-accent);
   transition: background-color var(--slow) var(--ease);
 }
-.form__submit:hover, .form__submit:focus-visible { background: #fff; }
+.form__submit:hover, .form__submit:focus-visible { background: var(--color-button-hover); }
 
 /* Success message covers the form once submitted. */
+/* Overhangs the form slightly so the borders along its edges can't bleed through. */
 .form__success {
-  position: absolute; inset: 0;
+  position: absolute; inset: -.2rem;
   z-index: 10;
   display: flex;
   align-items: center;

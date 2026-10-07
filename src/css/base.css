@@ -146,3 +146,6 @@ html.is-leaving .main, html.is-leaving .footer { opacity: 0; }
   .subnav { transition-duration: .65s !important; }
   html.header-collapsed .subnav { transition-duration: .45s !important; }
 }
+
+/* Set for a moment while the theme toggle switches colors (main.js), so nothing fades. */
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }

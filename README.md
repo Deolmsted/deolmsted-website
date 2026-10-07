@@ -42,7 +42,7 @@ Edits to `content/site.json` reload live, including new top-level keys (the buil
 | Logo                         | replace `src/assets/brand/logo.svg` (or set `site.logo`) |
 | Favicon                      | `src/assets/brand/favicon.svg` (re-render the PNGs from it; commands inside) |
 | Fonts                        | `src/css/fonts.css` + `--font-*` in `src/css/tokens.css` |
-| Colors / spacing             | `src/css/tokens.css`                           |
+| Colors / spacing             | `src/css/tokens.css` (dark theme colors in its `[data-theme="dark"]` block) |
 | Markup                       | `src/index.njk`, `src/_includes/` (Nunjucks)   |
 | Build settings               | `eleventy.config.js`                           |
 | Behavior                     | `src/js/main.js`                               |

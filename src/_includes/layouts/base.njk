@@ -10,7 +10,11 @@
   <link rel="icon" href="{{ site.favicon }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ site.appleTouchIcon }}">
   <link rel="stylesheet" href="/css/main.css">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>
+    document.documentElement.classList.add("js");
+    {#- Apply the saved theme before first paint so the page never flashes light. #}
+    try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  </script>
   <script type="module" src="/js/main.js"></script>
 </head>
 <body class="template-{{ template or 'page' }}" data-page>
