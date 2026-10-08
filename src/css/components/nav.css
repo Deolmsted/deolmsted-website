@@ -24,7 +24,7 @@
   width: 40rem;
   height: 100%;
   padding: 2rem 5.5rem 5rem 3rem;
-  background: var(--color-bg);
+  background: var(--color-surface);
   overflow-y: auto;
   overscroll-behavior: contain;
   transition: transform var(--slow) var(--ease);
