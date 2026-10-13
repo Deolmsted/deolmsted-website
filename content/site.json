@@ -303,6 +303,67 @@
       ]
     },
     {
+      "slug": "xplor",
+      "title": "Craft – Xplor",
+      "hero": {
+        "image": "/assets/images/xplor-pro-img1.webp",
+        "alt": "A grey Xplor Pro shoe with a pink-to-blue midsole perched on a pile of dark gravel"
+      },
+      "description": [
+        "Xplor, The Gravel World Champion, is the next evolution of our most versatile performance running shoe - built for road speed and trail grit. A re-engineered, body-mapped mesh upper delivers a more secure fit, better ventilation, and lasting durability. Inspired by the versatility of gravel bikes, it blends the feel of a road shoe on pavement with the traction of a trail shoe on dirt. The Vittoria outsole - featuring World Championship gravel racing tech and tire-inspired tread - offers exceptional grip and durability on any surface.",
+        "Underfoot, a softer Px Foam midsole delivers explosive rebound, shock absorption, and flexibility at 20% less weight than traditional EVA - crafted with a single natural foaming agent for a lighter environmental footprint."
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "size": "narrow",
+          "image": "/assets/images/xplor-2-img3.webp",
+          "alt": "Runner in tan Xplor shoes and Craft socks standing on a dirt trail beside a puddle that reflects them"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "video",
+          "size": "full",
+          "video": "/assets/video/xplor-video3.mp4",
+          "poster": "/assets/video/xplor-video3-poster.jpg"
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "align": "right",
+          "image": "/assets/images/xplor-pro-img4.webp",
+          "alt": "Close-up of the muddy Vittoria tread on the heel of a black and pink Xplor Pro shoe"
+        },
+        {
+          "type": "image",
+          "size": "full",
+          "image": "/assets/images/xplor-img7.webp",
+          "alt": "Runner in white Craft socks heading up a narrow trail through dense ferns"
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "align": "left",
+          "image": "/assets/images/xplor-2-img1.webp",
+          "alt": "A pair of worn blue and pink Xplor shoes lying on rough concrete scattered with pine needles"
+        },
+        {
+          "type": "video",
+          "size": "narrow",
+          "video": "/assets/video/xplor-video2.mp4",
+          "poster": "/assets/video/xplor-video2-poster.jpg"
+        },
+        {
+          "type": "video",
+          "size": "wide",
+          "video": "/assets/video/xplor-video4.mp4",
+          "poster": "/assets/video/xplor-video4-poster.jpg"
+        }
+      ]
+    },
+    {
       "slug": "endurance-3",
       "title": "Craft – Endurance 3",
       "hero": {
