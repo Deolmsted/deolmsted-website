@@ -618,6 +618,49 @@
       ]
     },
     {
+      "slug": "nordic-fuseknit",
+      "title": "Spartan – Nordic Fuseknit",
+      "hero": {
+        "image": "/assets/images/fuseknit-img4.webp",
+        "alt": "Hiker on a forest trail in black Nordic Fuseknit mid boots, the lugged sole of one boot raised toward the camera"
+      },
+      "description": [
+        "The Nordic Fuseknit Hydro Mid is an all terrain trail-running shoe from Spartan. The ultra-durable shoe provides protection while traversing rough off-road conditions without sacrificing comfort when on the road.",
+        "Built to withstand the punishing Nordic winds and snow, the Nordic Fuseknit Hydro Mid protects you from the toughest off-road terrain — without sacrificing comfort. Designed with durable materials and supreme cushioning, the Hydro Mid delivers a superior, comfortable ride with full-foot protection on any trail."
+      ],
+      "blocks": [
+        {
+          "type": "image",
+          "size": "narrow",
+          "image": "/assets/images/fuseknit-img1.webp",
+          "alt": "Side view of a black Nordic Fuseknit mid with a knit collar, Spartan logo and lugged outsole"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "align": "right",
+          "image": "/assets/images/fuseknit-img3.webp",
+          "alt": "Rear view of a pair of black Nordic Fuseknit mids with pull tabs and Spartan heel logos"
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "align": "left",
+          "image": "/assets/images/fuseknit-img2.webp",
+          "alt": "Inside view of a black Nordic Fuseknit mid with toggle laces"
+        },
+        {
+          "type": "image",
+          "size": "wide",
+          "image": "/assets/images/fuseknit-img5.webp",
+          "alt": "Close-up of a black Nordic Fuseknit mid on a rocky gravel trail"
+        }
+      ]
+    },
+    {
       "slug": "endurance-3",
       "title": "Craft – Endurance 3",
       "hero": {
