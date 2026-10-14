@@ -28,14 +28,22 @@ function loadContent() {
   }
   // Work: one grid page per brand. The first brand (Craft) is /work/ itself and keeps the
   // "Work" title; the others are titled after the brand. The subnav lists every brand.
-  // In each grid, vertical cards alternate their image between the right and left
-  // of their space, which (with the mixed card heights) gives the staggered layout.
+  // In each grid, a vertical card's image sits on the inner side of its space (toward the
+  // middle of the page). Which column a card lands in depends on the cards before it, so
+  // this replays the grid's dense placement: two half-width columns, cards 4 (vertical)
+  // or 3 (horizontal) rows tall, each placed in the first free spot, row by row, left first.
   const brands = content.work?.brands || [];
   brands.forEach((brand, i) => {
     brand.pageTitle = i === 0 ? content.work.title : brand.label;
-    let verticals = 0;
+    const taken = [[], []]; // taken[column][row]
+    const fits = (col, row, rows) => [...Array(rows).keys()].every((r) => !taken[col][row + r]);
     for (const project of brand.projects) {
-      if (project.orientation === 'vertical') project.align = verticals++ % 2 === 0 ? 'right' : 'left';
+      const rows = project.orientation === 'vertical' ? 4 : 3;
+      let row = 0;
+      let col;
+      while ((col = [0, 1].find((c) => fits(c, row, rows))) === undefined) row++;
+      for (let r = 0; r < rows; r++) taken[col][row + r] = true;
+      if (project.orientation === 'vertical') project.align = col === 0 ? 'right' : 'left';
     }
   });
   if (content.work) content.work.subnav = brands.map(({ label, href }) => ({ label, href }));
