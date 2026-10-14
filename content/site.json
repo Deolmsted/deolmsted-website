@@ -427,6 +427,70 @@
       ]
     },
     {
+      "slug": "beta-longwing",
+      "title": "Alma Mater – Beta Longwing",
+      "hero": {
+        "image": "/assets/images/longwing-white-img6.webp",
+        "alt": "A pair of white and cream Beta Longwing shoes with blue-striped translucent soles, seen from above on a pale grey backdrop"
+      },
+      "subhead": "Classic Craftsmanship, Modern Performance",
+      "description": [
+        "The Beta Longwing is a masterclass in craftsmanship and performance, blending premium leather and waterproof nubuck with modern golf technology. Inspired by classic footwear silhouettes but built for all-day comfort and stability, this shoe is equally at home on the course and beyond."
+      ],
+      "tagline": "Refined. Timeless. Engineered to Perform.",
+      "blocks": [
+        {
+          "type": "image",
+          "size": "narrow",
+          "image": "/assets/images/longwing-blue-img12.webp",
+          "alt": "A pair of pale blue Beta Longwing shoes resting on a fairway"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "align": "right",
+          "image": "/assets/images/longwing-blue-img15.webp",
+          "alt": "Golfer in grey trousers mid-stride on the tee in white Beta Longwing shoes"
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "align": "left",
+          "image": "/assets/images/longwing-blue-img13.jpg",
+          "alt": "Toes of pale blue Beta Longwing shoes at the edge of a hole, the flagstick angled into the cup"
+        },
+        {
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/longwing-white-img9.webp",
+              "alt": "Close-up of a white Beta Longwing tilted up, showing its cream wingtip and blue-striped translucent sole"
+            },
+            {
+              "image": "/assets/images/longwing-white-img4.webp",
+              "alt": "Side view of a white and cream Beta Longwing on a pale grey backdrop"
+            }
+          ]
+        },
+        {
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/longwing-blue-img5.webp",
+              "alt": "Rear view of a pair of blue Beta Longwing shoes with black heel tabs"
+            },
+            {
+              "image": "/assets/images/longwing-blue-img10.webp",
+              "alt": "Close-up of a blue Beta Longwing heel, with its translucent heel tab and Alma Mater lettering on the sole"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "slug": "endurance-3",
       "title": "Craft – Endurance 3",
       "hero": {
