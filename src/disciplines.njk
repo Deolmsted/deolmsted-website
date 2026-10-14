@@ -3,6 +3,8 @@
 # Layout: full-screen hero with a centered statement, then one full-screen section per
 # discipline: the image fills one half (side: "left" or "right"), the title and text
 # sit centered in the other half. Stacked on phones.
+# On desktop (≥1024px, with JS) the hero and sections become a pinned vertical slider:
+# every half-screen of scrolling moves to the next slide (main.js → initDisciplines).
 permalink: /disciplines/
 layout: layouts/base.njk
 template: disciplines
@@ -12,28 +14,39 @@ eleventyComputed:
 ---
 <h1 class="visually-hidden">{{ disciplines.title }}</h1>
 
-<header class="disciplines-hero" data-page-hero>
-  <div class="disciplines-hero__media media">
-    <img src="{{ disciplines.hero.image }}" alt="{{ disciplines.hero.alt }}" sizes="100vw" loading="eager" fetchpriority="high">
-  </div>
-  <p class="disciplines-hero__statement">{{ disciplines.hero.statement }}</p>
-  {% if disciplines.sections.length %}
-  <a class="disciplines-hero__next" href="#{{ disciplines.sections[0].title | slugify }}" aria-label="Scroll to {{ disciplines.sections[0].title }}">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-  </a>
-  {% endif %}
-</header>
+<div class="disciplines" data-disciplines style="--slides: {{ disciplines.sections.length + 1 }}">
+  <div class="disciplines__stage">
+    <header class="disciplines-hero disciplines__slide" id="disciplines-intro" data-page-hero data-slide>
+      <div class="disciplines-hero__media media">
+        <img src="{{ disciplines.hero.image }}" alt="{{ disciplines.hero.alt }}" sizes="100vw" loading="eager" fetchpriority="high">
+      </div>
+      <p class="disciplines-hero__statement">{{ disciplines.hero.statement }}</p>
+      {% if disciplines.sections.length %}
+      <a class="disciplines-hero__next" href="#{{ disciplines.sections[0].title | slugify }}" aria-label="Scroll to {{ disciplines.sections[0].title }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+      {% endif %}
+    </header>
 
-{% for section in disciplines.sections %}
-<section class="discipline discipline--{{ section.side }}" id="{{ section.title | slugify }}">
-  <div class="discipline__media media">
-    <img src="{{ section.image }}" alt="{{ section.alt }}" sizes="(min-width: 768px) 50vw, 100vw">
+    {% for section in disciplines.sections %}
+    <section class="discipline discipline--{{ section.side }} disciplines__slide" id="{{ section.title | slugify }}" data-slide>
+      <div class="discipline__media media">
+        <img src="{{ section.image }}" alt="{{ section.alt }}" sizes="(min-width: 768px) 50vw, 100vw">
+      </div>
+      <div class="discipline__body">
+        <div class="discipline__text" data-reveal>
+          <h2 class="discipline__title">{{ section.title }}</h2>
+          {% for paragraph in section.text %}<p>{{ paragraph }}</p>{% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endfor %}
+
+    <nav class="disciplines__pager" aria-label="{{ disciplines.title }}">
+      <a href="#disciplines-intro" data-slide-link><span class="visually-hidden">Introduction</span></a>
+      {% for section in disciplines.sections %}
+      <a href="#{{ section.title | slugify }}" data-slide-link><span class="visually-hidden">{{ section.title }}</span></a>
+      {% endfor %}
+    </nav>
   </div>
-  <div class="discipline__body">
-    <div class="discipline__text" data-reveal>
-      <h2 class="discipline__title">{{ section.title }}</h2>
-      {% for paragraph in section.text %}<p>{{ paragraph }}</p>{% endfor %}
-    </div>
-  </div>
-</section>
-{% endfor %}
+</div>

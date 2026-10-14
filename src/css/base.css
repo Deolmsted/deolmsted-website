@@ -145,6 +145,10 @@ html.is-leaving .main, html.is-leaving .footer { opacity: 0; }
   .header[data-collapsed]:not(.header--home) { transition-duration: var(--fast), var(--fast), .45s !important; }
   .subnav { transition-duration: .65s !important; }
   html.header-collapsed .subnav { transition-duration: .45s !important; }
+  /* Disciplines slider motion is kept too (it is the page's navigation, like the header). */
+  .is-slider .disciplines__slide, .is-slider .discipline__media img,
+  .is-slider .discipline__body, .is-slider .disciplines-hero__statement { transition-duration: 1s !important; }
+  .is-slider .discipline__media { transition-duration: 1.25s !important; }
 }
 
 /* Set for a moment while the theme toggle switches colors (main.js), so nothing fades. */

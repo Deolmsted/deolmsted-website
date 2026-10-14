@@ -1,6 +1,6 @@
 // Site behavior. Vanilla ES module, no dependencies.
 //   Theme toggle · header states · menu panel · dialogs + forms
-//   card parallax · hero slideshow · reveal on scroll · image fade-in · loading bar + page fades
+//   card parallax · hero slideshow · disciplines slider · reveal on scroll · image fade-in · loading bar + page fades
 
 const root = document.documentElement;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -94,7 +94,8 @@ function initHeader() {
     } else if (!locks.size) {
       // Inner pages: tuck away while scrolling down, return on scroll up.
       // Over a product hero the header stays transparent until the hero is past.
-      if (pageHero) header.toggleAttribute('data-solid', y >= pageHero.offsetHeight - h);
+      // A hero can say it's gone sooner than its height (data-hero-scroll, e.g. in the Disciplines slider).
+      if (pageHero) header.toggleAttribute('data-solid', y >= (Number(pageHero.dataset.heroScroll) || pageHero.offsetHeight) - h);
       // Waits for a deliberate scroll in one direction, so small wobbles don't flick it.
       const delta = y - lastY;
       travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta;
@@ -273,6 +274,63 @@ function initHeroSlideshow() {
   });
 }
 
+// ---------- Disciplines slider ----------
+// Desktop only (≥1024px): the stage is pinned (CSS sticky) while the page scrolls past it,
+// and the scroll position picks the active slide, half a screen per slide. CSS does the
+// motion from .is-active / .is-past. The dot pager and the hero's down arrow scroll to a
+// slide's position. Below 1024px the sections simply stack and none of this runs.
+function initDisciplines() {
+  const box = document.querySelector('[data-disciplines]');
+  if (!box) return;
+  const slides = [...box.querySelectorAll('[data-slide]')];
+  const links = [...box.querySelectorAll('[data-slide-link]')];
+  const pager = box.querySelector('.disciplines__pager');
+  const hero = slides[0];
+  let active = -1;
+
+  const step = () => window.innerHeight / 2;
+  const slideTop = (i) => box.getBoundingClientRect().top + window.scrollY + i * step();
+  const show = (i) => {
+    if (i === active) return;
+    active = i;
+    slides.forEach((s, k) => {
+      s.classList.toggle('is-active', k === i);
+      s.classList.toggle('is-past', k < i);
+      s.toggleAttribute('inert', k !== i);
+    });
+    links.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
+    pager.classList.toggle('is-light', i === 0);
+  };
+
+  const update = () => {
+    const on = desktop.matches;
+    if (on !== box.classList.contains('is-slider')) {
+      // Switching layouts (page load, or resizing across 1024px) jumps straight to the
+      // right state: no transitions until the frame after, so slides don't visibly fade away.
+      box.classList.add('is-settling');
+      requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove('is-settling')));
+      box.classList.toggle('is-slider', on);
+      active = -1;
+      if (!on) slides.forEach((s) => { s.classList.remove('is-active', 'is-past'); s.removeAttribute('inert'); });
+    }
+    if (!on) { delete hero.dataset.heroScroll; return; }
+    // The header turns solid once the first discipline takes over.
+    hero.dataset.heroScroll = String(Math.round(step()));
+    const i = Math.floor(-box.getBoundingClientRect().top / step());
+    show(Math.max(0, Math.min(slides.length - 1, i)));
+  };
+
+  // In-page links to a slide (pager dots, hero arrow) scroll to where it becomes active.
+  box.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    const i = a ? slides.findIndex((s) => `#${s.id}` === a.getAttribute('href')) : -1;
+    if (i < 0 || !box.classList.contains('is-slider')) return;
+    e.preventDefault();
+    window.scrollTo({ top: slideTop(i), behavior: 'smooth' });
+  });
+  onScroll(update);
+}
+
 // ---------- Reveal on scroll ----------
 // Elements marked [data-reveal] (Work cards) fade in and rise as they enter the viewport, once.
 function initReveal() {
@@ -354,6 +412,7 @@ initNav();
 initDialogs();
 initParallax();
 initHeroSlideshow();
+initDisciplines();
 initReveal();
 initImageReveal();
 initPageTransitions();

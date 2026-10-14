@@ -4,6 +4,11 @@
      discipline  full-screen split: the image fills one half (.discipline--left or
                  --right), the title and text sit centered in the other half.
                  On phones the image stacks above the text.
+   Desktop slider (≥1024px, .is-slider set by main.js), after Walker Warner's Ethos page:
+     the stage is pinned while the page scrolls past it, and every half-screen of
+     scrolling activates the next slide. The incoming image half rises from below while
+     the outgoing one leaves upward, the photo inside drifting a little further than its
+     frame; text crossfades in after a short delay; a dot pager sits on the right.
    ========================================================================== */
 
 /* ---------- Hero ---------- */
@@ -59,6 +64,79 @@
 .discipline__text { max-width: 46rem; text-align: center; }
 .discipline__title { margin-bottom: 1.6rem; font-size: var(--text-lg); line-height: var(--lh-lg); }
 .discipline__text p + p { margin-top: var(--lh-body); }
+
+.disciplines__pager { display: none; }
+/* Set by main.js for the first frame after the layout switches, so it applies instantly. */
+.disciplines.is-settling, .disciplines.is-settling * { transition: none !important; }
+
+/* ---------- Desktop slider ---------- */
+@media (min-width: 1024px) {
+  /* Half a screen of scrolling per slide (the last one included), plus the screen the
+     pinned stage itself occupies. */
+  .disciplines.is-slider { height: calc(var(--vh) * 50 * (var(--slides) + 2)); }
+  .is-slider .disciplines__stage {
+    position: sticky;
+    top: 0;
+    height: calc(var(--vh) * 100);
+    overflow: hidden;
+  }
+  .is-slider .disciplines__slide {
+    position: absolute; inset: 0;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--color-bg);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s, visibility 1s;
+  }
+  .is-slider .disciplines__slide.is-active { opacity: 1; visibility: visible; }
+
+  /* Image half: below the screen until active, above it once passed. */
+  /* No placeholder color here: the photo drifts inside its frame, which would show it. */
+  .is-slider .discipline__media {
+    background: none;
+    transform: translateY(calc(100% + 16rem));
+    transition: transform 1.25s cubic-bezier(.55, 0, .45, 1);
+  }
+  .is-slider .discipline.is-active .discipline__media { transform: none; }
+  .is-slider .discipline.is-past .discipline__media { transform: translateY(calc(-100% - 16rem)); }
+  /* The photo of an upcoming slide waits lower in its frame and rises into place with it.
+     A passed slide's photo stays put, so the outgoing image only ever moves up. */
+  .is-slider .discipline__media img { transition: transform 1s linear; }
+  .is-slider .discipline:not(.is-active, .is-past) .discipline__media img { transform: translateY(100%); }
+
+  /* Text half: crossfades, arriving after the image has started to move. */
+  .is-slider .discipline__body { opacity: 0; transition: opacity 1s; }
+  .is-slider .discipline.is-active .discipline__body { opacity: 1; transition-delay: .6s; }
+
+  /* Hero statement lifts away once the first discipline is active. */
+  .is-slider .disciplines-hero__statement { transition: transform 1s, opacity 1s; }
+  .is-slider .disciplines-hero.is-past .disciplines-hero__statement { transform: translateY(-12rem); opacity: 0; }
+
+  /* Dot pager down the right edge: white over the hero, ink over the sections. */
+  .is-slider .disciplines__pager {
+    position: absolute; top: 50%; right: 2rem;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(-50%);
+    color: var(--color-ink);
+    transition: color var(--fast);
+  }
+  .is-slider .disciplines__pager.is-light { color: var(--color-on-media); }
+  .disciplines__pager a { padding: .5rem; }
+  .disciplines__pager a::before {
+    content: "";
+    display: block;
+    width: .6rem; height: .6rem;
+    border: 1px solid currentColor;
+    opacity: .5;
+    transition: background-color var(--fast), opacity var(--fast);
+  }
+  .disciplines__pager a:hover::before { opacity: 1; }
+  .disciplines__pager a[aria-current]::before { background-color: currentColor; opacity: 1; }
+}
 
 @media (max-width: 767px) {
   .disciplines-hero__statement { font-size: 2.6rem; line-height: 3.4rem; }

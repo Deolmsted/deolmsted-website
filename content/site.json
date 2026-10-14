@@ -315,6 +315,60 @@
         "text": [
           "Judgment is always the starting point of our process. It’s what establishes trust within our working relationships. Confidence that De Olmsted will make sound decisions is what ultimately leads to the strongest outcome."
         ]
+      },
+      {
+        "title": "Product Thought",
+        "image": "/assets/images/product-thought-img.jpg",
+        "alt": "Running gear laid out on asphalt: blue Craft shoes, a hydration vest, trekking poles and a water bottle",
+        "side": "right",
+        "text": [
+          "Product Thought identifies the opportunity for the shoe: its potential consumer, its place within not only the brand but also the culture, and its target price."
+        ]
+      },
+      {
+        "title": "Design",
+        "image": "/assets/images/design-img.jpg",
+        "alt": "A white Craft running shoe lit by streaks of blue light against black",
+        "side": "left",
+        "text": [
+          "Design gives the idea conceptual form through proportion, materials, color, construction, function, and technology. Ultimately, giving the shoe a precise vision for what lies on the horizon."
+        ]
+      },
+      {
+        "title": "Technology",
+        "image": "/assets/images/tech-img.webp",
+        "alt": "Exploded view of a blue running shoe, its upper, midsole layers, plate and outsole floating apart",
+        "side": "right",
+        "text": [
+          "Technology is a true testament to our uniqueness and expertise. Building from the established intention of the shoe, we develop technological advancements that never compromise style or functionality. In doing so, the technology we provide elevates the final outcome."
+        ]
+      },
+      {
+        "title": "Development & Sourcing",
+        "image": "/assets/images/dev-source-img.jpg",
+        "alt": "Close-up of layered engineered mesh upper panels in cream and lavender",
+        "side": "left",
+        "text": [
+          "While we view Development and Sourcing as separate disciplines, the two naturally work hand in hand. Together, they bring the shoe to life. This process includes selecting the right factory partner, optimizing fit, engineering tooling, cost management, production processes, and scale."
+        ]
+      },
+      {
+        "title": "Manufacturing",
+        "image": "/assets/images/manufacturing-img.jpg",
+        "alt": "A knitted shoe upper laid flat on taped-together factory paperwork",
+        "side": "right",
+        "text": [
+          "Manufacturing makes the process repeatable. Establishing the right standards for quality, timing, and delivery allows us to create a reliable, high-functioning cycle built for consistent output."
+        ]
+      },
+      {
+        "title": "Product Marketing",
+        "image": "/assets/images/promarket-img.webp",
+        "alt": "Trail runner mid-stride on a grassy ridge at dusk, seen from below",
+        "side": "left",
+        "text": [
+          "Product Marketing gives the product meaning. More than that, it gives the consumer a reason to embrace it. To see it as something more than a shoe. Something bigger. A true extension of themselves. We consider everything from product naming and technology descriptions to storytelling and launch content."
+        ]
       }
     ]
   },
