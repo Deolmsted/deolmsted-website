@@ -258,7 +258,48 @@
       {
         "label": "Spartan",
         "href": "/work/spartan/",
-        "projects": []
+        "projects": [
+          {
+            "title": "RD Pro",
+            "info": "Spartan race shoe",
+            "href": "/work/rd-pro/",
+            "image": "/assets/images/rd-pro-red-img2.webp",
+            "orientation": "horizontal",
+            "alt": "A pair of black and red RD Pro shoes side by side on a dark floor"
+          },
+          {
+            "title": "RD Pro",
+            "info": "Spartan race shoe",
+            "href": "/work/rd-pro/",
+            "image": "/assets/images/rd-pro-red-img6.jpg",
+            "orientation": "vertical",
+            "alt": "Dramatic close-up of a black RD Pro, its red lugged outsole curving up toward the Spartan helmet logo"
+          },
+          {
+            "title": "Nordic Fuseknit",
+            "info": "Spartan race shoe",
+            "href": "/work/nordic-fuseknit/",
+            "image": "/assets/images/fuseknit-img1.webp",
+            "orientation": "vertical",
+            "alt": "Side view of a black Nordic Fuseknit mid with a knit collar, Spartan logo and lugged outsole"
+          },
+          {
+            "title": "RD Pro",
+            "info": "Spartan race shoe",
+            "href": "/work/rd-pro/",
+            "image": "/assets/images/rd-pro-camo-img2.jpg",
+            "orientation": "vertical",
+            "alt": "Close-up of a camouflage RD Pro upper with a raised Spartan helmet badge"
+          },
+          {
+            "title": "Nordic Fuseknit",
+            "info": "Spartan race shoe",
+            "href": "/work/nordic-fuseknit/",
+            "image": "/assets/images/fuseknit-img4.webp",
+            "orientation": "horizontal",
+            "alt": "Hiker on a forest trail in black Nordic Fuseknit mid boots, the lugged sole of one boot raised toward the camera"
+          }
+        ]
       }
     ]
   },
