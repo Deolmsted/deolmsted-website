@@ -364,6 +364,69 @@
       ]
     },
     {
+      "slug": "beta-lite",
+      "title": "Alma Mater – Beta Lite",
+      "hero": {
+        "image": "/assets/images/beta-lite-navy-img5.webp",
+        "alt": "A navy Beta Lite golf shoe with a translucent sole tilted in mid-air on a pale grey backdrop"
+      },
+      "subhead": "Lightweight Performance, Unmatched Comfort",
+      "description": [
+        "Built for speed, breathability, and dynamic movement, the Beta Lite is the ultimate choice for golfers who demand a lightweight, high-performance shoe with a modern edge. Designed like a futuristic marathon shoe, it delivers comfort without compromise while offering uncompromising traction and stability."
+      ],
+      "tagline": "Athletic Feel. Technical Precision. Designed for the Modern Golfer.",
+      "blocks": [
+        {
+          "type": "image",
+          "size": "narrow",
+          "image": "/assets/images/beta-lite-navy-img8.webp",
+          "alt": "Golfer in blue trousers and navy Beta Lite shoes standing on sunlit grass"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/beta-lite-rose-img1.webp",
+              "alt": "Side view of a coral Beta Lite shoe on a pale grey backdrop"
+            },
+            {
+              "image": "/assets/images/beta-lite-rose-img2.webp",
+              "alt": "A coral Beta Lite shoe tipped up to show Alma Mater spelled out on its translucent sole"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "align": "right",
+          "image": "/assets/images/beta-lite-navy-img10.webp",
+          "alt": "Low view of a golfer mid-stride, the Alma Mater lettering on her shoe sole facing the camera"
+        },
+        {
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/beta-lite-white-img4.webp",
+              "alt": "Rear view of a pair of white Beta Lite shoes with blue heel tabs"
+            },
+            {
+              "image": "/assets/images/beta-lite-navy-img2.webp",
+              "alt": "Side view of a navy Beta Lite shoe on a pale grey backdrop"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "image": "/assets/images/beta-lite-white-img12.webp",
+          "alt": "Golfer in black finishing his swing on a fairway, wearing white Beta Lite shoes"
+        }
+      ]
+    },
+    {
       "slug": "endurance-3",
       "title": "Craft – Endurance 3",
       "hero": {

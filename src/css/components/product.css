@@ -1,7 +1,8 @@
 /* ==========================================================================
    Product page (/work/<slug>/):
      hero         full-screen still, title top-left in white under the header
-     description  one short column of text, left half of the content column
+     description  one short column of text, left half of the content column,
+                  with an optional subhead above and tagline below
      blocks       a single centered column (--product-col) of images:
                     narrow  single image, natural shape (centered, or .--left/.--right)
                     wide    single image across the full column, natural shape
@@ -57,6 +58,8 @@
 .product-description { padding-block: 2rem; }
 .product-description__text { max-width: 50%; }
 .product-description__text p + p { margin-top: var(--lh-body); }
+/* Optional subhead above the description. The optional tagline below it is set as a plain closing paragraph. */
+.product-description__subhead { margin-bottom: var(--lh-body); font-size: var(--text-lg); line-height: var(--lh-lg); }
 
 /* Single images keep their own shape; the placeholder holds the space while they load. */
 .product-media img { position: static; height: auto; }

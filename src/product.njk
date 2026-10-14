@@ -28,7 +28,9 @@ eleventyComputed:
     {% if block.type == "description" %}
     <section class="product-description">
       <div class="product-description__text">
+        {% if product.subhead %}<h2 class="product-description__subhead">{{ product.subhead }}</h2>{% endif %}
         {% for paragraph in product.description %}<p>{{ paragraph }}</p>{% endfor %}
+        {% if product.tagline %}<p class="product-description__tagline">{{ product.tagline }}</p>{% endif %}
       </div>
     </section>
 
