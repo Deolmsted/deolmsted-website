@@ -1,0 +1,39 @@
+---
+# Disciplines page, from content/site.json → disciplines.
+# Layout: full-screen hero with a centered statement, then one full-screen section per
+# discipline: the image fills one half (side: "left" or "right"), the title and text
+# sit centered in the other half. Stacked on phones.
+permalink: /disciplines/
+layout: layouts/base.njk
+template: disciplines
+headerOverlay: true
+eleventyComputed:
+  title: "{{ disciplines.title }} | {{ site.name }}"
+---
+<h1 class="visually-hidden">{{ disciplines.title }}</h1>
+
+<header class="disciplines-hero" data-page-hero>
+  <div class="disciplines-hero__media media">
+    <img src="{{ disciplines.hero.image }}" alt="{{ disciplines.hero.alt }}" sizes="100vw" loading="eager" fetchpriority="high">
+  </div>
+  <p class="disciplines-hero__statement">{{ disciplines.hero.statement }}</p>
+  {% if disciplines.sections.length %}
+  <a class="disciplines-hero__next" href="#{{ disciplines.sections[0].title | slugify }}" aria-label="Scroll to {{ disciplines.sections[0].title }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+  </a>
+  {% endif %}
+</header>
+
+{% for section in disciplines.sections %}
+<section class="discipline discipline--{{ section.side }}" id="{{ section.title | slugify }}">
+  <div class="discipline__media media">
+    <img src="{{ section.image }}" alt="{{ section.alt }}" sizes="(min-width: 768px) 50vw, 100vw">
+  </div>
+  <div class="discipline__body">
+    <div class="discipline__text" data-reveal>
+      <h2 class="discipline__title">{{ section.title }}</h2>
+      {% for paragraph in section.text %}<p>{{ paragraph }}</p>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endfor %}

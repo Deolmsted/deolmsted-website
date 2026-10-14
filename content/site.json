@@ -119,10 +119,6 @@
   },
   "stubPages": [
     {
-      "path": "/disciplines/",
-      "title": "Disciplines"
-    },
-    {
       "path": "/leadership/",
       "title": "Leadership"
     }
@@ -299,6 +295,25 @@
             "orientation": "horizontal",
             "alt": "Hiker on a forest trail in black Nordic Fuseknit mid boots, the lugged sole of one boot raised toward the camera"
           }
+        ]
+      }
+    ]
+  },
+  "disciplines": {
+    "title": "Disciplines",
+    "hero": {
+      "image": "/assets/images/disciplines-img.jpg",
+      "alt": "Runners on a night trail, their headlamps glowing blue in the dark",
+      "statement": "Disciplines Designed By De Olmsted"
+    },
+    "sections": [
+      {
+        "title": "Judgment",
+        "image": "/assets/images/judgment-img.jpg",
+        "alt": "Two runners silhouetted on the crest of a grassy hill under a pale sky",
+        "side": "left",
+        "text": [
+          "Judgment is always the starting point of our process. It’s what establishes trust within our working relationships. Confidence that De Olmsted will make sound decisions is what ultimately leads to the strongest outcome."
         ]
       }
     ]
