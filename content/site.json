@@ -491,6 +491,70 @@
       ]
     },
     {
+      "slug": "beta-derby",
+      "title": "Alma Mater – Beta Derby",
+      "hero": {
+        "image": "/assets/images/derby-aqua-img3.webp",
+        "alt": "A white Beta Derby tipped up in mid-air, showing Alma Mater lettering across its bright aqua sole"
+      },
+      "subhead": "Clean Lines. Precise Performance.",
+      "description": [
+        "The Beta Derby is our interpretation of one of golf’s oldest shoe designs, reinvented for the modern game. Constructed with waterproof full-grain leather, lined with genuine calfskin, and featuring craftsmanship from a different era of shoemaking. But the technology is anything but old school, featuring all of Alma Mater’s innovations."
+      ],
+      "tagline": "Simple. Classic. Cutting Edge Equipment.",
+      "blocks": [
+        {
+          "type": "image",
+          "size": "narrow",
+          "image": "/assets/images/derby-white-img1.jpg",
+          "alt": "Golfer stepping out of a bunker, the sand-covered sole of a white Beta Derby showing Alma Mater lettering"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/derby-white-img4.webp",
+              "alt": "A pair of white Beta Derby shoes with translucent soles on a pale grey backdrop"
+            },
+            {
+              "image": "/assets/images/derby-white-img6.webp",
+              "alt": "Side view of a white Beta Derby with a navy heel panel and translucent sole"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "align": "right",
+          "image": "/assets/images/derby-aqua-img2.webp",
+          "alt": "Close-up of the hexagonal traction pattern on an aqua Beta Derby sole"
+        },
+        {
+          "type": "image",
+          "size": "narrow",
+          "align": "left",
+          "image": "/assets/images/derby-aqua-img3.webp",
+          "alt": "A white Beta Derby tipped up in mid-air, showing Alma Mater lettering across its bright aqua sole"
+        },
+        {
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/derby-white-img7.webp",
+              "alt": "Rear view of a pair of white Beta Derby shoes with navy heel logos"
+            },
+            {
+              "image": "/assets/images/derby-white-img11.webp",
+              "alt": "Close-up of the smooth white leather toe of a Beta Derby above its translucent sole"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "slug": "endurance-3",
       "title": "Craft – Endurance 3",
       "hero": {
