@@ -21,7 +21,7 @@ eleventyComputed:
 <section class="work-grid">
   {% for project in brand.projects %}
   {%- set sizes = "(min-width: 768px) 32vw, 70vw" if project.orientation == "vertical" else "(min-width: 768px) 45vw, 100vw" %}
-  <article class="work-card work-card--{{ project.orientation }}{% if project.align == 'left' %} work-card--left{% endif %}" data-reveal>
+  <article class="work-card work-card--{{ project.orientation }}{% if project.align == 'left' %} work-card--left{% endif %}{% if project.fill %} work-card--fill{% endif %}" data-reveal>
     <a class="work-card__link" href="{{ project.href }}">
       <div class="media media--{{ project.orientation }}">
         <img src="{{ project.image }}" alt="{{ project.alt }}" sizes="{{ sizes }}">

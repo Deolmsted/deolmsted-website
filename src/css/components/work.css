@@ -2,7 +2,8 @@
    Work page: "Featured" project grid.
    An 8-column grid whose rows are one column-width tall, filled densely in order:
      vertical cards   4 columns × 4 rows; the image uses 3 of the 4 columns,
-                      on the right, or on the left for every other one (.work-card--left)
+                      on the right, or on the left for every other one (.work-card--left),
+                      or all 4 with "fill": true (.work-card--fill)
      horizontal cards 4 columns × 3 rows; full width of their space
    Mixing 4-row and 3-row cards side by side offsets each pair by one row,
    which produces the irregular, staggered stacking.
@@ -32,6 +33,9 @@
 .work-card__link { position: relative; display: block; grid-column: 1 / -1; height: 100%; }
 .work-card--vertical .work-card__link { grid-column: 2 / -1; }
 .work-card--vertical.work-card--left .work-card__link { grid-column: 1 / -2; }
+/* Optional ("fill": true): a vertical card whose image takes all 4 columns, for when the
+   one-column gap would sit against nothing (e.g. the last card in a grid). */
+.work-card--vertical.work-card--fill .work-card__link { grid-column: 1 / -1; }
 
 /* Images fill whatever box the grid gives them. */
 .work-card .media { height: 100%; aspect-ratio: auto; }

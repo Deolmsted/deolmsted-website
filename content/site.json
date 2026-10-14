@@ -157,6 +157,31 @@
             "image": "/assets/images/xplor-img1.webp",
             "orientation": "vertical",
             "alt": "Runner pulling on a mud-spattered navy Xplor shoe on a misty forest trail"
+          },
+          {
+            "title": "Xplor",
+            "info": "Trail running shoe",
+            "href": "/work/xplor/",
+            "image": "/assets/images/xplor-img5.webp",
+            "orientation": "horizontal",
+            "alt": "Motion-blurred runners in dark and white Xplor shoes on a boardwalk"
+          },
+          {
+            "title": "Kype Pro",
+            "info": "Running shoe",
+            "href": "/work/kype-pro/",
+            "image": "/assets/images/kype-pro-img3.webp",
+            "orientation": "horizontal",
+            "alt": "A neon green Kype Pro shoe floating against a dark grey backdrop"
+          },
+          {
+            "title": "Xplor",
+            "info": "Trail running shoe",
+            "href": "/work/xplor/",
+            "image": "/assets/images/xplor-2-img3.webp",
+            "orientation": "vertical",
+            "alt": "Runner in tan Xplor shoes and Craft socks standing on a dirt trail beside a puddle that reflects them",
+            "fill": true
           }
         ]
       },
