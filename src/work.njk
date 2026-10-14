@@ -1,17 +1,25 @@
 ---
-# Work page: the "Featured" project grid. Projects come from content/site.json → work.projects.
+# Work: one project grid per brand (Craft at /work/, Alma Mater, Spartan), from content/site.json → work.brands.
+# A brand with no projects yet shows the "coming soon" placeholder.
+pagination:
+  data: work.brands
+  size: 1
+  alias: brand
+permalink: "{{ brand.href }}"
 layout: layouts/base.njk
-template: work
-permalink: /work/
 eleventyComputed:
-  title: "{{ work.title }} | {{ site.name }}"
+  title: "{{ brand.pageTitle }} | {{ site.name }}"
+  template: "{{ 'work' if brand.projects.length else 'stub' }}"
 ---
-<h1 class="visually-hidden">{{ work.title }}</h1>
+{% if brand.projects.length %}
+<h1 class="visually-hidden">{{ brand.pageTitle }}</h1>
+{% endif %}
 
 {% include "partials/work-subnav.njk" %}
 
+{% if brand.projects.length %}
 <section class="work-grid">
-  {% for project in work.projects %}
+  {% for project in brand.projects %}
   {%- set sizes = "(min-width: 768px) 32vw, 70vw" if project.orientation == "vertical" else "(min-width: 768px) 45vw, 100vw" %}
   <article class="work-card work-card--{{ project.orientation }}{% if project.align == 'left' %} work-card--left{% endif %}" data-reveal>
     <a class="work-card__link" href="{{ project.href }}">
@@ -26,3 +34,7 @@ eleventyComputed:
   </article>
   {% endfor %}
 </section>
+{% else %}
+{% set stubTitle = brand.label %}
+{% include "partials/stub.njk" %}
+{% endif %}

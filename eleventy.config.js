@@ -26,12 +26,19 @@ function loadContent() {
     if (mod.type === 'double') mod.shape = mod.cards.map(axis).join('');
     if (mod.type === 'single') mod.parallax = singles++ % 2 === 0;
   }
-  // Work grid: vertical cards alternate their image between the right and left
+  // Work: one grid page per brand. The first brand (Craft) is /work/ itself and keeps the
+  // "Work" title; the others are titled after the brand. The subnav lists every brand.
+  // In each grid, vertical cards alternate their image between the right and left
   // of their space, which (with the mixed card heights) gives the staggered layout.
-  let verticals = 0;
-  for (const project of content.work?.projects || []) {
-    if (project.orientation === 'vertical') project.align = verticals++ % 2 === 0 ? 'right' : 'left';
-  }
+  const brands = content.work?.brands || [];
+  brands.forEach((brand, i) => {
+    brand.pageTitle = i === 0 ? content.work.title : brand.label;
+    let verticals = 0;
+    for (const project of brand.projects) {
+      if (project.orientation === 'vertical') project.align = verticals++ % 2 === 0 ? 'right' : 'left';
+    }
+  });
+  if (content.work) content.work.subnav = brands.map(({ label, href }) => ({ label, href }));
   return content;
 }
 

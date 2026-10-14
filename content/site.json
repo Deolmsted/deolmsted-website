@@ -119,16 +119,6 @@
   },
   "stubPages": [
     {
-      "path": "/work/alma-mater/",
-      "title": "Alma Mater",
-      "subnav": "work"
-    },
-    {
-      "path": "/work/spartan/",
-      "title": "Spartan",
-      "subnav": "work"
-    },
-    {
       "path": "/disciplines/",
       "title": "Disciplines"
     },
@@ -139,44 +129,46 @@
   ],
   "work": {
     "title": "Work",
-    "projects": [
-      {
-        "title": "Atmosfar 1",
-        "info": "Running shoe",
-        "href": "/work/atmosfar/",
-        "image": "/assets/images/atmosfar-img5.webp",
-        "orientation": "vertical",
-        "alt": "Runner in Atmosfär 1 shoes crossing a sunlit walkway striped with shadows"
-      },
-      {
-        "title": "Kype Pro",
-        "info": "Running shoe",
-        "href": "/work/kype-pro/",
-        "image": "/assets/images/kype-pro-img11.webp",
-        "orientation": "horizontal",
-        "alt": "Orange Kype Pro shoe hanging by its laces in a dark locker"
-      },
-      {
-        "title": "Xplor",
-        "info": "Trail running shoe",
-        "href": "/work/xplor/",
-        "image": "/assets/images/xplor-img1.webp",
-        "orientation": "vertical",
-        "alt": "Runner pulling on a mud-spattered navy Xplor shoe on a misty forest trail"
-      }
-    ],
-    "subnav": [
+    "brands": [
       {
         "label": "Craft",
-        "href": "/work/"
+        "href": "/work/",
+        "projects": [
+          {
+            "title": "Atmosfar 1",
+            "info": "Running shoe",
+            "href": "/work/atmosfar/",
+            "image": "/assets/images/atmosfar-img5.webp",
+            "orientation": "vertical",
+            "alt": "Runner in Atmosfär 1 shoes crossing a sunlit walkway striped with shadows"
+          },
+          {
+            "title": "Kype Pro",
+            "info": "Running shoe",
+            "href": "/work/kype-pro/",
+            "image": "/assets/images/kype-pro-img11.webp",
+            "orientation": "horizontal",
+            "alt": "Orange Kype Pro shoe hanging by its laces in a dark locker"
+          },
+          {
+            "title": "Xplor",
+            "info": "Trail running shoe",
+            "href": "/work/xplor/",
+            "image": "/assets/images/xplor-img1.webp",
+            "orientation": "vertical",
+            "alt": "Runner pulling on a mud-spattered navy Xplor shoe on a misty forest trail"
+          }
+        ]
       },
       {
         "label": "Alma Mater",
-        "href": "/work/alma-mater/"
+        "href": "/work/alma-mater/",
+        "projects": []
       },
       {
         "label": "Spartan",
-        "href": "/work/spartan/"
+        "href": "/work/spartan/",
+        "projects": []
       }
     ]
   },
