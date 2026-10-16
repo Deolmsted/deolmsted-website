@@ -130,6 +130,17 @@ html:not(.js) .home-hero__slide.is-first { opacity: 1; }
 .promo-single__card { max-width: min(117.2rem, 83.7%); margin-inline: auto; }
 .promo-single.align--left .promo-single__card { margin-left: 0; }
 .promo-single.align--right .promo-single__card { margin-right: 0; }
+/* Optional statement above the card ("statement" in site.json). Spaced like Walker Warner's
+   (about 17rem below the hero), but centered. It drifts slower than the page while the
+   card below drifts faster, so the image rises toward it: the floating effect. */
+.promo-single__statement {
+  margin: 11rem auto 8rem;
+  font-size: 2.6rem;
+  line-height: 3.2rem;
+  text-align: center;
+  transform: translate3d(0, calc(var(--p, 0) * -3rem), 0);
+  will-change: transform;
+}
 
 /* Double promo: two cards overlapping on a diagonal.
    Columns: [lead] [card 1] [overlap] [card 2] [trail]; card 1 spans cols 2–3,
@@ -191,8 +202,12 @@ html:not(.js) .home-hero__slide.is-first { opacity: 1; }
 .overlap--up-down.shape--yx .promo-double__card:nth-child(1),
 .overlap--down-up.shape--xy .promo-double__card:nth-child(2) { --shift: 8rem; }
 
+@media (max-width: 767px) {
+  .promo-single__statement { margin: 6rem auto 5rem; font-size: 2rem; line-height: 2.6rem; }
+}
 @media (max-width: 519px) {
   .promo-single { padding-inline: 0; }
+  .promo-single__statement { padding-inline: var(--gutter); }
   .promo-single__card { max-width: none; }
   .promo-double { --lead: 0fr; --trail: 0fr; }
   .home-card__content { padding: 1rem; }

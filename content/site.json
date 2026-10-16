@@ -32,33 +32,24 @@
     ]
   },
   "hero": {
-    "video": "/assets/video/atmosfar-video1.mp4",
-    "poster": "/assets/video/atmosfar-video1-poster.jpg",
+    "video": "/assets/video/endurance-3-video1.mp4",
+    "poster": "/assets/video/endurance-3-video1-poster.jpg",
     "slides": [],
     "slideSeconds": 7
   },
   "modules": [
     {
-      "type": "double",
-      "overlap": "down-up",
-      "cards": [
-        {
-          "title": "Kype Pro",
-          "info": "Running shoe",
-          "href": "/work/kype-pro/",
-          "image": "/assets/images/kype-pro-img10.webp",
-          "orientation": "horizontal",
-          "alt": "Runners in pink Kype Pro shoes crossing a city street"
-        },
-        {
-          "title": "Disciplines",
-          "info": "",
-          "href": "/disciplines/",
-          "image": "/assets/images/craft-fit-img2.jpg",
-          "orientation": "vertical",
-          "alt": "Model in a grey jacket and running tights standing in profile against a pale backdrop"
-        }
-      ]
+      "type": "single",
+      "align": "center",
+      "statement": "Fulfilling Your Footwear Ambition",
+      "card": {
+        "title": "Kype Pro",
+        "info": "Running shoe",
+        "href": "/work/kype-pro/",
+        "image": "/assets/images/kype-pro-img10.webp",
+        "orientation": "horizontal",
+        "alt": "Runners in pink Kype Pro shoes crossing a city street"
+      }
     },
     {
       "type": "single",
