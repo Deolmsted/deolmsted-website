@@ -9,12 +9,16 @@ pagination:
   data: leadership.profiles
   size: 1
   alias: person
+  addAllPagesToCollections: true
 permalink: "/leadership/{{ person.slug }}/"
 layout: layouts/base.njk
 template: profile
 headerOverlay: true
 eleventyComputed:
   title: "{{ person.name }} | {{ site.name }}"
+  description: "{{ person.bio[0] | safe }}"
+  shareImage: "{{ person.image }}"
+  shareAlt: "{{ person.alt | safe }}"
 ---
 <article class="profile">
   <header class="profile-hero{% if not person.image %} profile-hero--empty{% endif %}" data-page-hero>

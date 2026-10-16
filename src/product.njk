@@ -6,12 +6,16 @@ pagination:
   data: products
   size: 1
   alias: product
+  addAllPagesToCollections: true
 permalink: "/work/{{ product.slug }}/"
 layout: layouts/base.njk
 template: product
 headerOverlay: true
 eleventyComputed:
   title: "{{ product.title }} | {{ site.name }}"
+  description: "{{ product.description[0] | safe }}"
+  shareImage: "{{ product.hero.image }}"
+  shareAlt: "{{ product.hero.alt | safe }}"
 ---
 <article class="product">
   <header class="product-hero" data-page-hero>

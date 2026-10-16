@@ -11,6 +11,9 @@ template: disciplines
 headerOverlay: true
 eleventyComputed:
   title: "{{ disciplines.title }} | {{ site.name }}"
+  description: "{{ disciplines.sections[0].text[0] | safe }}"
+  shareImage: "{{ disciplines.hero.image }}"
+  shareAlt: "{{ disciplines.hero.alt | safe }}"
 ---
 <h1 class="visually-hidden">{{ disciplines.title }}</h1>
 

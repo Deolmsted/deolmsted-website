@@ -3,7 +3,7 @@
 
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { eleventyImageTransformPlugin } from '@11ty/eleventy-img';
+import Image, { eleventyImageTransformPlugin } from '@11ty/eleventy-img';
 
 const CONTENT_FILE = 'content/site.json';
 
@@ -13,6 +13,11 @@ function loadContent() {
   const content = JSON.parse(readFileSync(CONTENT_FILE, 'utf8'));
 
   // Inline the logo SVG so it inherits the header's color (currentColor).
+  // The live address, for share links and the sitemap. Falls back to the address Netlify
+  // sets while building (URL), so previews there work before a domain is chosen.
+  content.site.url = (content.site.url || process.env.URL || '').replace(/\/$/, '');
+  if (!content.site.url) console.warn('[site.url] Not set in content/site.json: share links and the sitemap will have relative addresses.');
+
   const logoFile = join('src', content.site.logo);
   content.site.logoSvg = logoFile.endsWith('.svg') && existsSync(logoFile)
     ? readFileSync(logoFile, 'utf8').replace(/<\?xml[^>]*>/, '').replace(/<!--[\s\S]*?-->/g, '').trim()
@@ -111,6 +116,28 @@ export default function (eleventyConfig) {
     htmlOptions: {
       imgAttributes: { loading: 'lazy', decoding: 'async' },
     },
+  });
+
+  // Link previews (Open Graph): a 1200px-wide JPEG of the page's share image, which
+  // messaging apps and social sites accept everywhere (unlike WebP/AVIF).
+  eleventyConfig.addShortcode('shareImage', async (src, alt, siteUrl) => {
+    const { jpeg: [img] } = await Image(join('src', src), {
+      widths: [1200], formats: ['jpeg'], urlPath: '/assets/img/', outputDir: 'dist/assets/img/',
+    });
+    const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    return [
+      `<meta property="og:image" content="${esc(siteUrl + img.url)}">`,
+      `<meta property="og:image:width" content="${img.width}">`,
+      `<meta property="og:image:height" content="${img.height}">`,
+      alt ? `<meta property="og:image:alt" content="${esc(alt)}">` : '',
+    ].filter(Boolean).join('\n  ');
+  });
+  // Page descriptions for search results and link previews: plain text, at most ~160
+  // characters, cut at a word with an ellipsis.
+  eleventyConfig.addFilter('excerpt', (text, max = 160) => {
+    const plain = String(text ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+    if (plain.length <= max) return plain;
+    return plain.slice(0, plain.lastIndexOf(' ', max - 1)).replace(/[,;:.\s]+$/, '') + '…';
   });
 
   eleventyConfig.on('eleventy.after', checkLinks);

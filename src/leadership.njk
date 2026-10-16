@@ -9,6 +9,8 @@ layout: layouts/base.njk
 template: leadership
 eleventyComputed:
   title: "{{ leadership.title }} | {{ site.name }}"
+  shareImage: "{{ leadership.people[0].image }}"
+  shareAlt: "{{ leadership.people[0].alt | safe }}"
 ---
 <h1 class="visually-hidden">{{ leadership.title }}</h1>
 

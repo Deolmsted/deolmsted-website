@@ -5,7 +5,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title or site.title }}</title>
-  <meta name="description" content="{{ site.description }}">
+  {#- Search and link-preview tags. Templates can set description, shareImage/shareAlt
+      (a path into src/assets) and noindex; otherwise the site-wide ones in site.json apply. #}
+  {%- set pageTitle = title or site.title %}
+  {%- set pageDescription = (description or site.description) | excerpt %}
+  <meta name="description" content="{{ pageDescription }}">
+  {% if noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  {% if shareImage %}{% shareImage shareImage, shareAlt, site.url %}{% else %}{% shareImage site.shareImage, site.shareAlt, site.url %}{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{{ site.faviconPng }}" sizes="64x64">
   <link rel="icon" href="{{ site.favicon }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ site.appleTouchIcon }}">

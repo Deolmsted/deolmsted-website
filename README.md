@@ -27,6 +27,7 @@ src/
   leadership.njk         Leadership index
   profile.njk            one page per person with a bio, at /leadership/<slug>/
   404.njk                "Page not found" page (/404.html)
+  sitemap.njk, robots.njk  /sitemap.xml and /robots.txt for search engines
   stub.njk               generates the placeholder pages listed in stubPages
   _includes/
     layouts/base.njk     <head>, menu, footer, dialogs
@@ -54,6 +55,11 @@ Edits to `content/site.json` reload live, including new top-level keys (the buil
 | Behavior                     | `src/js/main.js`                               |
 
 ### Content (`content/site.json`)
+- **site**: `name`, `title`, the logo and favicons, and what search engines and link previews show:
+  - `url` is the live address (e.g. `https://deolmsted.com`, no trailing slash). Search engines and link previews need full addresses, so set this before launch. Until then the build warns, and on Netlify it uses the address Netlify builds for.
+  - `description` is the summary search engines show for pages that don't have their own. Product pages use the first paragraph of their description, profiles the first paragraph of the bio, and Disciplines its first section, each cut to about 160 characters.
+  - `shareImage` / `shareAlt` is the picture shown when a link to the homepage (or the 404 page) is shared in Messages, Slack, LinkedIn and the like. Other pages use their own hero or first image, resized to a 1200px-wide JPEG by the build.
+  The build also writes `/sitemap.xml` (every page but the 404 page) and `/robots.txt`.
 - **hero**: `slides` is a list of `{ "image", "alt", "motion" }` entries that crossfade in order. `motion` is optional: `zoom-in`, `zoom-out`, `pan-left`, `pan-right` or `none` (without it, slides cycle through those four) (add, remove or reorder freely; one slide means no slideshow). `slideSeconds` is how long each slide stays up; the fade length is `--hero-fade` in `src/css/tokens.css`. Set `video` to a path like `/assets/video/hero.mp4` to play a full-screen, muted, looping video instead of the slides. `poster` is the still image shown while the video loads (falls back to the first slide).
 - **nav.primary**: links shown inline in the desktop header and in the menu panel (with optional `children`). **nav.additional**: the small links under the main links in the menu.
 - **modules**: the stacked project cards, rendered in order. Reorder, add or remove freely.
@@ -111,5 +117,5 @@ Instructions and a ready-to-run kit for rebuilding the site in Drupal 11 are in 
 ## Not done yet
 - Every page in the V2 design document is built. Open questions for the client (photo crops, a few labels, homepage image shapes) are tracked in `_local/V2-NOTES.md`, which stays out of the repo.
 - Photos for Edward Barker, Nancy Lin and Jay Nalbach. Their spaces are grey until an `image` is added.
-- The logo, the fonts and `site.description` are placeholders.
+- The logo, the fonts and `site.description` are placeholders, and `site.url` is empty until the domain is known.
 - The contact form only shows a success message. Look for the `TODO`s in `src/_includes/partials/dialogs.njk` and `src/js/main.js` to wire them to a real endpoint.

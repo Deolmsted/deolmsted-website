@@ -2,7 +2,10 @@
   "site": {
     "name": "De Olmsted",
     "title": "De Olmsted",
+    "url": "",
     "description": "De Olmsted. Placeholder description for search engines.",
+    "shareImage": "/assets/video/endurance-3-video1-poster.jpg",
+    "shareAlt": "Two runners on a winding road between rocky, wooded hills",
     "logo": "/assets/brand/logo.svg",
     "favicon": "/assets/brand/favicon.svg",
     "faviconPng": "/assets/brand/favicon.png",

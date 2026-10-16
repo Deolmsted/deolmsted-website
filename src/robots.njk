@@ -1,0 +1,10 @@
+---
+# Lets search engines crawl everything and points them at the sitemap.
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+User-agent: *
+Allow: /
+{% if site.url %}
+Sitemap: {{ site.url }}/sitemap.xml
+{% endif %}

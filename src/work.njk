@@ -5,10 +5,13 @@ pagination:
   data: work.brands
   size: 1
   alias: brand
+  addAllPagesToCollections: true
 permalink: "{{ brand.href }}"
 layout: layouts/base.njk
 eleventyComputed:
   title: "{{ brand.pageTitle }} | {{ site.name }}"
+  shareImage: "{{ brand.projects[0].image }}"
+  shareAlt: "{{ brand.projects[0].alt | safe }}"
   template: "{{ 'work' if brand.projects.length else 'stub' }}"
 ---
 {% if brand.projects.length %}
