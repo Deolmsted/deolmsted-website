@@ -13,7 +13,7 @@
   --color-bg-alt: #e6e8e1;      /* alternate band background (currently unused) */
   --color-surface: #f1f2ed;     /* menu panel + contact box (lifted off the page in dark) */
   --color-ink: #13130f;         /* primary text */
-  --color-muted: #828282;       /* secondary text, footer */
+  --color-muted: #6e6e6e;       /* secondary text, footer (4.5:1 on --color-bg) */
   --color-accent: #7b665f;      /* dialog titles, sub-links on hover, form labels */
   --color-placeholder: #daddd3; /* image loading background */
   --color-line: #d4d4d4;        /* rules, field underlines */

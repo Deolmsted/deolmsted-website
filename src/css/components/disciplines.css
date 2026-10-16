@@ -128,7 +128,8 @@
     transition: color var(--fast);
   }
   .is-slider .disciplines__pager.is-light { color: var(--color-on-media); }
-  .disciplines__pager a { padding: .5rem; }
+  /* 24px tap targets around each 6px dot. */
+  .disciplines__pager a { padding: .9rem; }
   .disciplines__pager a::before {
     content: "";
     display: block;

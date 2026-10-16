@@ -27,7 +27,7 @@ eleventyComputed:
   <article class="work-card work-card--{{ project.orientation }}{% if project.align == 'left' %} work-card--left{% endif %}{% if project.fill %} work-card--fill{% endif %}" data-reveal>
     <a class="work-card__link" href="{{ project.href }}">
       <div class="media media--{{ project.orientation }}">
-        <img src="{{ project.image }}" alt="{{ project.alt }}" sizes="{{ sizes }}">
+        <img src="{{ project.image }}" alt="{{ project.alt }}" sizes="{{ sizes }}"{% if loop.index <= 2 %} loading="eager"{% if loop.first %} fetchpriority="high"{% endif %}{% endif %}>
       </div>
       <div class="work-card__content">
         <h2 class="work-card__title">{{ project.title }}</h2>

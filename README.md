@@ -10,7 +10,7 @@ npm run dev     # serve at http://localhost:5173 with live reload
 npm run build   # build the site into dist/
 ```
 
-`npm run build` also checks every internal link, image, video and `#anchor` in the output, and fails if one doesn't resolve (`npm run dev` only warns). The build doesn't empty `dist/`, so a page you've removed stays there until you delete the folder; do that before a final build.
+`npm run build` also checks every internal link, image, video and `#anchor` in the output, and fails if one doesn't resolve (`npm run dev` only warns). Each `npm run build` starts from a clean `dist/`, so removed pages and files don't linger. It keeps the processed images, because re-making them takes most of a minute, and deletes any the site no longer uses.
 
 `dist/` is the deployable site. Upload it to any static host (Netlify, Cloudflare Pages, Vercel, a plain web server). Links are root-relative (`/work/`, `/assets/…`), so preview it through `npm run dev` or a web server rather than opening the file directly.
 
@@ -28,6 +28,7 @@ src/
   profile.njk            one page per person with a bio, at /leadership/<slug>/
   404.njk                "Page not found" page (/404.html)
   sitemap.njk, robots.njk  /sitemap.xml and /robots.txt for search engines
+  styles.njk             writes /css/main.css: src/css/main.css with its @imports joined into one file
   stub.njk               generates the placeholder pages listed in stubPages
   _includes/
     layouts/base.njk     <head>, menu, footer, dialogs
@@ -94,7 +95,9 @@ Upload large originals and let the build resize them. Aim for at least: hero sli
 The defaults are from **News Cycle** (Google Fonts, open licence), which is in the News Gothic style. To use the client's licensed fonts:
 1. Put the `.woff2` files in `src/assets/fonts/`.
 2. In `src/css/fonts.css`, remove the Google Fonts `@import` and uncomment and rename the `@font-face` blocks.
-3. Set `--font-body`, `--font-label` and `--font-label-weight` in `src/css/tokens.css`. The type scale (sizes and line heights per breakpoint) sits next to them.
+3. Set `--font-body`, `--font-label` and `--font-label-weight` in `src/css/tokens.css`.
+
+The build joins all of `src/css/` into one `/css/main.css`. A web-font stylesheet `@import`ed from another site (like Google Fonts) is linked from the page's `<head>` instead, with a head start on connecting to that site, so it loads alongside the site's CSS rather than after it. The type scale (sizes and line heights per breakpoint) sits next to them.
 
 Don't use another site's licensed font files. Webfont licences are tied to the purchaser.
 
@@ -107,6 +110,7 @@ Don't use another site's licensed font files. Webfont licences are tied to the p
 - **Disciplines slider (desktop):** the page is pinned while you scroll through it, and each half-screen of scrolling moves to the next section: the new photo rises into its half of the screen as the old one leaves upward, and the text fades in after it. Each change holds the page still for a moment (0.6s from the hero, 1.3s between sections), so a hard scroll can't skip past sections, then settles on that section. The dots and the hero's arrow jump straight to a section.
 - **Profile hero:** the photo stays still while the name and the hero's edge scroll up over it.
 - **Hover underlines:** header and menu links and leadership names draw a thin line in from the left on hover and retract it to the right.
+- **Product videos:** each loads as it comes within a screen of view, plays while on screen and pauses when it leaves, so a page with several videos opens as fast as one without. The homepage hero video plays straight away.
 - **Image fade-in:** every photo starts hidden over its grey placeholder and fades in over 1.2s once it has loaded and scrolled into view.
 - **Parallax:** cards marked `data-parallax` drift up to 4rem (8rem for vertical cards in mixed pairs). They sit lower as they enter and rise slightly faster than the page as they leave. The amount comes from the container's top edge relative to the viewport.
 - **Reduce Motion:** parallax, the image fade, the scroll reveals, the hero drift, the inner-page header slide, the Disciplines slider and the hover underlines always run (client decision; the exemptions are at the end of `src/css/base.css`). Page transitions and other CSS transitions are still switched off for visitors with Reduce Motion on. To make parallax respect it too, restore the `reducedMotion.matches` check in `initParallax()` in `src/js/main.js`.

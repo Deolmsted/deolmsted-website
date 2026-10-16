@@ -10,17 +10,23 @@
   {%- set pageTitle = title or site.title %}
   {%- set pageDescription = (description or site.description) | excerpt %}
   <meta name="description" content="{{ pageDescription }}">
-  {% if noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">{% endif %}
+  {% if noindex %}<meta name="robots" content="noindex">{% elif site.url %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">{% endif %}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:title" content="{{ pageTitle }}">
   <meta property="og:description" content="{{ pageDescription }}">
-  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  {% if site.url %}<meta property="og:url" content="{{ site.url }}{{ page.url }}">{% endif %}
   {% if shareImage %}{% shareImage shareImage, shareAlt, site.url %}{% else %}{% shareImage site.shareImage, site.shareAlt, site.url %}{% endif %}
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{{ site.faviconPng }}" sizes="64x64">
   <link rel="icon" href="{{ site.favicon }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ site.appleTouchIcon }}">
+  {%- for origin in styles.origins %}
+  <link rel="preconnect" href="{{ origin }}"{% if 'fonts.gstatic.com' in origin %} crossorigin{% endif %}>
+  {%- endfor %}
+  {%- for href in styles.external %}
+  <link rel="stylesheet" href="{{ href }}">
+  {%- endfor %}
   <link rel="stylesheet" href="/css/main.css">
   <script>
     document.documentElement.classList.add("js");

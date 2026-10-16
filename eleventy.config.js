@@ -1,8 +1,8 @@
 // Eleventy config. Site source lives in src/, editable content in content/site.json,
 // output goes to dist/. Run `npm run dev` (serve + live reload) or `npm run build`.
 
-import { readFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
+import { join, dirname } from 'node:path';
 import Image, { eleventyImageTransformPlugin } from '@11ty/eleventy-img';
 
 const CONTENT_FILE = 'content/site.json';
@@ -57,6 +57,49 @@ function loadContent() {
   return content;
 }
 
+// Stylesheets: src/css/main.css and the files it @imports are joined into one file,
+// /css/main.css, so the browser gets every style in a single request instead of a
+// chain of them. Comments and blank lines are dropped. @imports of other sites (the
+// Google Fonts stylesheet in fonts.css) come out as `external`, and the layout links
+// them from <head> (with a preconnect), so they load alongside main.css rather than after it.
+function bundleCss(file = 'src/css/main.css', external = []) {
+  const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/@import\s+url\(\s*["']?([^"')]+)["']?\s*\)\s*;/g, (_, href) => {
+      if (/^(https?:)?\/\//.test(href)) { external.push(href); return ''; }
+      return bundleCss(join(dirname(file), href), external).css;
+    });
+  return { css: css.split('\n').map((l) => l.trimEnd()).filter((l) => l.trim()).join('\n'), external };
+}
+
+// `npm run build` starts from a clean dist/, so pages and files that were removed don't
+// linger. Processed images are the exception: re-making them all takes most of a minute,
+// so they're kept, and any the new build doesn't use are deleted afterwards.
+// `npm run dev` leaves dist/ alone (it writes changes in place).
+const IMG_DIR = 'assets/img';
+function cleanOutput({ dir, runMode }) {
+  if (runMode !== 'build' || !existsSync(dir.output)) return;
+  for (const name of readdirSync(dir.output)) {
+    if (name === 'assets') {
+      for (const sub of readdirSync(join(dir.output, name))) {
+        if (`${name}/${sub}` !== IMG_DIR) rmSync(join(dir.output, name, sub), { recursive: true, force: true });
+      }
+    } else {
+      rmSync(join(dir.output, name), { recursive: true, force: true });
+    }
+  }
+}
+function pruneImages({ dir, results, runMode }) {
+  const imgDir = join(dir.output, IMG_DIR);
+  if (runMode !== 'build' || !existsSync(imgDir)) return;
+  const used = new Set();
+  for (const { content } of results) {
+    for (const [, file] of String(content).matchAll(/\/assets\/img\/([^\s"',)]+)/g)) used.add(file);
+  }
+  const unused = readdirSync(imgDir).filter((file) => !used.has(file));
+  unused.forEach((file) => rmSync(join(imgDir, file)));
+  if (unused.length) console.log(`[clean] Removed ${unused.length} unused processed images`);
+}
+
 // After each build, check that every internal link and file reference in the output
 // resolves: pages, CSS/JS, images, video, posters, and #anchors on the same page.
 // `npm run build` fails on a broken one; `npm run dev` only warns. Processed images
@@ -96,11 +139,19 @@ export default function (eleventyConfig) {
   for (const key of keys) {
     eleventyConfig.addGlobalData(key, () => (cache ??= loadContent())[key]);
   }
+  eleventyConfig.addGlobalData('styles', () => {
+    const { css, external } = bundleCss();
+    return { css, external, origins: [...new Set(external.flatMap((href) => {
+      const { origin } = new URL(href.startsWith('//') ? `https:${href}` : href);
+      // Google Fonts' stylesheet points at font files on a second domain.
+      return origin === 'https://fonts.googleapis.com' ? [origin, 'https://fonts.gstatic.com'] : [origin];
+    }))] };
+  });
+  eleventyConfig.addWatchTarget('src/css/');
   // Reload this config when site.json changes, so new top-level keys register without a restart.
   eleventyConfig.addWatchTarget(CONTENT_FILE, { resetConfig: true });
 
   // Static files copied as-is. Images in <img> tags are also processed by the transform below.
-  eleventyConfig.addPassthroughCopy('src/css');
   eleventyConfig.addPassthroughCopy('src/js');
   eleventyConfig.addPassthroughCopy('src/assets/brand');
   eleventyConfig.addPassthroughCopy('src/assets/fonts');
@@ -132,6 +183,12 @@ export default function (eleventyConfig) {
       alt ? `<meta property="og:image:alt" content="${esc(alt)}">` : '',
     ].filter(Boolean).join('\n  ');
   });
+  // width/height attributes for a video, read from its poster, so the page keeps its
+  // space before the video loads.
+  eleventyConfig.addShortcode('videoSize', async (poster) => {
+    const { jpeg: [img] } = await Image(join('src', poster), { widths: [null], formats: ['jpeg'], dryRun: true });
+    return `width="${img.width}" height="${img.height}"`;
+  });
   // Page descriptions for search results and link previews: plain text, at most ~160
   // characters, cut at a word with an ellipsis.
   eleventyConfig.addFilter('excerpt', (text, max = 160) => {
@@ -140,6 +197,8 @@ export default function (eleventyConfig) {
     return plain.slice(0, plain.lastIndexOf(' ', max - 1)).replace(/[,;:.\s]+$/, '') + '…';
   });
 
+  eleventyConfig.on('eleventy.before', cleanOutput);
+  eleventyConfig.on('eleventy.after', pruneImages);
   eleventyConfig.on('eleventy.after', checkLinks);
 
   return {

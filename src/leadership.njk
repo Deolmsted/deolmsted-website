@@ -20,7 +20,7 @@ eleventyComputed:
     <li class="person">
       <a class="person__link" href="/leadership/{{ person.slug }}/">
         <div class="person__media media media--vertical">
-          {% if person.image %}<img src="{{ person.image }}" alt="{{ person.alt }}" sizes="(min-width: 1024px) 200px, (min-width: 768px) 25vw, (min-width: 520px) 33vw, 50vw">{% endif %}
+          {% if person.image %}<img src="{{ person.image }}" alt="{{ person.alt }}" sizes="(min-width: 1024px) 200px, (min-width: 768px) 25vw, (min-width: 520px) 33vw, 50vw"{% if loop.index <= 6 %} loading="eager"{% if loop.first %} fetchpriority="high"{% endif %}{% endif %}>{% endif %}
         </div>
         <h2 class="person__name"><span>{{ person.name }}</span></h2>
         <p class="person__role">{{ person.role }}</p>

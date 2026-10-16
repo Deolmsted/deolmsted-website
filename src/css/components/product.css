@@ -67,7 +67,7 @@
 .product-media--left  { margin-left: max(var(--gutter), (100% - var(--product-col)) / 2); }
 .product-media--right { margin-right: max(var(--gutter), (100% - var(--product-col)) / 2); }
 .product__body > .product-media--full { width: 100%; }
-.product-media video { width: 100%; height: auto; }
+.product-media video { width: 100%; height: auto; background: var(--color-placeholder); }
 
 .product-pair {
   display: grid;

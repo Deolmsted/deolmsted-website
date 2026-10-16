@@ -400,6 +400,37 @@ function initImageReveal() {
   images.forEach((img) => io.observe(img));
 }
 
+// ---------- Product videos ----------
+// Videos below a product's hero load only as they come within a screen of view (their
+// src and poster wait in data- attributes), so they don't compete with the hero and
+// fonts on arrival. Each plays while on screen and pauses when it leaves.
+function initLazyVideos() {
+  const videos = [...document.querySelectorAll('video[data-lazy-video]')];
+  if (!videos.length) return;
+  const load = (video) => {
+    if (!video.dataset.src) return;
+    video.poster = video.dataset.poster || '';
+    video.src = video.dataset.src;
+    delete video.dataset.src;
+  };
+  const play = (video) => video.play().catch(() => {});
+  if (!('IntersectionObserver' in window)) { videos.forEach((v) => { load(v); play(v); }); return; }
+
+  const near = new IntersectionObserver((entries) => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      near.unobserve(target);
+      load(target);
+    });
+  }, { rootMargin: '100% 0px' });
+  const onScreen = new IntersectionObserver((entries) => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (isIntersecting) { load(target); play(target); } else target.pause();
+    });
+  });
+  videos.forEach((v) => { near.observe(v); onScreen.observe(v); });
+}
+
 // ---------- Loading bar + page fade between internal pages ----------
 function initPageTransitions() {
   const bar = document.querySelector('[data-loading-bar]');
@@ -444,4 +475,5 @@ initHeroSlideshow();
 initDisciplines();
 initReveal();
 initImageReveal();
+initLazyVideos();
 initPageTransitions();
