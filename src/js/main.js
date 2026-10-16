@@ -17,7 +17,7 @@ const onScroll = (fn) => {
   fn();
 };
 
-// ---------- Scroll lock (menu + dialogs) ----------
+// ---------- Scroll lock (menu, dialogs, disciplines slider) ----------
 const locks = new Set();
 function lockScroll(key, on) {
   on ? locks.add(key) : locks.delete(key);
@@ -290,8 +290,27 @@ function initDisciplines() {
 
   const step = () => window.innerHeight / 2;
   const slideTop = (i) => box.getBoundingClientRect().top + window.scrollY + i * step();
+  // Where slide i sits when resting: the start of its half-screen for the hero, the
+  // middle for the others, the very end for the last one (as on Walker Warner's site).
+  const restTop = (i) => slideTop(i) + (i <= 0 ? 0 : i === slides.length - 1 ? step() - 1 : step() / 2);
+  // Each change of slide holds the page still while it plays (600 ms for the hero,
+  // 1300 ms for a discipline), so a hard scroll or a trackpad's momentum can't skip
+  // past slides. The page then settles on that slide's resting place, except on
+  // phones and tablets, whose native scrolling would fight the jump.
+  const touchOS = /iPad|iPhone|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let locked = null;
+  const hold = () => {
+    clearTimeout(locked);
+    lockScroll('disciplines', true);
+    locked = setTimeout(() => {
+      if (!touchOS) window.scrollTo({ top: restTop(active), behavior: 'instant' });
+      // Unlocks after that scroll has been handled, so the header doesn't read the jump as a scroll.
+      requestAnimationFrame(() => requestAnimationFrame(() => { locked = null; lockScroll('disciplines', false); }));
+    }, active === 0 ? 600 : 1300);
+  };
   const show = (i) => {
     if (i === active) return;
+    if (active >= 0) hold();
     active = i;
     slides.forEach((s, k) => {
       s.classList.toggle('is-active', k === i);
@@ -311,6 +330,7 @@ function initDisciplines() {
       requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove('is-settling')));
       box.classList.toggle('is-slider', on);
       active = -1;
+      if (locked) { clearTimeout(locked); locked = null; lockScroll('disciplines', false); }
       if (!on) slides.forEach((s) => { s.classList.remove('is-active', 'is-past'); s.removeAttribute('inert'); });
     }
     if (!on) { delete hero.dataset.heroScroll; return; }
@@ -320,13 +340,14 @@ function initDisciplines() {
     show(Math.max(0, Math.min(slides.length - 1, i)));
   };
 
-  // In-page links to a slide (pager dots, hero arrow) scroll to where it becomes active.
+  // In-page links to a slide (pager dots, hero arrow) jump to its resting place; the slide
+  // transition is the animation. Ignored while a slide is still playing.
   box.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
     const i = a ? slides.findIndex((s) => `#${s.id}` === a.getAttribute('href')) : -1;
     if (i < 0 || !box.classList.contains('is-slider')) return;
     e.preventDefault();
-    window.scrollTo({ top: slideTop(i), behavior: 'smooth' });
+    if (!locked) window.scrollTo({ top: restTop(i), behavior: 'instant' });
   });
   onScroll(update);
 }

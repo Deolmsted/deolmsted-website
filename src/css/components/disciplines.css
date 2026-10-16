@@ -9,6 +9,7 @@
      scrolling activates the next slide. The incoming image half rises from below while
      the outgoing one leaves upward, the photo inside drifting a little further than its
      frame; text crossfades in after a short delay; a dot pager sits on the right.
+     Scrolling is held while each slide plays, so slides can't be skipped (main.js).
    ========================================================================== */
 
 /* ---------- Hero ---------- */
@@ -74,6 +75,8 @@
   /* Half a screen of scrolling per slide (the last one included), plus the screen the
      pinned stage itself occupies. */
   .disciplines.is-slider { height: calc(var(--vh) * 50 * (var(--slides) + 2)); }
+  /* No rubber-band bounce at the page edges while the slider is in use. */
+  html:has(.disciplines.is-slider) { overscroll-behavior-y: none; }
   .is-slider .disciplines__stage {
     position: sticky;
     top: 0;
