@@ -106,10 +106,10 @@ Don't use another site's licensed font files. Webfont licences are tied to the p
 - **Reduce Motion:** parallax, the image fade, the scroll reveals, the hero drift, the inner-page header slide, the Disciplines slider and the hover underlines always run (client decision; the exemptions are at the end of `src/css/base.css`). Page transitions and other CSS transitions are still switched off for visitors with Reduce Motion on. To make parallax respect it too, restore the `reducedMotion.matches` check in `initParallax()` in `src/js/main.js`.
 
 ## Drupal port
-Instructions and a ready-to-run kit for rebuilding the site in Drupal 11 are in `docs/drupal-port/` (start with `docs/drupal-port/drupal-port-spec.md`). It describes the V1 site: it doesn't yet cover the Disciplines, Leadership or profile pages, and its import script still reads the old single-page `work.projects` rather than `work.brands`.
+Instructions and a ready-to-run kit for rebuilding the site in Drupal 11 are in `_local/drupal-port/`, which stays out of the repo (start with `_local/drupal-port/drupal-port-spec.md`). It describes the V1 site: it doesn't yet cover the Disciplines, Leadership or profile pages, and its import script still reads the old single-page `work.projects` rather than `work.brands`.
 
 ## Not done yet
-- Every page in the V2 design document is built. Open questions for the client (photo crops, a few labels, homepage image shapes) are tracked in `V2-NOTES.md`.
+- Every page in the V2 design document is built. Open questions for the client (photo crops, a few labels, homepage image shapes) are tracked in `_local/V2-NOTES.md`, which stays out of the repo.
 - Photos for Edward Barker, Nancy Lin and Jay Nalbach. Their spaces are grey until an `image` is added.
 - The logo, the fonts and `site.description` are placeholders.
 - The contact form only shows a success message. Look for the `TODO`s in `src/_includes/partials/dialogs.njk` and `src/js/main.js` to wire them to a real endpoint.
