@@ -1,0 +1,32 @@
+---
+# One profile page per person in content/site.json → leadership.people that has a bio,
+# at /leadership/<slug>/. After Olson Kundig's profiles:
+# a full-screen still with the name and role lower-left, then the bio. The photo stays
+# put while the hero (with the name) scrolls up off it. "focus" sets which part of the
+# photo stays in view when it's cropped to the screen (a CSS object-position, e.g. "50% 15%").
+pagination:
+  data: leadership.profiles
+  size: 1
+  alias: person
+permalink: "/leadership/{{ person.slug }}/"
+layout: layouts/base.njk
+template: profile
+headerOverlay: true
+eleventyComputed:
+  title: "{{ person.name }} | {{ site.name }}"
+---
+<article class="profile">
+  <header class="profile-hero" data-page-hero>
+    <div class="profile-hero__media media">
+      {% if person.image %}<img src="{{ person.image }}" alt="{{ person.alt }}" sizes="100vw" loading="eager" fetchpriority="high"{% if person.focus %} style="object-position: {{ person.focus }}"{% endif %}>{% endif %}
+    </div>
+    <div class="profile-hero__content">
+      <h1 class="profile-hero__name">{{ person.name }}</h1>
+      <p class="profile-hero__role">{{ person.profileRole or person.role }}</p>
+    </div>
+  </header>
+
+  <div class="profile__bio">
+    {% for paragraph in person.bio %}<p>{{ paragraph }}</p>{% endfor %}
+  </div>
+</article>

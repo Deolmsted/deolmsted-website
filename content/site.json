@@ -374,8 +374,13 @@
         "name": "Eric Sarin",
         "slug": "eric-sarin",
         "role": "Principal",
+        "profileRole": "Principal",
         "image": "/assets/images/eric-sarin-img1.webp",
-        "alt": "Eric Sarin in a black cap and hoodie, holding a white running shoe by a sunlit window"
+        "alt": "Eric Sarin in a black cap and hoodie, holding a white running shoe by a sunlit window",
+        "focus": "50% 15%",
+        "bio": [
+          "Eric built his career exploring the more imaginative possibilities that product, consumer, and brand can offer. He served as a founding member of Adidas Originals and is an innovator in color creation. A designer at heart, Eric combines creative instinct with business acumen and strategic savvy."
+        ]
       },
       {
         "name": "Beatriz Gomez-Martinez",

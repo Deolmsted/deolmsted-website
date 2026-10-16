@@ -47,6 +47,8 @@ function loadContent() {
     }
   });
   if (content.work) content.work.subnav = brands.map(({ label, href }) => ({ label, href }));
+  // Leadership: a profile page for each person with a bio.
+  if (content.leadership) content.leadership.profiles = content.leadership.people.filter((p) => p.bio?.length);
   return content;
 }
 
