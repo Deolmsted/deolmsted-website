@@ -130,6 +130,10 @@
     }
   },
   "stubPages": [],
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn’t exist or has moved."
+  },
   "work": {
     "title": "Work",
     "brands": [

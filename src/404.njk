@@ -1,0 +1,19 @@
+---
+# Shown for any address that doesn't exist, from content/site.json → notFound.
+# Static hosts (Netlify, Cloudflare Pages, Vercel) serve /404.html automatically, and so
+# does `npm run dev`. It's served at the missing address, so every link here is root-relative.
+permalink: /404.html
+layout: layouts/base.njk
+template: not-found
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  title: "{{ notFound.title }} | {{ site.name }}"
+---
+<section class="stub not-found container">
+  <h1 class="stub__title">{{ notFound.title }}</h1>
+  <p class="stub__text">{{ notFound.text }}</p>
+  <ul class="not-found__links">
+    <li><a class="hover-line" href="/"><span>Home</span></a></li>
+    {% for item in nav.primary %}<li><a class="hover-line" href="{{ item.href }}"><span>{{ item.label }}</span></a></li>{% endfor %}
+  </ul>
+</section>

@@ -350,6 +350,14 @@ function initDisciplines() {
     if (!locked) window.scrollTo({ top: restTop(i), behavior: 'instant' });
   });
   onScroll(update);
+  // Arriving at /disciplines/#<section> opens straight on that section, without playing
+  // the change from the hero.
+  const linked = slides.findIndex((s) => `#${s.id}` === location.hash);
+  if (linked > 0 && box.classList.contains('is-slider')) {
+    window.scrollTo({ top: restTop(linked), behavior: 'instant' });
+    active = -1;
+    update();
+  }
 }
 
 // ---------- Reveal on scroll ----------

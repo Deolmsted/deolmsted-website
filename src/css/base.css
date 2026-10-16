@@ -132,6 +132,8 @@ html.is-leaving .main, html.is-leaving .footer { opacity: 0; }
 .stub { padding-block: 12rem; text-align: center; }
 .stub__title { font-size: var(--text-lg); line-height: var(--lh-lg); margin-bottom: 2rem; }
 .stub__text { color: var(--color-muted); margin-bottom: 3rem; }
+/* 404 page: the stub layout, with links on to the main pages. */
+.not-found__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 3rem; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }

@@ -52,6 +52,37 @@ function loadContent() {
   return content;
 }
 
+// After each build, check that every internal link and file reference in the output
+// resolves: pages, CSS/JS, images, video, posters, and #anchors on the same page.
+// `npm run build` fails on a broken one; `npm run dev` only warns. Processed images
+// (/assets/img/) are skipped in dev, where they're made on request rather than written.
+function checkLinks({ dir, results, runMode }) {
+  const ATTR = /\s(href|src|poster|srcset)="([^"]*)"/g;
+  const broken = [];
+  for (const { url, outputPath, content } of results) {
+    if (!outputPath?.endsWith('.html')) continue;
+    const ids = new Set([...content.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+    for (const [, attr, value] of content.matchAll(ATTR)) {
+      const refs = attr === 'srcset' ? value.split(',').map((s) => s.trim().split(/\s+/)[0]) : [value];
+      for (const ref of refs) {
+        if (!ref || /^[a-z][a-z0-9+.-]*:|^\/\//i.test(ref)) continue; // external, mailto:, tel:, data:
+        if (ref.startsWith('#')) {
+          if (ref.length > 1 && !ids.has(decodeURIComponent(ref.slice(1)))) broken.push(`${url} → ${ref}`);
+          continue;
+        }
+        const path = new URL(ref, `http://site${url}`).pathname;
+        if (runMode !== 'build' && path.startsWith('/assets/img/')) continue;
+        const file = join(dir.output, decodeURIComponent(path), path.endsWith('/') ? 'index.html' : '');
+        if (!existsSync(file)) broken.push(`${url} → ${ref}`);
+      }
+    }
+  }
+  if (!broken.length) return;
+  const message = `Broken internal links:\n  ${[...new Set(broken)].join('\n  ')}`;
+  if (runMode === 'build') throw new Error(message);
+  console.warn(`[link check] ${message}`);
+}
+
 export default function (eleventyConfig) {
   // Every top-level key in site.json (site, nav, hero, modules, news…) becomes a global variable.
   const keys = Object.keys(JSON.parse(readFileSync(CONTENT_FILE, 'utf8')));
@@ -81,6 +112,8 @@ export default function (eleventyConfig) {
       imgAttributes: { loading: 'lazy', decoding: 'async' },
     },
   });
+
+  eleventyConfig.on('eleventy.after', checkLinks);
 
   return {
     dir: { input: 'src', includes: '_includes', output: 'dist' },

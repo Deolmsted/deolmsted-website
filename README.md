@@ -1,6 +1,6 @@
 # Studio site
 
-The De Olmsted website (High End Shoe Design). All markup, CSS and JS are original. Images and video are the client's Phase 1 product media. Some copy, the logo and the fonts are still placeholders.
+The De Olmsted website (High End Shoe Design). All markup, CSS and JS are original. Images, video and copy are the client's, from the Phase 1 and V2 design documents. The logo, the fonts, the search-engine description and three leadership photos are still placeholders.
 
 Built with [Eleventy](https://www.11ty.dev/) 3 and Nunjucks templates. No front-end framework and no JavaScript added to pages beyond `src/js/main.js`. Needs Node 18 or newer.
 
@@ -10,21 +10,27 @@ npm run dev     # serve at http://localhost:5173 with live reload
 npm run build   # build the site into dist/
 ```
 
+`npm run build` also checks every internal link, image, video and `#anchor` in the output, and fails if one doesn't resolve (`npm run dev` only warns). The build doesn't empty `dist/`, so a page you've removed stays there until you delete the folder; do that before a final build.
+
 `dist/` is the deployable site. Upload it to any static host (Netlify, Cloudflare Pages, Vercel, a plain web server). Links are root-relative (`/work/`, `/assets/…`), so preview it through `npm run dev` or a web server rather than opening the file directly.
 
 ## Project structure
 
 ```
 content/site.json        all text, links, image paths (each top-level key is a template variable)
-eleventy.config.js       build config: loads content, copies files, processes images
+eleventy.config.js       build config: loads content, copies files, processes images, checks links
 src/
   index.njk              homepage
-  work.njk               Work page (featured project grid)
+  work.njk               one Work grid page per brand (/work/, /work/alma-mater/, /work/spartan/)
   product.njk            one page per entry in products, at /work/<slug>/
+  disciplines.njk        Disciplines page
+  leadership.njk         Leadership index
+  profile.njk            one page per person with a bio, at /leadership/<slug>/
+  404.njk                "Page not found" page (/404.html)
   stub.njk               generates the placeholder pages listed in stubPages
   _includes/
     layouts/base.njk     <head>, menu, footer, dialogs
-    partials/            header, nav, dialogs, card (macro), link (macro)
+    partials/            header, nav, work subnav, dialogs, stub body, card (macro), link (macro)
   css/                   tokens.css (design settings), base.css, components/
   js/main.js             all behavior
   assets/                images/, brand/ (logo, favicon), fonts/, video/
@@ -43,7 +49,7 @@ Edits to `content/site.json` reload live, including new top-level keys (the buil
 | Favicon                      | `src/assets/brand/favicon.svg` (re-render the PNGs from it; commands inside) |
 | Fonts                        | `src/css/fonts.css` + `--font-*` in `src/css/tokens.css` |
 | Colors / spacing             | `src/css/tokens.css` (dark theme colors in its `[data-theme="dark"]` block) |
-| Markup                       | `src/index.njk`, `src/_includes/` (Nunjucks)   |
+| Markup                       | `src/*.njk`, `src/_includes/` (Nunjucks)       |
 | Build settings               | `eleventy.config.js`                           |
 | Behavior                     | `src/js/main.js`                               |
 
@@ -51,20 +57,24 @@ Edits to `content/site.json` reload live, including new top-level keys (the buil
 - **hero**: `slides` is a list of `{ "image", "alt", "motion" }` entries that crossfade in order. `motion` is optional: `zoom-in`, `zoom-out`, `pan-left`, `pan-right` or `none` (without it, slides cycle through those four) (add, remove or reorder freely; one slide means no slideshow). `slideSeconds` is how long each slide stays up; the fade length is `--hero-fade` in `src/css/tokens.css`. Set `video` to a path like `/assets/video/hero.mp4` to play a full-screen, muted, looping video instead of the slides. `poster` is the still image shown while the video loads (falls back to the first slide).
 - **nav.primary**: links shown inline in the desktop header and in the menu panel (with optional `children`). **nav.additional**: the small links under the main links in the menu.
 - **modules**: the stacked project cards, rendered in order. Reorder, add or remove freely.
-  - `{"type": "single", "align": "center" | "left" | "right", "card": {...}}`: one large card. Every other single card gets a gentle parallax drift.
+  - `{"type": "single", "align": "center" | "left" | "right", "card": {...}}`: one large card. Every other single card gets a gentle parallax drift. A vertical single card is sized to fit the screen's height.
+  - Optional `"statement"` on a single module: a line of large centered text above the card that fades in and drifts up slightly as you scroll (the homepage's "Fulfilling Your Footwear Ambition").
   - `{"type": "double", "overlap": "down-up" | "up-down", "cards": [{...}, {...}]}`: two cards that overlap on a diagonal. The overlap proportions are picked automatically from the two cards' orientations. The second card sits behind the first, and hovering it brings it to the front.
   - Optional `"emphasis": "second"` on a horizontal + vertical pair makes the second (vertical) card the large one.
   - In pairs, the second card sits on top of the first; hovering the first card's visible part brings its full image forward.
   - Card fields: `title`, `info` (small uppercase line beside the title; leave empty for a title-only label), `href`, `image`, `alt`, and `orientation` (`horizontal` or `vertical` 3:4).
-- **work**: the Work page (`/work/`). `projects` is a list of `{ "title", "info", "href", "image", "alt", "orientation" }` cards shown in a staggered grid, in order. Vertical cards take 4 columns × 4 rows, horizontal ones 4 × 3. Vertical cards alternate their image between the right and left of their space automatically, and the mix of heights produces the irregular stacking. Each card fades in and rises as it scrolls into view. `subnav` is the list of links in the bar under the header (Craft / Alma Mater / Spartan); the one matching the current page is highlighted. To show that bar on a placeholder page, give its `stubPages` entry `"subnav": "work"`.
+- **work**: the Work pages. `brands` is a list of `{ "label", "href", "projects" }`, one grid page each at its `href`. The first brand (Craft) is `/work/` itself and keeps the page title in `title`; the others are titled after their `label`. The bar under the header lists every brand and highlights the current one. `projects` is a list of `{ "title", "info", "href", "image", "alt", "orientation" }` cards shown in a staggered two-column grid, in order. Vertical cards are 4 rows tall, horizontal ones 3, and each card takes the first free spot, so the mix of heights produces the irregular stacking. A vertical card's image sits on the side of its space nearest the middle of the page (worked out automatically). Each card fades in and rises as it scrolls into view. A brand with no projects shows a "coming soon" message.
 - **products**: one page per product at `/work/<slug>/`. `title` sits top-left over a full-screen `hero` image (`{ "image", "alt" }`); the header floats over it in white and turns solid once you scroll past. `description` is a list of paragraphs. `blocks` is the scroll sequence, top to bottom:
   - `{"type": "description"}`: where the description text goes.
   - `{"type": "image", "size", "image", "alt"}`: one image at its own shape. `size` is `narrow` (56rem, centered; add `"align": "left"` or `"right"` to push it to one side of the column), `wide` (the full 96rem column) or `full` (edge to edge).
   - `{"type": "pair", "images": [{ "image", "alt" }, { "image", "alt" }]}`: two 3:4 images side by side (stacked on phones).
   - `{"type": "video", "video", "poster", "size"}`: a muted, looping video, edge to edge by default; `"size": "wide"` keeps it to the 96rem column (better for low-resolution clips).
-  Remove a product's entry from `stubPages` once it has a `products` entry.
+  An image block's `alt` describes the photo; a video gets `"poster"`, a still shown while it loads (every video needs one).
+- **disciplines**: the Disciplines page (`/disciplines/`). `hero` is `{ "image", "alt", "statement" }`: a full-screen photo with the statement over it. `sections` is a list of `{ "title", "image", "alt", "side": "left" | "right", "text": [paragraphs] }`, shown in order. `side` is where the photo sits. On desktop the page plays as a slider: scrolling moves from the hero to each section in turn, the dots on the right jump to a section, and each section's link is `/disciplines/#<title in lowercase, hyphenated>`. On tablets and phones the sections simply stack.
+- **leadership**: the Leadership page (`/leadership/`). `people` is a list, shown in order, of `{ "name", "slug", "role", "image", "alt" }`. Leave out `image` to show a grey portrait-shaped space. A person with a `bio` (a list of paragraphs) gets a profile page at `/leadership/<slug>/`. Every card links there, so give everyone a bio (the link check fails the build if one is missing). On the profile, `profileRole` replaces `role` under the name if set, and `focus` picks which part of the photo stays in view when it's cropped to the screen (a CSS `object-position` such as `"50% 15%"`, across then down; the default is the center). Without an `image` the profile has a plain dark hero.
 - **footer.links / footer.legal**: each entry takes either `href` (with an optional `"external": true`) or `"dialog": "contact"`, which opens the contact form modal.
-- **stubPages**: placeholder pages generated so nav links don't 404. Remove an entry once a real page exists.
+- **notFound**: the `title` and `text` of the "Page not found" page, shown for any address that doesn't exist. It also links to the homepage and the `nav.primary` pages. The build writes it to `/404.html`, which Netlify, Cloudflare Pages, Vercel and `npm run dev` serve automatically; on a plain web server, point its 404 page at it (e.g. `ErrorDocument 404 /404.html` for Apache).
+- **stubPages**: placeholder pages generated so nav links don't 404, each `{ "title", "path" }`. It's empty now that every page is built; remove an entry once its real page exists.
 
 ### Images
 Image paths in `site.json` start with `/assets/…` and point into `src/assets/`. The build processes every `<img>` automatically ([Eleventy Image](https://www.11ty.dev/docs/plugins/image/)): it makes AVIF, WebP and JPEG versions at 400–2400px wide (never larger than the original) into `dist/assets/img/`, and writes a `<picture>` with `srcset`, so each device downloads a suitably sized file. The `sizes` hints live in the templates (`card.njk`, `index.njk`).
@@ -88,10 +98,18 @@ Don't use another site's licensed font files. Webfont licences are tied to the p
 - **Menu:** the "…" button slides in a panel from the right. Escape, the backdrop or the × closes it.
 - **Dialogs:** any element with `data-dialog-open="contact"` opens the contact form. Required fields are checked before the success message shows.
 - **Page transitions:** internal links fade the page out and show a thin loading bar at the top.
+- **Disciplines slider (desktop):** the page is pinned while you scroll through it, and each half-screen of scrolling moves to the next section: the new photo rises into its half of the screen as the old one leaves upward, and the text fades in after it. Each change holds the page still for a moment (0.6s from the hero, 1.3s between sections), so a hard scroll can't skip past sections, then settles on that section. The dots and the hero's arrow jump straight to a section.
+- **Profile hero:** the photo stays still while the name and the hero's edge scroll up over it.
+- **Hover underlines:** header and menu links and leadership names draw a thin line in from the left on hover and retract it to the right.
 - **Image fade-in:** every photo starts hidden over its grey placeholder and fades in over 1.2s once it has loaded and scrolled into view.
 - **Parallax:** cards marked `data-parallax` drift up to 4rem (8rem for vertical cards in mixed pairs). They sit lower as they enter and rise slightly faster than the page as they leave. The amount comes from the container's top edge relative to the viewport.
-- **Reduce Motion:** parallax, the image fade and the inner-page header slide always run (client decision). Page transitions and other CSS transitions are still switched off for visitors with Reduce Motion on. To make parallax respect it too, restore the `reducedMotion.matches` check in `initParallax()` in `src/js/main.js`.
+- **Reduce Motion:** parallax, the image fade, the scroll reveals, the hero drift, the inner-page header slide, the Disciplines slider and the hover underlines always run (client decision; the exemptions are at the end of `src/css/base.css`). Page transitions and other CSS transitions are still switched off for visitors with Reduce Motion on. To make parallax respect it too, restore the `reducedMotion.matches` check in `initParallax()` in `src/js/main.js`.
+
+## Drupal port
+Instructions and a ready-to-run kit for rebuilding the site in Drupal 11 are in `docs/drupal-port/` (start with `docs/drupal-port/drupal-port-spec.md`). It describes the V1 site: it doesn't yet cover the Disciplines, Leadership or profile pages, and its import script still reads the old single-page `work.projects` rather than `work.brands`.
 
 ## Not done yet
-- Built: homepage, Work, and the Atmosfar, Kype Pro and Endurance 3 product pages. The other pages are stubs.
+- Every page in the V2 design document is built. Open questions for the client (photo crops, a few labels, homepage image shapes) are tracked in `V2-NOTES.md`.
+- Photos for Edward Barker, Nancy Lin and Jay Nalbach. Their spaces are grey until an `image` is added.
+- The logo, the fonts and `site.description` are placeholders.
 - The contact form only shows a success message. Look for the `TODO`s in `src/_includes/partials/dialogs.njk` and `src/js/main.js` to wire them to a real endpoint.
