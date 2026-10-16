@@ -16,6 +16,8 @@
   color: var(--color-on-media);
   background-color: var(--color-placeholder);
 }
+/* No photo yet: a plain dark neutral, so the white name still reads (same in both themes). */
+.profile-hero--empty, .profile-hero--empty .profile-hero__media { background-color: #4a4b45; }
 .profile-hero__media { position: fixed; inset: 0 0 auto; height: calc(var(--vh) * 100); }
 /* Darkens the lower-left corner, under the name, with no hard edge. */
 .profile-hero__media::after {

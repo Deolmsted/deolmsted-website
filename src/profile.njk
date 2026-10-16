@@ -4,6 +4,7 @@
 # a full-screen still with the name and role lower-left, then the bio. The photo stays
 # put while the hero (with the name) scrolls up off it. "focus" sets which part of the
 # photo stays in view when it's cropped to the screen (a CSS object-position, e.g. "50% 15%").
+# A person with no image yet gets a plain dark hero.
 pagination:
   data: leadership.profiles
   size: 1
@@ -16,7 +17,7 @@ eleventyComputed:
   title: "{{ person.name }} | {{ site.name }}"
 ---
 <article class="profile">
-  <header class="profile-hero" data-page-hero>
+  <header class="profile-hero{% if not person.image %} profile-hero--empty{% endif %}" data-page-hero>
     <div class="profile-hero__media media">
       {% if person.image %}<img src="{{ person.image }}" alt="{{ person.alt }}" sizes="100vw" loading="eager" fetchpriority="high"{% if person.focus %} style="object-position: {{ person.focus }}"{% endif %}>{% endif %}
     </div>
