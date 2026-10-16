@@ -52,37 +52,58 @@
       }
     },
     {
+      "type": "double",
+      "overlap": "down-up",
+      "cards": [
+        {
+          "title": "Beta Longwing",
+          "info": "Golf shoe",
+          "href": "/work/beta-longwing/",
+          "image": "/assets/images/longwing-blue-img11.jpg",
+          "orientation": "vertical",
+          "alt": "Close-up of a light blue Beta Longwing golf shoe, its toe tipped up off the ground"
+        },
+        {
+          "title": "Disciplines",
+          "info": "",
+          "href": "/disciplines/",
+          "image": "/assets/images/disciplines-img.jpg",
+          "orientation": "vertical",
+          "alt": "Runners on a night trail, their headlamps glowing blue in the dark"
+        }
+      ]
+    },
+    {
       "type": "single",
-      "align": "left",
+      "align": "center",
       "card": {
-        "title": "Atmosfar",
-        "info": "Running shoe",
-        "href": "/work/atmosfar/",
-        "image": "/assets/images/atmosfar-img4.webp",
-        "orientation": "horizontal",
-        "alt": "Three Atmosfär 1 running shoes in white, black and orange"
+        "title": "Beta Lite",
+        "info": "Golf shoe",
+        "href": "/work/beta-lite/",
+        "image": "/assets/images/beta-lite-flare-img4.webp",
+        "orientation": "vertical",
+        "alt": "A pair of black Beta Lite golf shoes seen from behind, with coral soles"
       }
     },
     {
       "type": "double",
       "overlap": "up-down",
-      "emphasis": "second",
       "cards": [
         {
           "title": "Leadership",
           "info": "",
           "href": "/leadership/",
-          "image": "/assets/images/endurance-3-img6.webp",
-          "orientation": "horizontal",
-          "alt": "Runner on a quiet road between rock walls, seen from an open van"
+          "image": "/assets/images/leadership-img1.jpg",
+          "orientation": "vertical",
+          "alt": "Close-up of a runner with folded arms, wearing a mesh race vest with energy gels"
         },
         {
-          "title": "Xplor",
-          "info": "Trail running shoe",
-          "href": "/work/xplor/",
-          "image": "/assets/images/xplor-2-img1.webp",
-          "orientation": "vertical",
-          "alt": "A pair of blue and pink Xplor shoes lying on dark gravel"
+          "title": "RD Pro",
+          "info": "Spartan race shoe",
+          "href": "/work/rd-pro/",
+          "image": "/assets/images/rd-pro-red-img1.jpg",
+          "orientation": "horizontal",
+          "alt": "A black RD Pro race shoe with red laces and a red Spartan helmet logo, lit from the side against black"
         }
       ]
     }

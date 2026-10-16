@@ -27,7 +27,7 @@ permalink: /
   {% for module in modules %}
   {% if module.type == "single" %}
   {#- An optional statement floats centered just above the card (and turns on the drift). #}
-  <div class="promo-single align--{{ module.align }}"{% if module.parallax or module.statement %} data-parallax{% endif %}>
+  <div class="promo-single promo-single--{{ module.card.orientation }} align--{{ module.align }}"{% if module.parallax or module.statement %} data-parallax{% endif %}>
     {% if module.statement %}<div class="promo-single__statement"><p data-reveal>{{ module.statement }}</p></div>{% endif %}
     <div class="promo-single__card">{{ card(module.card) }}</div>
   </div>

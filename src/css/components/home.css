@@ -130,6 +130,8 @@ html:not(.js) .home-hero__slide.is-first { opacity: 1; }
 .promo-single__card { max-width: min(117.2rem, 83.7%); margin-inline: auto; }
 .promo-single.align--left .promo-single__card { margin-left: 0; }
 .promo-single.align--right .promo-single__card { margin-right: 0; }
+/* A vertical single card is sized so it stays about one screen tall, like the horizontal ones. */
+.promo-single--vertical .promo-single__card { max-width: min(83.7%, (var(--vh) * 100 - var(--header-height) - 3rem) * .75); }
 /* Optional statement above the card ("statement" in site.json). Spaced like Walker Warner's
    (about 17rem below the hero), but centered. It drifts slower than the page while the
    card below drifts faster, so the image rises toward it: the floating effect. */
@@ -208,7 +210,7 @@ html:not(.js) .home-hero__slide.is-first { opacity: 1; }
 @media (max-width: 519px) {
   .promo-single { padding-inline: 0; }
   .promo-single__statement { padding-inline: var(--gutter); }
-  .promo-single__card { max-width: none; }
+  .promo-single__card, .promo-single--vertical .promo-single__card { max-width: none; }
   .promo-double { --lead: 0fr; --trail: 0fr; }
   .home-card__content { padding: 1rem; }
 }
