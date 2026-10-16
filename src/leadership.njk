@@ -1,0 +1,29 @@
+---
+# Leadership index, from content/site.json → leadership.
+# One centered row of portrait cards (name, then the role in small caps), after Walker
+# Warner's People page; it wraps to 4, 3 and then 2 per row on smaller screens.
+# Each card links to /leadership/<slug>/. A person with no image yet shows an empty
+# portrait-shaped placeholder.
+permalink: /leadership/
+layout: layouts/base.njk
+template: leadership
+eleventyComputed:
+  title: "{{ leadership.title }} | {{ site.name }}"
+---
+<h1 class="visually-hidden">{{ leadership.title }}</h1>
+
+<section class="people">
+  <ul class="people__grid">
+    {% for person in leadership.people %}
+    <li class="person">
+      <a class="person__link" href="/leadership/{{ person.slug }}/">
+        <div class="person__media media media--vertical">
+          {% if person.image %}<img src="{{ person.image }}" alt="{{ person.alt }}" sizes="(min-width: 1024px) 200px, (min-width: 768px) 25vw, (min-width: 520px) 33vw, 50vw">{% endif %}
+        </div>
+        <h2 class="person__name"><span>{{ person.name }}</span></h2>
+        <p class="person__role">{{ person.role }}</p>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

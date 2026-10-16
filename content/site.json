@@ -117,12 +117,7 @@
       "success": "Thank you — we'll be in touch soon."
     }
   },
-  "stubPages": [
-    {
-      "path": "/leadership/",
-      "title": "Leadership"
-    }
-  ],
+  "stubPages": [],
   "work": {
     "title": "Work",
     "brands": [
@@ -369,6 +364,47 @@
         "text": [
           "Product Marketing gives the product meaning. More than that, it gives the consumer a reason to embrace it. To see it as something more than a shoe. Something bigger. A true extension of themselves. We consider everything from product naming and technology descriptions to storytelling and launch content."
         ]
+      }
+    ]
+  },
+  "leadership": {
+    "title": "Leadership",
+    "people": [
+      {
+        "name": "Eric Sarin",
+        "slug": "eric-sarin",
+        "role": "Principal",
+        "image": "/assets/images/eric-sarin-img1.webp",
+        "alt": "Eric Sarin in a black cap and hoodie, holding a white running shoe by a sunlit window"
+      },
+      {
+        "name": "Beatriz Gomez-Martinez",
+        "slug": "beatriz-gomez-martinez",
+        "role": "Managing Partner",
+        "image": "/assets/images/beatriz-gomez-martinez-img1.jpg",
+        "alt": "Beatriz Gomez-Martinez smiling in the doorway of the Alma Mater shop"
+      },
+      {
+        "name": "Edward Barker",
+        "slug": "edward-barker",
+        "role": "Development & Sourcing"
+      },
+      {
+        "name": "David Raysse",
+        "slug": "david-raysse",
+        "role": "Design",
+        "image": "/assets/images/david-raysse-img3.png",
+        "alt": "David Raysse in a camouflage shirt against a ribbed concrete wall"
+      },
+      {
+        "name": "Nancy Lin",
+        "slug": "nancy-lin",
+        "role": "Development & Sourcing"
+      },
+      {
+        "name": "Jay Nalbach",
+        "slug": "jay-nalbach",
+        "role": "Brand & Marketing"
       }
     ]
   },
