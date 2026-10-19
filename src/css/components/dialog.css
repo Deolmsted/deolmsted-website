@@ -64,6 +64,8 @@
   transition: opacity var(--fast) var(--ease) var(--fast);
 }
 .field__input:not(:placeholder-shown) ~ .field__label { opacity: 0; transition-delay: 0s; }
+/* The asterisk is drawn here, not in the label text, so Netlify Forms names the fields "Name", not "Name*". */
+.field__input:required ~ .field__label::after { content: "*"; }
 /* Keeps browser autofill from painting a light box on the dark theme. */
 [data-theme="dark"] .field__input:autofill {
   box-shadow: inset 0 0 0 100rem var(--color-surface);

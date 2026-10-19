@@ -13,15 +13,15 @@
         <p class="visually-hidden" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="field">
           <input class="field__input" id="contact-name" type="text" name="name" placeholder=" " required autocomplete="name">
-          <label class="field__label" for="contact-name">Name*</label>
+          <label class="field__label" for="contact-name">Name</label>
         </div>
         <div class="field">
           <input class="field__input" id="contact-email" type="email" name="email" placeholder=" " required autocomplete="email">
-          <label class="field__label" for="contact-email">Email address*</label>
+          <label class="field__label" for="contact-email">Email address</label>
         </div>
         <div class="field field--area">
           <textarea class="field__input" id="contact-message" name="message" rows="6" placeholder=" " required></textarea>
-          <label class="field__label" for="contact-message">Message*</label>
+          <label class="field__label" for="contact-message">Message</label>
         </div>
         <div class="form__footer"><button class="form__submit" type="submit">{{ d.submit }}</button></div>
         <p class="form__error" role="alert" data-form-error hidden>{{ d.error }}</p>
