@@ -87,6 +87,14 @@
   transition: background-color var(--slow) var(--ease);
 }
 .form__submit:hover, .form__submit:focus-visible { background: var(--color-button-hover); }
+.form__submit:disabled { opacity: .5; cursor: progress; }
+.form__error {
+  margin-top: 1.6rem;
+  text-align: center;
+  font-size: var(--text-sm);
+  line-height: var(--lh-sm);
+  color: var(--color-error);
+}
 
 /* Success message covers the form once submitted. */
 /* Overhangs the form slightly so the borders along its edges can't bleed through. */

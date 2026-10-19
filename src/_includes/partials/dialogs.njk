@@ -7,8 +7,10 @@
     <div class="dialog__content">
       <h2 class="dialog__title" id="dialog-contact-title">{{ d.title }}</h2>
       <p class="dialog__desc">{{ d.description }}</p>
-      <!-- TODO: point this form at a real endpoint (Formspree, Netlify Forms, etc.) -->
-      <form class="form" data-form novalidate>
+      <!-- Netlify Forms picks this up from the deployed HTML; submissions appear under Forms in the Netlify dashboard. -->
+      <form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-form novalidate>
+        <input type="hidden" name="form-name" value="contact">
+        <p class="visually-hidden" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="field">
           <input class="field__input" id="contact-name" type="text" name="name" placeholder=" " required autocomplete="name">
           <label class="field__label" for="contact-name">Name*</label>
@@ -22,6 +24,7 @@
           <label class="field__label" for="contact-message">Message*</label>
         </div>
         <div class="form__footer"><button class="form__submit" type="submit">{{ d.submit }}</button></div>
+        <p class="form__error" role="alert" data-form-error hidden>{{ d.error }}</p>
         <div class="form__success" role="status" aria-live="polite" data-form-success><p>{{ d.success }}</p></div>
       </form>
     </div>

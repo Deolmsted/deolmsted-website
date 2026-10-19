@@ -169,16 +169,22 @@ function initDialogs() {
       // Reset a sent form so it's fresh next time.
       const form = dialog.querySelector('[data-form]');
       if (form?.classList.contains('is-sent')) { form.reset(); form.classList.remove('is-sent'); }
+      const error = dialog.querySelector('[data-form-error]');
+      if (error) error.hidden = true;
     });
     dialog.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog.close());
     // Click outside the box closes.
     dialog.addEventListener('click', (e) => { if (!e.target.closest('.dialog__box')) dialog.close(); });
   });
 
-  // Front-end validation + success state. TODO: send to a real endpoint.
+  // Front-end validation, then posts to Netlify Forms (form-encoded, to the site
+  // root) and shows the success message. A failed send shows the error line and
+  // keeps what was typed.
   document.querySelectorAll('[data-form]').forEach((form) => {
+    const submit = form.querySelector('[type="submit"]');
+    const error = form.querySelector('[data-form-error]');
     form.addEventListener('input', (e) => e.target.closest('.field')?.classList.remove('has-error'));
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       let firstInvalid = null;
       form.querySelectorAll('.field__input').forEach((input) => {
@@ -187,7 +193,22 @@ function initDialogs() {
         if (bad && !firstInvalid) firstInvalid = input;
       });
       if (firstInvalid) { firstInvalid.focus(); return; }
-      form.classList.add('is-sent');
+
+      submit.disabled = true;
+      error.hidden = true;
+      try {
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString(),
+        });
+        if (!res.ok) throw new Error(`Form post failed: ${res.status}`);
+        form.classList.add('is-sent');
+      } catch {
+        error.hidden = false;
+      } finally {
+        submit.disabled = false;
+      }
     });
   });
 }

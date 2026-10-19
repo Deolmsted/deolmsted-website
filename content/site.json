@@ -129,7 +129,8 @@
       "title": "Contact",
       "description": "Send us a note and we'll get back to you.",
       "submit": "Send",
-      "success": "Thank you — we'll be in touch soon."
+      "success": "Thank you. We'll be in touch soon.",
+      "error": "Sorry, your message couldn't be sent. Please try again."
     }
   },
   "stubPages": [],
