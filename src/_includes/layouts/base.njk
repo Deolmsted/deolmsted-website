@@ -46,6 +46,8 @@
     {{ content | safe }}
   </main>
 
+  {#- The homepage ends with its own closing video in place of the footer (index.njk). #}
+  {% if not isHome %}
   <footer class="footer">
     <div class="footer__container container">
       <ul class="footer__links">
@@ -55,6 +57,7 @@
       <a class="footer__mark" href="/" aria-label="{{ site.name }} — Home"><img src="/assets/brand/logo-mark.svg" alt="" width="157" height="97" eleventy:ignore></a>
     </div>
   </footer>
+  {% endif %}
 
   {% include "partials/dialogs.njk" %}
 </body>

@@ -35,82 +35,128 @@
     ]
   },
   "hero": {
-    "video": "/assets/video/endurance-3-video1.mp4",
-    "poster": "/assets/video/endurance-3-video1-poster.jpg",
+    "video": "/assets/video/atmosfar-video1.mp4",
+    "poster": "/assets/video/atmosfar-video1-poster.jpg",
     "slides": [],
     "slideSeconds": 7
   },
+  "statement": {
+    "lead": "Fulfilling Your Footwear",
+    "word": "AMBITION."
+  },
   "modules": [
     {
-      "type": "single",
-      "align": "center",
-      "statement": "Fulfilling Your Footwear Ambition",
-      "card": {
-        "title": "Kype Pro",
-        "info": "Running shoe",
-        "href": "/work/kype-pro/",
-        "image": "/assets/images/kype-pro-img10.webp",
-        "orientation": "horizontal",
-        "alt": "Runners in pink Kype Pro shoes crossing a city street"
-      }
-    },
-    {
-      "type": "double",
-      "overlap": "down-up",
       "cards": [
         {
-          "title": "Beta Longwing",
-          "info": "Golf shoe",
-          "href": "/work/beta-longwing/",
-          "image": "/assets/images/longwing-blue-img11.jpg",
-          "orientation": "vertical",
-          "alt": "Close-up of a light blue Beta Longwing golf shoe, its toe tipped up off the ground"
-        },
-        {
-          "title": "Disciplines",
-          "info": "",
-          "href": "/disciplines/",
-          "image": "/assets/images/disciplines-img.jpg",
-          "orientation": "vertical",
-          "alt": "Runners on a night trail, their headlamps glowing blue in the dark"
+          "href": "/work/kype-pro/",
+          "image": "/assets/images/kype-pro-fv1.webp",
+          "alt": "Runners in pink Kype Pro shoes crossing a city street",
+          "caption": "Craft _ Kype Pro _ 2025",
+          "logo": "/assets/brand/craft-mark.svg",
+          "x": 249,
+          "w": 943
         }
       ]
     },
     {
-      "type": "single",
-      "align": "center",
-      "card": {
-        "title": "Beta Lite",
-        "info": "Golf shoe",
-        "href": "/work/beta-lite/",
-        "image": "/assets/images/beta-lite-flare-img4.webp",
-        "orientation": "vertical",
-        "alt": "A pair of black Beta Lite golf shoes seen from behind, with coral soles"
-      }
-    },
-    {
-      "type": "double",
-      "overlap": "up-down",
       "cards": [
         {
-          "title": "Leadership",
-          "info": "",
-          "href": "/leadership/",
-          "image": "/assets/images/leadership-img1.jpg",
-          "orientation": "vertical",
-          "alt": "Close-up of a runner with folded arms, wearing a mesh race vest with energy gels"
+          "href": "/disciplines/",
+          "image": "/assets/images/disciplines-home-fv.webp",
+          "alt": "Runners on a night trail, their headlamps glowing blue in the dark",
+          "label": "Disciplines",
+          "x": 755,
+          "w": 400
         },
         {
-          "title": "RD Pro",
-          "info": "Spartan race shoe",
-          "href": "/work/rd-pro/",
-          "image": "/assets/images/rd-pro-red-img1.jpg",
-          "orientation": "horizontal",
-          "alt": "A black RD Pro race shoe with red laces and a red Spartan helmet logo, lit from the side against black"
+          "href": "/work/beta-longwing/",
+          "image": "/assets/images/beta-longwing-blue-fv2.webp",
+          "alt": "Close-up of the toe of a light blue Beta Longwing golf shoe",
+          "caption": "Alma Mater _ Beta Longwing _ 2025",
+          "logo": "/assets/brand/alma-mater-mark.webp",
+          "x": 360,
+          "w": 419,
+          "y": 290
+        }
+      ]
+    },
+    {
+      "cards": [
+        {
+          "href": "/leadership/",
+          "image": "/assets/images/leadership-home-fv.webp",
+          "alt": "Close-up of a runner with folded arms, wearing a mesh race vest with energy gels",
+          "label": "Leadership",
+          "x": 237,
+          "w": 492
+        },
+        {
+          "href": "/work/kype-pro/",
+          "image": "/assets/images/kype-pro-fv2.webp",
+          "alt": "A pair of blue Kype Pro shoes on a brushed metal surface",
+          "caption": "Craft _ Kype Pro _ 2025",
+          "logo": "/assets/brand/craft-mark.svg",
+          "captionAlign": "right",
+          "x": 655,
+          "w": 507,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "cards": [
+        {
+          "href": "/work/atmosfar/",
+          "image": "/assets/images/atmosfar-fv3.webp",
+          "alt": "A runner in Atmosfar shoes crouched on a red running track",
+          "caption": "Craft _ Atmosfar _ 2026",
+          "logo": "/assets/brand/craft-mark.svg",
+          "x": 244,
+          "w": 909
+        }
+      ]
+    },
+    {
+      "cards": [
+        {
+          "href": "/work/xplor/",
+          "image": "/assets/images/xplor-grid-fv1.webp",
+          "alt": "A trail runner pulling on a navy Xplor shoe on a forest path",
+          "caption": "Craft _ Xplor _ 2024",
+          "logo": "/assets/brand/craft-mark.svg",
+          "x": 194,
+          "w": 614
+        },
+        {
+          "href": "/work/beta-lite/",
+          "image": "/assets/images/beta-lite-olive-fv1.webp",
+          "alt": "Close-up of a green Beta Lite golf shoe with a yellow sole",
+          "caption": "Alma Mater _ Beta Lite _ 2025",
+          "logo": "/assets/brand/alma-mater-mark.webp",
+          "x": 762,
+          "w": 518,
+          "y": 531
+        }
+      ]
+    },
+    {
+      "cards": [
+        {
+          "href": "/work/beta-derby/",
+          "image": "/assets/images/beta-derby-aqua-fv1.webp",
+          "alt": "A pair of white Beta Derby shoes on a navy background, seen from above",
+          "caption": "Alma Mater _ Beta Derby _ 2026",
+          "logo": "/assets/brand/alma-mater-mark.webp",
+          "x": 171,
+          "w": 1126
         }
       ]
     }
   ],
+  "closing": {
+    "video": "/assets/video/endurance-3-video1.mp4",
+    "poster": "/assets/video/endurance-3-video1-poster.jpg"
+  },
   "footer": {
     "links": [
       {

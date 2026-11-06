@@ -4,7 +4,7 @@ template: home
 isHome: true
 permalink: /
 ---
-{%- from "partials/card.njk" import card -%}
+{%- from "partials/link.njk" import link -%}
 <h1 class="visually-hidden">{{ site.name }}</h1>
 
 <section class="home-hero" data-hero data-slide-seconds="{{ hero.slideSeconds or 7 }}">
@@ -23,25 +23,41 @@ permalink: /
 {% include "partials/header.njk" %}
 
 
+{#- "Fulfilling Your Footwear / AMBITION." (mock p.1). Every capital O in the word turns blue,
+    like the O in the logo. #}
+{% if statement %}
+<section class="home-statement">
+  <p class="home-statement__lead">{{ statement.lead }}</p>
+  <p class="home-statement__word">{{ statement.word | escape | replace("O", '<span>O</span>') | safe }}</p>
+</section>
+{% endif %}
+
+{#- Module rows, placed as in mock p.1. Each card's x, w (and y for the second card of a pair)
+    are pixels on the 1440px-wide mock; CSS turns them into percentages so the layout scales.
+    Later cards sit on top of earlier ones. On phones the cards simply stack. #}
 <article class="home-modules">
   {% for module in modules %}
-  {% if module.type == "single" %}
-  {#- An optional statement floats centered just above the card (and turns on the drift). #}
-  <div class="promo-single promo-single--{{ module.card.orientation }} align--{{ module.align }}"{% if module.parallax or module.statement %} data-parallax{% endif %}>
-    {% if module.statement %}<div class="promo-single__statement"><p data-reveal>{{ module.statement }}</p></div>{% endif %}
-    <div class="promo-single__card">{{ card(module.card) }}</div>
-  </div>
-  {% elif module.type == "double" %}
-  <div class="promo-double shape--{{ module.shape }} overlap--{{ module.overlap }}{% if module.emphasis %} emphasis--{{ module.emphasis }}{% endif %}">
+  <div class="home-module"{% if module.cards.length > 1 %} data-parallax{% endif %}>
     {% for item in module.cards %}
-    <div class="promo-double__card" data-parallax>
-      {{ card(item) }}
-      {%- if loop.first %}
-      <div class="promo-double__clone">{{ card(item, true) }}</div>
-      {%- endif %}
-    </div>
+    <a class="home-tile" href="{{ item.href }}" style="--x: {{ item.x }}; --w: {{ item.w }}; --y: {{ item.y or 0 }}">
+      <img src="{{ item.image }}" alt="{{ item.alt }}" sizes="(min-width: 768px) {{ (item.w / 14.4) | round }}vw, 100vw">
+      {% if item.label %}<p class="home-tile__label">{{ item.label }}</p>{% endif %}
+      {% if item.caption %}<p class="home-tile__caption{% if item.captionAlign == 'right' %} home-tile__caption--right{% endif %}">{% if item.logo %}<img src="{{ item.logo }}" alt="" eleventy:ignore>{% endif %}{{ item.caption }}</p>{% endif %}
+    </a>
     {% endfor %}
   </div>
-  {% endif %}
   {% endfor %}
 </article>
+
+{#- Closing video with the logo and the footer links over it; replaces the footer on the home page. #}
+{% if closing %}
+<section class="home-closing">
+  <video class="home-closing__video" data-src="{{ closing.video }}" data-poster="{{ closing.poster }}" muted loop playsinline preload="none" aria-hidden="true" data-lazy-video></video>
+  <div class="home-closing__content">
+    <a class="home-closing__logo" href="/" aria-label="{{ site.name }} — Home">{{ site.logoSvg | safe }}</a>
+    <ul class="home-closing__links">
+      {% for item in footer.links %}<li>{{ link(item) }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}

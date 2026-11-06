@@ -70,147 +70,109 @@ html:not(.js) .home-hero__slide.is-first { opacity: 1; }
   .home-hero { height: calc(var(--vh) * 100 - 9.5rem); }
 }
 
-/* ---------- Cards (image with title overlaid at the bottom) ---------- */
-.home-card { position: relative; display: block; }
-.home-card::after {
+/* ---------- Statement: "Fulfilling Your Footwear / AMBITION." (mock p.1) ---------- */
+.home-statement {
+  width: min(100%, 180rem);
+  margin-inline: auto;
+  /* The header sits on the hero's bottom edge here, so clear it first. */
+  padding: calc(var(--header-height) + 10rem) 0 0 7.4%;
+}
+.home-statement__lead { font-family: var(--font-mono); font-size: 2.4rem; line-height: 1.2; }
+.home-statement__word { margin-top: 1.6rem; font-size: 8rem; font-weight: 700; line-height: 1; }
+.home-statement__word span { color: var(--color-accent-blue); }
+
+/* ---------- Module rows ----------
+   Each row is a one-cell grid, so the cards of a pair share the cell and overlap.
+   --x / --w / --y are pixels on the 1440px mock (set inline from site.json); a percentage
+   margin-top is relative to the row's width, so --y scales with the layout too. */
+.home-modules {
+  display: flex;
+  flex-direction: column;
+  gap: min(12rem, 8.3vw);
+  width: min(100%, 180rem);
+  margin-inline: auto;
+  padding-block: min(14rem, 9.7vw) min(16rem, 11vw);
+}
+.home-module { display: grid; }
+.home-tile {
+  grid-area: 1 / 1;
+  position: relative;
+  display: block;
+  align-self: start;
+  width: calc(var(--w) / 1440 * 100%);
+  margin-left: calc(var(--x) / 1440 * 100%);
+  margin-top: calc(var(--y) / 1440 * 100%);
+}
+.home-tile picture img { display: block; width: 100%; height: auto; background-color: var(--color-placeholder); }
+
+/* Light wash on hover. */
+.home-tile::after {
   content: "";
   position: absolute; inset: 0;
-  z-index: 6;
+  z-index: 2;
   background: color-mix(in srgb, var(--color-bg) 10%, transparent);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--slow) var(--ease);
 }
-.home-card:hover::after, .home-card:focus-visible::after { opacity: 1; }
+.home-tile:hover::after, .home-tile:focus-visible::after { opacity: 1; }
 
-.home-card__content {
-  position: absolute; left: 0; bottom: 0;
-  z-index: 5;
-  display: flex;
-  flex-flow: row wrap;
-  align-items: flex-end;
-  align-content: flex-end;
-  gap: .2rem 1rem;
-  width: 100%;
-  min-height: 12rem;
-  padding: 2rem;
+/* Brand logo + "Brand _ Product _ Year", small white Menlo, bottom-left (or bottom-right). */
+.home-tile__caption,
+.home-tile__label {
+  position: absolute;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  line-height: 1.2;
   color: var(--color-on-media);
+  text-shadow: 0 0 .8rem rgb(0 0 0 / .4);
 }
-.home-card__content { background-image: linear-gradient(to bottom, rgb(0 0 0 / 0), rgb(0 0 0 / .1) 45%, rgb(0 0 0 / .32)); }
-.home-card__title { font-size: var(--text-card); line-height: var(--lh-card); }
-.home-card__info { font-size: var(--label-md); line-height: 2.2rem; color: var(--color-on-media-muted); }
+.home-tile__caption { left: 1.4rem; bottom: 1.2rem; display: flex; align-items: center; gap: 1.2rem; }
+.home-tile__caption--right { left: auto; right: 1.4rem; flex-direction: row-reverse; }
+.home-tile__caption img { width: auto; height: 2rem; }
+/* Section name on the Disciplines and Leadership cards, top-right. */
+.home-tile__label { top: 1.2rem; right: 1.4rem; text-transform: uppercase; letter-spacing: .1em; }
 
-/* Homepage horizontal cards are capped to roughly one screen tall. */
-.home-modules .media--horizontal {
-  aspect-ratio: auto;
-  padding-top: clamp(50%, calc(var(--vh) * 100 - var(--header-height) - 3rem), 75%);
+/* Parallax (main.js sets --p): the top card of each pair rises a little faster than the page. */
+.home-module[data-parallax] .home-tile:last-child {
+  transform: translate3d(0, calc(var(--p, 0) * 4rem), 0);
+  will-change: transform;
 }
-.home-modules .media--vertical { aspect-ratio: auto; padding-top: 133%; }
 
-/* ---------- Module stack ---------- */
-.home-modules {
+/* ---------- Closing video (replaces the footer on the home page) ---------- */
+.home-closing {
+  position: relative;
+  aspect-ratio: 20 / 11;
+  max-height: calc(var(--vh) * 100);
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-placeholder);
+}
+.home-closing__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.home-closing__content {
+  position: absolute; left: 0; right: 0; bottom: 3rem;
   display: flex;
   flex-direction: column;
-  gap: var(--module-gap);
-  /* Extra room below the last card so it doesn't crowd the footer. */
-  padding-block: var(--module-gap) 14rem;
+  align-items: center;
+  gap: 2rem;
+  color: var(--color-on-media);
 }
-@media (max-width: 767px) {
-  .home-modules { padding-bottom: 8rem; }
-}
-.promo-single,
-.promo-double {
-  width: 100%;
-  max-width: var(--content-max);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-/* Single promo: one large card. align--center | align--left | align--right */
-.promo-single__card { max-width: min(117.2rem, 83.7%); margin-inline: auto; }
-.promo-single.align--left .promo-single__card { margin-left: 0; }
-.promo-single.align--right .promo-single__card { margin-right: 0; }
-/* A vertical single card is sized so it stays about one screen tall, like the horizontal ones. */
-.promo-single--vertical .promo-single__card { max-width: min(83.7%, (var(--vh) * 100 - var(--header-height) - 3rem) * .75); }
-/* Optional statement above the card ("statement" in site.json). Spaced like Walker Warner's
-   (about 17rem below the hero), but centered. It drifts slower than the page while the
-   card below drifts faster, so the image rises toward it: the floating effect. */
-.promo-single__statement {
-  margin: 11rem auto 8rem;
-  font-size: 2.6rem;
-  line-height: 3.2rem;
-  text-align: center;
-  transform: translate3d(0, calc(var(--p, 0) * -3rem), 0);
-  will-change: transform;
-}
-
-/* Double promo: two cards overlapping on a diagonal.
-   Columns: [lead] [card 1] [overlap] [card 2] [trail]; card 1 spans cols 2–3,
-   card 2 spans cols 3–4, so they share the overlap column.
-   Rows: [top] [overlap] [bottom]; overlap--down-up lifts card 2, up-down lifts card 1.
-   Proportions depend on the card shapes (x = horizontal, y = vertical). */
-.promo-double {
-  --lead: 1fr; --first: 3fr; --overlap-x: .35fr; --second: 3fr; --trail: 1fr;
-  --overlap-y: min(40.5rem, 29vw);
-  display: grid;
-  grid-template-columns: var(--lead) var(--first) var(--overlap-x) var(--second) var(--trail);
-  grid-template-rows: auto var(--overlap-y) auto;
-  isolation: isolate;
-}
-.shape--xx { --first: 5.12fr; --overlap-x: 3.72fr; --second: 9.94fr; --overlap-y: min(24.5rem, 17.5vw); }
-.shape--xy { --first: 12.15fr; --overlap-x: 1.51fr; --second: 5.12fr; }
-.shape--yx { --first: 5.12fr; --overlap-x: 1.51fr; --second: 12.15fr; }
-/* emphasis: "second" in site.json makes the second card the large one in a horizontal + vertical pair. */
-.shape--xy.emphasis--second { --first: 6fr; --overlap-x: 1.5fr; --second: 5.5fr; }
-.shape--yy { --first: 3.78fr; --overlap-x: .65fr; --second: 2.28fr; --overlap-y: min(40.5rem, 40vh); max-width: min(140rem, 135vh); }
-
-.promo-double__card { position: relative; pointer-events: none; }
-.promo-double__card .home-card { pointer-events: auto; }
-.promo-double__card:nth-child(1) { grid-column: 2 / span 2; z-index: 0; }
-.promo-double__card:nth-child(2) { grid-column: 3 / span 2; z-index: 1; }
-.overlap--down-up .promo-double__card:nth-child(1) { grid-row: 2 / span 2; }
-.overlap--down-up .promo-double__card:nth-child(2) { grid-row: 1 / span 2; }
-.overlap--up-down .promo-double__card:nth-child(1) { grid-row: 1 / span 2; }
-.overlap--up-down .promo-double__card:nth-child(2) { grid-row: 2 / span 2; }
-
-/* The second card sits on top of the first. Hovering the
-   first card's visible part fades in a copy above both so its whole image shows. */
-.promo-double__clone {
-  position: absolute; inset: 0;
-  z-index: 10;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--slow) var(--ease);
-}
-.promo-double__card:nth-child(1):has(> .home-card:hover) { z-index: 2; }
-.promo-double__card:nth-child(1):has(> .home-card:hover) .promo-double__clone,
-.promo-double__card:nth-child(1):has(> .home-card:focus-visible) .promo-double__clone { opacity: 1; }
-.promo-double__clone .home-card::after { opacity: 1; }
-
-/* Parallax: main.js sets --p on each [data-parallax] container from 1 (its top a
-   full viewport below the top edge) through 0 (top edge at the top of the viewport)
-   to -1 (a viewport past it). Cards sit lower on the way in and rise a little
-   faster than the page. Only the lifted card in each pair moves; vertical cards in
-   mixed pairs travel twice as far. */
-.promo-single__card,
-.promo-double__card .home-card,
-.promo-double__clone .home-card {
-  transform: translate3d(0, calc(var(--p, 0) * var(--shift, 0rem)), 0);
-  will-change: transform;
-}
-.promo-single[data-parallax] { --shift: 4rem; }
-.overlap--up-down .promo-double__card:nth-child(1),
-.overlap--down-up .promo-double__card:nth-child(2) { --shift: 4rem; }
-.overlap--up-down.shape--yx .promo-double__card:nth-child(1),
-.overlap--down-up.shape--xy .promo-double__card:nth-child(2) { --shift: 8rem; }
+.home-closing__logo { display: block; width: 17.3rem; }
+.home-closing__logo svg { display: block; width: 100%; height: auto; }
+.home-closing__links { display: flex; gap: 3rem; font-size: 1.4rem; color: var(--color-on-media-muted); }
+.home-closing__links a, .home-closing__links .link-button { display: block; padding: 1rem; margin: -1rem; transition: color var(--fast) var(--ease); }
+.home-closing__links a:hover, .home-closing__links .link-button:hover,
+.home-closing__links a:focus-visible, .home-closing__links .link-button:focus-visible { color: var(--color-on-media); }
 
 @media (max-width: 767px) {
-  .promo-single__statement { margin: 6rem auto 5rem; font-size: 2rem; line-height: 2.6rem; }
-}
-@media (max-width: 519px) {
-  .promo-single { padding-inline: 0; }
-  .promo-single__statement { padding-inline: var(--gutter); }
-  .promo-single__card, .promo-single--vertical .promo-single__card { max-width: none; }
-  .promo-double { --lead: 0fr; --trail: 0fr; }
-  .home-card__content { padding: 1rem; }
+  .home-statement { padding: 6rem var(--gutter) 0; }
+  .home-statement__lead { font-size: 1.6rem; }
+  .home-statement__word { margin-top: 1rem; font-size: 4.8rem; }
+  .home-modules { gap: 3rem; padding: 4rem var(--gutter) 8rem; }
+  .home-module { grid-auto-rows: auto; gap: 3rem; }
+  .home-tile { grid-area: auto; width: auto; margin: 0; }
+  .home-module[data-parallax] .home-tile:last-child { transform: none; }
+  .home-closing { aspect-ratio: 4 / 5; }
+  .home-closing__logo { width: 13rem; }
 }
