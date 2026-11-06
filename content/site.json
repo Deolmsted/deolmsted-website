@@ -4,7 +4,7 @@
     "title": "De Olmsted",
     "url": "",
     "description": "De Olmsted. Placeholder description for search engines.",
-    "shareImage": "/assets/video/endurance-3-video1-poster.jpg",
+    "shareImage": "/assets/video/endurance-3-video1-poster.webp",
     "shareAlt": "Two runners on a winding road between rocky, wooded hills",
     "logo": "/assets/brand/logo.svg",
     "favicon": "/assets/brand/favicon.svg",
@@ -36,7 +36,7 @@
   },
   "hero": {
     "video": "/assets/video/atmosfar-video1.mp4",
-    "poster": "/assets/video/atmosfar-video1-poster.jpg",
+    "poster": "/assets/video/atmosfar-video1-poster.webp",
     "slides": [],
     "slideSeconds": 7
   },
@@ -155,7 +155,7 @@
   ],
   "closing": {
     "video": "/assets/video/endurance-3-video1.mp4",
-    "poster": "/assets/video/endurance-3-video1-poster.jpg"
+    "poster": "/assets/video/endurance-3-video1-poster.webp"
   },
   "footer": {
     "links": [
