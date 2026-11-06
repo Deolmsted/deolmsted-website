@@ -459,60 +459,66 @@
     {
       "slug": "atmosfar",
       "title": "Craft – Atmosfar",
-      "hero": {
-        "image": "/assets/images/atmosfar-img6.webp",
-        "alt": "A pair of white and blue Atmosfär 1 shoes on speckled terrazzo in hard sunlight"
+      "name": "Atmosfar",
+      "brand": {
+        "name": "Craft",
+        "logo": "/assets/brand/craft-mark.svg"
       },
+      "hero": {
+        "image": "/assets/images/atmosfar-hero.webp",
+        "alt": "A pair of white and blue Atmosfar shoes on speckled concrete in hard sunlight"
+      },
+      "headline": "Engineered for comfort, impact protection, and fluid responsiveness",
       "description": [
-        "Atmosfär 1 is a max-cushion running shoe engineered to deliver exceptional comfort, impact protection, and effortless performance on long-distance runs. Developed in collaboration with Craft Elite Team athlete Tommy Rivs, this innovative running shoe was designed to help runners go farther while reducing the physical strain of high-mileage training. Inspired by the ultrafast Kype Pro, Atmosfär 1 features an ultra-high stack height of over 50 mm and an updated Px Foam midsole with a softer formula that delivers an ideal balance of plush cushioning, lightweight responsiveness, and energy return for a smooth, protected ride. A lightweight two-layer engineered mesh upper made with 55% recycled materials enhances breathability and comfort, while the high-traction outsole provides confident grip on roads and light gravel paths. Finished with Craft Endurance Fit®, featuring a secure heel, locked-in midfoot, and spacious forefoot, Atmosfär 1 offers lasting comfort and stability whether you're marathon training or logging easy long runs."
+        "Featuring an ultra-high stack height of over 55mm, the Atmosfar incorporates a PX Foam midsole that balances cushioning, provides lightweight responsiveness, and a calculated energy return to deliver a smooth and protective ride."
       ],
       "blocks": [
         {
           "type": "image",
           "size": "narrow",
-          "image": "/assets/images/atmosfar-img7.webp",
-          "alt": "Low-angle view of a runner in Atmosfär 1 shoes striding along a concrete underpass"
+          "image": "/assets/images/atmosfar-fv2.webp",
+          "alt": "Runner in Atmosfar shoes on a wide stone staircase below a modern stadium"
         },
         {
           "type": "description"
         },
         {
           "type": "image",
-          "size": "narrow",
-          "image": "/assets/images/atmosfar-img2.webp",
-          "alt": "Runner in Atmosfär 1 shoes on a wide stone staircase below a modern stadium",
-          "align": "right"
-        },
-        {
-          "type": "video",
-          "size": "full",
-          "video": "/assets/video/atmosfar-video1.mp4",
-          "poster": "/assets/video/atmosfar-video1-poster.jpg"
+          "size": "wide",
+          "image": "/assets/images/atmosfar-fv3.webp",
+          "alt": "A runner seated on a red track, legs stretched out in white and blue Atmosfar shoes"
         },
         {
           "type": "pair",
           "images": [
             {
-              "image": "/assets/images/atmosfar-img3.webp",
-              "alt": "Close-up of the Atmosfär 1 engineered mesh upper and blue foam midsole"
+              "image": "/assets/images/atmosfar-fv4.webp",
+              "alt": "Runner seated on concrete steps tying the laces of white and blue Atmosfar shoes"
             },
             {
-              "image": "/assets/images/atmosfar-img1.webp",
-              "alt": "Runner seated on concrete steps tying the laces of white and blue Atmosfär 1 shoes"
+              "image": "/assets/images/atmosfar-fv5.webp",
+              "alt": "Close-up of the Atmosfar engineered mesh upper and blue foam midsole on speckled stone"
             }
           ]
         },
         {
           "type": "image",
           "size": "wide",
-          "image": "/assets/images/atmosfar-img4.webp",
-          "alt": "Three Atmosfär 1 running shoes in white, black and orange"
+          "image": "/assets/images/atmosfar-fv6.webp",
+          "alt": "Three Atmosfar running shoes in white, black and orange on navy"
         },
         {
-          "type": "image",
-          "size": "narrow",
-          "image": "/assets/images/atmosfar-img5.webp",
-          "alt": "Runner in Atmosfär 1 shoes crossing a sunlit walkway striped with shadows"
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/atmosfar-fv7.webp",
+              "alt": "Low-angle view of a runner in Atmosfar shoes striding along a concrete underpass"
+            },
+            {
+              "image": "/assets/images/atmosfar-fv8.webp",
+              "alt": "Runner in Atmosfar shoes crossing a walkway striped with sunlight and shadow"
+            }
+          ]
         }
       ]
     },

@@ -52,7 +52,7 @@
         {% for item in footer.links %}<li>{{ link(item) }}</li>{% endfor %}
       </ul>
       {#- V3 shows the DO mark here in place of the legal line (footer.legal in site.json, kept for now). #}
-      <a class="footer__mark" href="/" aria-label="{{ site.name }} — Home"><img src="/assets/brand/logo-mark.svg" alt="" width="157" height="97"></a>
+      <a class="footer__mark" href="/" aria-label="{{ site.name }} — Home"><img src="/assets/brand/logo-mark.svg" alt="" width="157" height="97" eleventy:ignore></a>
     </div>
   </footer>
 

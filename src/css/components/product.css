@@ -1,18 +1,20 @@
 /* ==========================================================================
-   Product page (/work/<slug>/):
-     hero         full-screen still, title top-left in white under the header
-     description  one short column of text, left half of the content column,
-                  with an optional subhead above and tagline below
+   Product page (/work/<slug>/), sized from the V3 mock (p.5, 1080pt artboard ≈ 1440px):
+     hero         full-screen still with a brand badge centred at the bottom
+                  (V2 products: title top-left until they move over)
+     intro        brand logo, headline and short blue mono description, centred
+                  (V2 products: .product-description, one left-aligned column)
      blocks       a single centered column (--product-col) of images:
                     narrow  single image, natural shape (centered, or .--left/.--right)
                     wide    single image across the full column, natural shape
                     full    edge to edge (used for video)
-                    pair    two 3:4 images side by side
+                    pair    two 4:5 images side by side
    Every block fades up into view ([data-reveal], see work.css).
    ========================================================================== */
 .product {
-  --product-col: 96rem;
-  --product-gap: 8rem;
+  --product-col: 122rem;
+  --product-gap: 4.6rem;   /* between image rows */
+  --product-space: 8rem;   /* around the narrow image and the intro */
 }
 
 /* ---------- Hero ---------- */
@@ -43,12 +45,29 @@
   letter-spacing: -.01em;
 }
 
+.product-hero__badge {
+  position: absolute;
+  left: 50%; bottom: 2.4rem;
+  z-index: 1;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.product-hero__badge img { width: auto; height: 2.2rem; }
+
 /* ---------- Body ---------- */
 .product__body {
   display: flex;
   flex-direction: column;
   gap: var(--product-gap);
-  padding: var(--product-gap) 0 12rem;
+  padding: var(--product-space) 0 12rem;
 }
 .product__body > * {
   width: min(var(--product-col), 100% - 2 * var(--gutter));
@@ -61,9 +80,33 @@
 /* Optional subhead above the description. The optional tagline below it is set as a plain closing paragraph. */
 .product-description__subhead { margin-bottom: var(--lh-body); font-size: var(--text-lg); line-height: var(--lh-lg); }
 
+.product-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block: calc(var(--product-space) - var(--product-gap));
+  text-align: center;
+}
+.product-intro__logo { width: 23.4rem; height: auto; }
+.product-intro__headline {
+  margin-top: 7.6rem;
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.product-intro__text {
+  max-width: 83ch; /* the mock breaks after ~82 characters */
+  margin-top: 2.4rem;
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  line-height: 1.2;
+  color: var(--color-accent-blue);
+}
+
 /* Single images keep their own shape; the placeholder holds the space while they load. */
 .product-media img { position: static; height: auto; }
-.product-media--narrow { width: min(56rem, 100% - 2 * var(--gutter)); }
+.product-media--narrow { width: min(49.4rem, 100% - 2 * var(--gutter)); }
 .product-media--left  { margin-left: max(var(--gutter), (100% - var(--product-col)) / 2); }
 .product-media--right { margin-right: max(var(--gutter), (100% - var(--product-col)) / 2); }
 .product__body > .product-media--full { width: 100%; }
@@ -74,10 +117,12 @@
   grid-template-columns: 1fr 1fr;
   column-gap: var(--product-gap);
 }
-.product-pair__item { aspect-ratio: 3 / 4; }
+.product-pair__item { aspect-ratio: 4 / 5; }
 
 @media (max-width: 991px) {
-  .product { --product-gap: 4rem; }
+  .product { --product-gap: 3rem; --product-space: 6rem; }
+  .product-intro__logo { width: 16rem; }
+  .product-intro__headline { margin-top: 5rem; font-size: 2.4rem; }
   .product-hero__title { font-size: 5.2rem; }
   .product-description__text { max-width: 66.666%; }
 }
@@ -88,4 +133,6 @@
   .product-description__text { max-width: none; }
   .product-media--narrow { width: min(100% - 2 * var(--gutter), 48rem); }
   .product-pair { grid-template-columns: 1fr; row-gap: var(--product-gap); }
+  .product-intro__logo { width: 12rem; }
+  .product-intro__headline { margin-top: 4rem; font-size: 2rem; }
 }

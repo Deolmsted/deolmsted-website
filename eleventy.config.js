@@ -160,7 +160,7 @@ export default function (eleventyConfig) {
   // Responsive images: every <img> gets resized AVIF/WebP/JPEG versions and a srcset.
   // Widths larger than the source file are skipped (no upscaling).
   eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
-    widths: [400, 800, 1200, 1800, 2400],
+    widths: [400, 800, 1200, 1800, 2400, 'auto'], // 'auto' adds the source's own width, so files between steps aren't capped at the step below
     formats: ['avif', 'webp', 'jpeg'],
     urlPath: '/assets/img/',
     outputDir: 'dist/assets/img/',

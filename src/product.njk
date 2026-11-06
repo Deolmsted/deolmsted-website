@@ -1,7 +1,8 @@
 ---
 # One page per product in content/site.json → products, at /work/<slug>/.
-# Layout: full-screen hero with the title top-left, then a short description
-# and a column of images, pairs and video.
+# Layout: full-screen hero, then a column of images, pairs and video with a description block.
+# V3 products (with brand + headline) get a brand badge on the hero and a centred logo,
+# headline and short description; the rest keep the V2 title and text until they move over.
 pagination:
   data: products
   size: 1
@@ -22,14 +23,25 @@ eleventyComputed:
     <div class="product-hero__media media">
       <img src="{{ product.hero.image }}" alt="{{ product.hero.alt }}" sizes="100vw" loading="eager" fetchpriority="high">
     </div>
+    {% if product.brand %}
+    <h1 class="product-hero__badge"><img src="{{ product.brand.logo }}" alt="{{ product.brand.name }}" eleventy:ignore> {{ product.name }}</h1>
+    {% else %}
     <div class="product-hero__content container">
       <h1 class="product-hero__title">{{ product.title }}</h1>
     </div>
+    {% endif %}
   </header>
 
   <div class="product__body">
     {% for block in product.blocks %}
-    {% if block.type == "description" %}
+    {% if block.type == "description" and product.headline %}
+    <section class="product-intro" data-reveal>
+      <img class="product-intro__logo" src="{{ product.brand.logo }}" alt="{{ product.brand.name }}" eleventy:ignore>
+      <h2 class="product-intro__headline">{{ product.headline }}</h2>
+      {% for paragraph in product.description %}<p class="product-intro__text">{{ paragraph }}</p>{% endfor %}
+    </section>
+
+    {% elif block.type == "description" %}
     <section class="product-description">
       <div class="product-description__text">
         {% if product.subhead %}<h2 class="product-description__subhead">{{ product.subhead }}</h2>{% endif %}
@@ -42,7 +54,7 @@ eleventyComputed:
     <div class="product-pair">
       {% for item in block.images %}
       <figure class="product-pair__item media" data-reveal{% if loop.index0 %} style="animation-delay: .3s"{% endif %}>
-        <img src="{{ item.image }}" alt="{{ item.alt }}" sizes="(min-width: 992px) 44rem, 100vw">
+        <img src="{{ item.image }}" alt="{{ item.alt }}" sizes="(min-width: 992px) 600px, 100vw">
       </figure>
       {% endfor %}
     </div>
@@ -55,7 +67,7 @@ eleventyComputed:
     </figure>
 
     {% else %}
-    {%- set sizes = "100vw" if block.size == "full" else ("(min-width: 992px) 56rem, 100vw" if block.size == "narrow" else "(min-width: 992px) 96rem, 100vw") %}
+    {%- set sizes = "100vw" if block.size == "full" else ("(min-width: 992px) 500px, 100vw" if block.size == "narrow" else "(min-width: 992px) 1220px, 100vw") %}
     <figure class="product-media product-media--{{ block.size or 'wide' }}{% if block.align %} product-media--{{ block.align }}{% endif %} media" data-reveal>
       <img src="{{ block.image }}" alt="{{ block.alt }}" sizes="{{ sizes }}">
     </figure>
