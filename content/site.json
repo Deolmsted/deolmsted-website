@@ -525,122 +525,126 @@
     {
       "slug": "kype-pro",
       "title": "Craft – Kype Pro",
-      "hero": {
-        "image": "/assets/images/kype-pro-img11.webp",
-        "alt": "Orange Kype Pro shoe hanging by its laces in a dark locker"
+      "name": "Kype",
+      "brand": {
+        "name": "Craft",
+        "logo": "/assets/brand/craft-mark.svg"
       },
+      "hero": {
+        "image": "/assets/images/kype-pro-hero.webp",
+        "alt": "A pair of blue Kype Pro shoes floating in streaks of light against black"
+      },
+      "headline": "The pinnacle of Craft’s road running innovation",
       "description": [
-        "Reach new levels of performance with the Kype Pro, the pinnacle of Craft’s road running innovation. Designed for top-tier marathoners, this shoe blends cutting-edge technology with unparalleled efficiency, delivering a race-ready experience like no other. At its core, the Xx Foam with Pebax midsole provides nitrogen-infused cushioning, offering a light, durable, and highly responsive ride. Paired with an Arris carbon fiber plate, it ensures lightweight strength, tuned stiffness, and enhanced propulsion, keeping you stable and fast at high speeds. The unique split heel construction allows for independent suspension, delivering smooth deceleration, stable energy transfer, and maximized propulsion through every stride. A lightweight, open-weave upper offers exceptional breathability and comfort, keeping you cool and focused. For runners who push limits and chase records, the Kype Pro is built to match your ambition—delivering elite speed, efficiency, and control when it matters most."
+        "The Kype blends cutting-edge technology with unparalleled efficiency, delivering a race-ready experience like no other. Xx Foam Technology incorporates a Pebax™ midsole with nitrogen-infused cushioning, providing a lightweight, durable, and highly responsive run. Paired with an Arris carbon fiber plate that gives exceptional strength, calibrated stiffness, and enhanced propulsion."
       ],
       "blocks": [
         {
           "type": "image",
           "size": "narrow",
-          "image": "/assets/images/kype-pro-img9.webp",
+          "image": "/assets/images/kype-pro-fv6.webp",
           "alt": "Motion-blurred runner in green Kype Pro shoes and white Craft socks"
         },
         {
           "type": "description"
         },
         {
+          "type": "image",
+          "size": "wide",
+          "image": "/assets/images/kype-pro-action.webp",
+          "alt": "Runner in blue Kype Pro shoes heading up a grassy hill under a clear sky"
+        },
+        {
           "type": "pair",
           "images": [
             {
-              "image": "/assets/images/kype-pro-img6.webp",
-              "alt": "Close-up of the green Kype Pro Aeromesh upper and collar"
+              "image": "/assets/images/kype-pro-fv8.webp",
+              "alt": "A single green Kype Pro shoe lit from above on grey"
             },
             {
-              "image": "/assets/images/kype-pro-img7.webp",
-              "alt": "Green Kype Pro outsole showing the split heel and carbon plate"
+              "image": "/assets/images/kype-pro-fv9.webp",
+              "alt": "A pair of green Kype Pro shoes showing the split heel and carbon plate"
             }
           ]
         },
         {
           "type": "image",
-          "size": "narrow",
-          "align": "left",
-          "image": "/assets/images/kype-pro-img5.webp",
-          "alt": "A pair of blue Kype Pro shoes on brushed steel"
+          "size": "wide",
+          "image": "/assets/images/kype-pro-gravel.webp",
+          "alt": "Blue and white Kype Pro shoes side by side on navy"
         },
         {
-          "type": "image",
-          "size": "narrow",
-          "align": "right",
-          "image": "/assets/images/kype-pro-img1.webp",
-          "alt": "Runner standing on a wet city sidewalk in green Kype Pro shoes and Craft socks"
-        },
-        {
-          "type": "image",
-          "size": "narrow",
-          "image": "/assets/images/kype-pro-img11.webp",
-          "alt": "Orange Kype Pro shoe hanging by its laces in a dark locker"
-        },
-        {
-          "type": "image",
-          "size": "full",
-          "image": "/assets/images/kype-pro-img10.webp",
-          "alt": "Runners in pink Kype Pro shoes crossing a city street"
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/kype-pro-fv10.webp",
+              "alt": "Orange Kype Pro shoe hanging by its laces in a dark locker"
+            },
+            {
+              "image": "/assets/images/kype-pro-fv11.webp",
+              "alt": "A circle of runners’ feet in pink Kype Pro shoes on asphalt"
+            }
+          ]
         }
       ]
     },
     {
       "slug": "xplor",
       "title": "Craft – Xplor",
+      "name": "Xplor",
+      "brand": {
+        "name": "Craft",
+        "logo": "/assets/brand/craft-mark.svg"
+      },
       "hero": {
-        "image": "/assets/images/xplor-pro-img1.webp",
+        "image": "/assets/images/xplor-hero.webp",
         "alt": "A grey Xplor Pro shoe with a pink-to-blue midsole perched on a pile of dark gravel"
       },
+      "headline": "The Gravel World Champion",
       "description": [
-        "Xplor, The Gravel World Champion, is the next evolution of our most versatile performance running shoe - built for road speed and trail grit. A re-engineered, body-mapped mesh upper delivers a more secure fit, better ventilation, and lasting durability. Inspired by the versatility of gravel bikes, it blends the feel of a road shoe on pavement with the traction of a trail shoe on dirt. The Vittoria outsole - featuring World Championship gravel racing tech and tire-inspired tread - offers exceptional grip and durability on any surface.",
-        "Underfoot, a softer Px Foam midsole delivers explosive rebound, shock absorption, and flexibility at 20% less weight than traditional EVA - crafted with a single natural foaming agent for a lighter environmental footprint."
+        "Our most versatile performance running shoe, combining road speed with trail-ready durability. Inspired by gravel cycling, the Xplor uses a Vittoria™ tire-inspired tread for exceptional traction across any surface. Underfoot, a softer Px Foam™ midsole delivers explosive rebound, impact protection, and flexibility at 20% less weight than traditional EVA, using a single natural foaming agent to reduce environmental impact."
       ],
       "blocks": [
         {
           "type": "image",
           "size": "narrow",
-          "image": "/assets/images/xplor-2-img3.webp",
-          "alt": "Runner in tan Xplor shoes and Craft socks standing on a dirt trail beside a puddle that reflects them"
+          "image": "/assets/images/xplor-fv1.webp",
+          "alt": "A mud-spattered runner pulling on a navy Xplor shoe on a misty forest trail"
         },
         {
           "type": "description"
         },
         {
-          "type": "video",
-          "size": "full",
-          "video": "/assets/video/xplor-video3.mp4",
-          "poster": "/assets/video/xplor-video3-poster.jpg"
-        },
-        {
           "type": "image",
-          "size": "narrow",
-          "align": "right",
-          "image": "/assets/images/xplor-pro-img4.webp",
-          "alt": "Close-up of the muddy Vittoria tread on the heel of a black and pink Xplor Pro shoe"
-        },
-        {
-          "type": "image",
-          "size": "full",
-          "image": "/assets/images/xplor-img7.webp",
-          "alt": "Runner in white Craft socks heading up a narrow trail through dense ferns"
-        },
-        {
-          "type": "image",
-          "size": "narrow",
-          "align": "left",
-          "image": "/assets/images/xplor-2-img1.webp",
-          "alt": "A pair of worn blue and pink Xplor shoes lying on rough concrete scattered with pine needles"
-        },
-        {
-          "type": "video",
-          "size": "narrow",
-          "video": "/assets/video/xplor-video2.mp4",
-          "poster": "/assets/video/xplor-video2-poster.jpg"
-        },
-        {
-          "type": "video",
           "size": "wide",
-          "video": "/assets/video/xplor-video4.mp4",
-          "poster": "/assets/video/xplor-video4-poster.jpg"
+          "image": "/assets/images/xplor-fv3.webp",
+          "alt": "Runner in Xplor shoes and white Craft socks on a sunlit dirt trail"
+        },
+        {
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/xplor-fv4.webp",
+              "alt": "A pair of blue and pink Xplor shoes lying on gravel"
+            },
+            {
+              "image": "/assets/images/xplor-fv5.webp",
+              "alt": "Runner in tan Xplor shoes standing beside a puddle that reflects them"
+            }
+          ]
+        },
+        {
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/xplor-fv2.webp",
+              "alt": "Close-up of the Vittoria tread on a black and pink Xplor sole"
+            },
+            {
+              "image": "/assets/images/xplor-fv6.webp",
+              "alt": "The heel of a black Xplor Pro showing its Vittoria outsole and pink midsole"
+            }
+          ]
         }
       ]
     },
