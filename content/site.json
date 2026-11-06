@@ -411,9 +411,9 @@
         "slug": "eric-sarin",
         "role": "Principal",
         "profileRole": "Principal",
-        "image": "/assets/images/eric-sarin-img1.webp",
+        "image": "/assets/images/eric-sarin-portrait.webp",
+        "hero": "/assets/images/eric-sarin-hero.webp",
         "alt": "Eric Sarin in a black cap and hoodie, holding a white running shoe by a sunlit window",
-        "focus": "50% 15%",
         "bio": [
           "Eric built his career exploring the more imaginative possibilities that product, consumer, and brand can offer. He served as a founding member of Adidas Originals and is an innovator in color creation. A designer at heart, Eric combines creative instinct with business acumen and strategic savvy."
         ]
@@ -423,9 +423,9 @@
         "slug": "beatriz-gomez-martinez",
         "role": "Managing Partner",
         "profileRole": "Managing Partner",
-        "image": "/assets/images/beatriz-gomez-martinez-img1.jpg",
+        "image": "/assets/images/beatriz-gomez-martinez-portrait.webp",
+        "hero": "/assets/images/beatriz-gomez-martinez-hero.webp",
         "alt": "Beatriz Gomez-Martinez smiling in the doorway of the Alma Mater shop",
-        "focus": "50% 5%",
         "bio": [
           "Bea’s experience spans Adidas, leadership roles in Sales & Operations at Puma, and the creation of entrepreneurial ventures, including JEM in Paris. At De Olmsted, she aligns the people, resources, and priorities needed to bring products to life."
         ]
@@ -433,6 +433,9 @@
       {
         "name": "Edward Barker",
         "slug": "edward-barker",
+        "image": "/assets/images/edward-barker-portrait.webp",
+        "hero": "/assets/images/edward-barker-hero.webp",
+        "alt": "Edward Barker smiling in a navy shirt, seated in a grey armchair against a grey backdrop",
         "role": "Development & Sourcing",
         "profileRole": "Development & Sourcing",
         "bio": [
@@ -443,10 +446,10 @@
         "name": "David Raysse",
         "slug": "david-raysse",
         "role": "Design",
-        "profileRole": "Designer",
-        "image": "/assets/images/david-raysse-img3.png",
+        "profileRole": "Design",
+        "image": "/assets/images/david-raysse-portrait.webp",
+        "hero": "/assets/images/david-raysse-hero.webp",
         "alt": "David Raysse in a camouflage shirt against a ribbed concrete wall",
-        "focus": "50% 20%",
         "bio": [
           "Dave has dedicated his career to challenging the conventional answers typically given to performance-driven problems, continually pushing the boundaries of what footwear can be. From the Grant Hill signature line to Adidas Basketball and the founding of Brandblack, Raysse has consistently brought performance, fashion, and culture together into a singular vision."
         ]
@@ -454,8 +457,11 @@
       {
         "name": "Nancy Lin",
         "slug": "nancy-lin",
+        "image": "/assets/images/nancy-lin-portrait.webp",
+        "hero": "/assets/images/nancy-lin-hero.webp",
+        "alt": "Nancy Lin at a desk with a laptop, shelves of running shoes behind her",
         "role": "Development & Sourcing",
-        "profileRole": "Manufacturing & Planning",
+        "profileRole": "Development & Sourcing",
         "bio": [
           "Nancy works close to the source, connecting development to factory planning, quality control, production, delivery, and commercialization. She turns the promises we make into tangible results."
         ]
@@ -463,8 +469,11 @@
       {
         "name": "Jay Nalbach",
         "slug": "jay-nalbach",
+        "image": "/assets/images/jay-nalbach-portrait.webp",
+        "hero": "/assets/images/jay-nalbach-hero.webp",
+        "alt": "Jay Nalbach smiling in a dark blazer and open-collared shirt against a grey backdrop",
         "role": "Brand & Marketing",
-        "profileRole": "Product Marketing",
+        "profileRole": "Managing Partner",
         "bio": [
           "Jay connects product, culture, and consumer. He has spent years working across both domestic and global markets with Adidas Originals and Reebok. At De Olmsted, he brings meaning to our products, technologies, and brands, helping them resonate beyond function alone."
         ]

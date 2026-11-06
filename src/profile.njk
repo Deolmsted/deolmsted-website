@@ -2,9 +2,10 @@
 # One profile page per person in content/site.json → leadership.people that has a bio,
 # at /leadership/<slug>/. After Olson Kundig's profiles:
 # a full-screen still with the name and role lower-left, then the bio. The photo stays
-# put while the hero (with the name) scrolls up off it. "focus" sets which part of the
-# photo stays in view when it's cropped to the screen (a CSS object-position, e.g. "50% 15%").
-# A person with no image yet gets a plain dark hero.
+# put while the hero (with the name) scrolls up off it. The hero uses the landscape "hero"
+# photo (the index card uses the "image" portrait). "focus" sets which part of the photo
+# stays in view when it's cropped to the screen (a CSS object-position, e.g. "50% 15%").
+# A person with no hero yet gets a plain dark hero.
 pagination:
   data: leadership.profiles
   size: 1
@@ -17,13 +18,13 @@ headerOverlay: true
 eleventyComputed:
   title: "{{ person.name }} | {{ site.name }}"
   description: "{{ person.bio[0] | safe }}"
-  shareImage: "{{ person.image }}"
+  shareImage: "{{ person.hero or person.image }}"
   shareAlt: "{{ person.alt | safe }}"
 ---
 <article class="profile">
-  <header class="profile-hero{% if not person.image %} profile-hero--empty{% endif %}" data-page-hero>
+  <header class="profile-hero{% if not person.hero %} profile-hero--empty{% endif %}" data-page-hero>
     <div class="profile-hero__media media">
-      {% if person.image %}<img src="{{ person.image }}" alt="{{ person.alt }}" sizes="100vw" loading="eager" fetchpriority="high"{% if person.focus %} style="object-position: {{ person.focus }}"{% endif %}>{% endif %}
+      {% if person.hero %}<img src="{{ person.hero }}" alt="{{ person.alt }}" sizes="100vw" loading="eager" fetchpriority="high"{% if person.focus %} style="object-position: {{ person.focus }}"{% endif %}>{% endif %}
     </div>
     <div class="profile-hero__content">
       <h1 class="profile-hero__name">{{ person.name }}</h1>

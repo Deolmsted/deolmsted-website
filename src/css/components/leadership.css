@@ -1,7 +1,7 @@
 /* ==========================================================================
    Leadership index (/leadership/), after Walker Warner's People page:
-   one centered row of fixed-width portrait cards (3:4), the name with the role
-   in small caps underneath. Wraps to 4, 3 and 2 per row on smaller screens.
+   one centered row of fixed-width portrait cards (3:4), the name in bold with the
+   role in small blue Menlo underneath (mock p.12). Wraps to 4, 3 and 2 per row on smaller screens.
    Hovering a card draws a thin rule under the name from the left; it retracts
    to the right.
    ========================================================================== */
@@ -21,7 +21,7 @@
 .person { flex-basis: 19.8rem; width: 0; text-align: center; }
 
 .person__link { display: block; }
-.person__name { margin-top: 1.8rem; line-height: 2.2rem; }
+.person__name { margin-top: 1.8rem; font-size: 1.4rem; font-weight: 700; line-height: 2rem; } /* 10pt in the mock, like the nav */
 .person__name span {
   padding-bottom: 1px;
   background-image: linear-gradient(var(--color-muted), var(--color-muted));
@@ -35,14 +35,11 @@
 }
 .person__link:focus-visible .person__name span { background-position: left bottom; background-size: 100% 1px; }
 .person__role {
-  margin-top: .3rem;
-  font-family: var(--font-label);
-  font-weight: var(--font-label-weight);
-  font-size: var(--label-sm);
-  line-height: 2rem;
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  color: var(--color-muted);
+  margin-top: .4rem;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  line-height: 1.6rem;
+  color: var(--color-accent-blue);
 }
 
 @media (max-width: 1023px) {
@@ -52,7 +49,7 @@
 @media (max-width: 767px) {
   .people__grid { padding-block: 3rem; }
   .person { flex-basis: calc(33.3333% - 1.3333rem); }
-  .person__name { margin-top: 1.3rem; line-height: 2rem; }
+  .person__name { margin-top: 1.3rem; }
 }
 @media (max-width: 519px) {
   .people { padding-inline: 1rem; }
