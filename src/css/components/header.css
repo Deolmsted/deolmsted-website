@@ -58,7 +58,7 @@
 }
 
 .header__logo { display: block; padding: 1.5rem; margin: -1.5rem; }
-.header__logo svg, .header__logo img { width: 20.8rem; height: auto; }
+.header__logo svg, .header__logo img { width: 14rem; height: auto; } /* DO mark + wordmark; V3 sizes it about a third of the nav's width */
 
 /* Inline primary links, centered (desktop only). */
 .header__menu {
@@ -68,12 +68,13 @@
   justify-content: center;
   pointer-events: none;
 }
+.header__menu { font-family: var(--font-mono); font-size: 1.4rem; } /* V3: nav in Menlo; the mock sets it at 10pt (about 13px), so 14px */
 .header__menu a { padding: 1rem 2.5rem; pointer-events: auto; }
 
 .header__actions { display: flex; align-items: center; gap: 1.6rem; }
 
-/* "…" menu button and theme toggle, each with a soft circle on hover. */
-.burger, .theme-toggle {
+/* "…" menu button, with a soft circle on hover. */
+.burger {
   position: relative;
   display: flex;
   align-items: center;
@@ -82,10 +83,7 @@
   margin: 0 -1.5rem;
 }
 .burger svg { width: 2.2rem; fill: currentColor; overflow: visible; }
-.theme-toggle svg { width: 2rem; }
-.theme-toggle__sun, [data-theme="dark"] .theme-toggle__moon { display: none; }
-[data-theme="dark"] .theme-toggle__sun { display: block; }
-.burger::before, .theme-toggle::before {
+.burger::before {
   content: "";
   position: absolute; top: 50%; left: 50%;
   width: 3.6rem; height: 3.6rem;
@@ -96,15 +94,19 @@
   transition: opacity var(--fast) var(--ease);
   pointer-events: none;
 }
-.burger:hover::before, .burger:focus-visible::before,
-.theme-toggle:hover::before, .theme-toggle:focus-visible::before { opacity: .1; }
+.burger:hover::before, .burger:focus-visible::before { opacity: .1; }
 
 @media (max-width: 1023px) {
   .header__menu { display: none; }
 }
+/* V3 has no "…" menu on desktop, where the inline links are shown. Below 1024px it stays:
+   it's the only navigation there. Contact is still in the footer. */
+@media (min-width: 1024px) {
+  .burger { display: none; }
+}
 @media (max-width: 767px) {
   .header__logo { padding: 1rem; margin: -1rem; }
-  .header__logo svg, .header__logo img { width: 17.3rem; }
+  .header__logo svg, .header__logo img { width: 12rem; }
   .header__actions { gap: 1rem; }
-  .burger, .theme-toggle { padding: 0 1rem; margin: 0 -1rem; }
+  .burger { padding: 0 1rem; margin: 0 -1rem; }
 }

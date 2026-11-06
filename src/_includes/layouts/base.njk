@@ -30,8 +30,6 @@
   <link rel="stylesheet" href="/css/main.css">
   <script>
     document.documentElement.classList.add("js");
-    {#- Apply the saved theme before first paint so the page never flashes light. #}
-    try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
   </script>
   <script type="module" src="/js/main.js"></script>
 </head>
@@ -53,9 +51,8 @@
       <ul class="footer__links">
         {% for item in footer.links %}<li>{{ link(item) }}</li>{% endfor %}
       </ul>
-      <ul class="footer__legal">
-        {% for item in footer.legal %}<li>{{ link(item) }}</li>{% endfor %}
-      </ul>
+      {#- V3 shows the DO mark here in place of the legal line (footer.legal in site.json, kept for now). #}
+      <a class="footer__mark" href="/" aria-label="{{ site.name }} — Home"><img src="/assets/brand/logo-mark.svg" alt="" width="157" height="97"></a>
     </div>
   </footer>
 

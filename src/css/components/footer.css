@@ -15,21 +15,21 @@
   padding-block: 2.2rem;
   color: var(--color-muted);
 }
-.footer__links, .footer__legal { display: flex; flex-wrap: wrap; align-items: center; }
+.footer__links { display: flex; flex-wrap: wrap; align-items: center; }
 .footer__links { gap: 3rem; padding-block: 1rem; font-size: var(--label-md); line-height: 2.2rem; }
-.footer__legal { gap: 2rem; font-size: var(--text-xs); line-height: var(--lh-xs); }
+.footer__mark { display: block; align-self: center; padding: 1rem; margin: -1rem; }
+.footer__mark img { width: 3.2rem; height: auto; }
 .footer__links a, .footer__links .link-button { display: block; padding: 1rem; margin: -1rem; }
 .footer a, .footer .link-button { text-transform: inherit; transition: color var(--fast) var(--ease); }
 .footer a:hover, .footer .link-button:hover,
 .footer a:focus-visible, .footer .link-button:focus-visible { color: var(--color-ink); }
 
 @media (max-width: 1023px) {
-  .footer__links, .footer__legal { flex-grow: 1; justify-content: center; }
+  .footer__links { flex-grow: 1; justify-content: center; }
 }
 @media (max-width: 767px) {
   .footer__container { flex-direction: column; gap: 1.5rem; }
-  .footer__links, .footer__legal { flex-direction: column; }
+  .footer__links { flex-direction: column; }
   .footer__links { gap: 1rem; line-height: 2rem; }
   .footer__links a, .footer__links .link-button { padding: .5rem; margin: -.5rem; }
-  .footer__legal { gap: 0; font-size: 1.2rem; line-height: 2.2rem; }
 }

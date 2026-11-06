@@ -154,6 +154,3 @@ html.is-leaving .main, html.is-leaving .footer { opacity: 0; }
   /* Hover underlines keep drawing in from the left, as on Walker Warner's site. */
   .hover-line span::after, .person__name span { transition-duration: var(--fast) !important; }
 }
-
-/* Set for a moment while the theme toggle switches colors (main.js), so nothing fades. */
-html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
