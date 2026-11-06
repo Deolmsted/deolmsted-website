@@ -651,21 +651,25 @@
     {
       "slug": "beta-lite",
       "title": "Alma Mater – Beta Lite",
-      "hero": {
-        "image": "/assets/images/beta-lite-navy-img5.webp",
-        "alt": "A navy Beta Lite golf shoe with a translucent sole tilted in mid-air on a pale grey backdrop"
+      "name": "Beta Lite",
+      "brand": {
+        "name": "Alma Mater",
+        "logo": "/assets/brand/alma-mater-mark.webp"
       },
-      "subhead": "Lightweight Performance, Unmatched Comfort",
+      "hero": {
+        "image": "/assets/images/beta-lite-hero.webp",
+        "alt": "A navy Beta Lite golf shoe with a translucent sole tilted in mid-air on a grey backdrop"
+      },
+      "headline": "Lightweight Comfort. Technical Precision.",
       "description": [
-        "Built for speed, breathability, and dynamic movement, the Beta Lite is the ultimate choice for golfers who demand a lightweight, high-performance shoe with a modern edge. Designed like a futuristic marathon shoe, it delivers comfort without compromise while offering uncompromising traction and stability."
+        "Built for speed and agility the Beta Lite provides elite performance without compromising style. Inspired by ultramarathon running shoes, the Beta Lite delivers comfort that complements its innovative construction."
       ],
-      "tagline": "Athletic Feel. Technical Precision. Designed for the Modern Golfer.",
       "blocks": [
         {
           "type": "image",
-          "size": "narrow",
-          "image": "/assets/images/beta-lite-navy-img8.webp",
-          "alt": "Golfer in blue trousers and navy Beta Lite shoes standing on sunlit grass"
+          "size": "wide",
+          "image": "/assets/images/beta-lite-action1.webp",
+          "alt": "Low-angle view of a golfer’s Beta Lite sole, printed with Alma Mater lettering, against a low sun on the course"
         },
         {
           "type": "description"
@@ -674,89 +678,78 @@
           "type": "pair",
           "images": [
             {
-              "image": "/assets/images/beta-lite-rose-img1.webp",
-              "alt": "Side view of a coral Beta Lite shoe on a pale grey backdrop"
+              "image": "/assets/images/beta-lite-flare-fv3.webp",
+              "alt": "A black Beta Lite beside one turned over to show its coral Alma Mater sole"
             },
             {
-              "image": "/assets/images/beta-lite-rose-img2.webp",
-              "alt": "A coral Beta Lite shoe tipped up to show Alma Mater spelled out on its translucent sole"
+              "image": "/assets/images/beta-lite-aqua-fv2.webp",
+              "alt": "A pair of aqua Beta Lite shoes seen from above on navy"
             }
           ]
         },
         {
           "type": "image",
-          "size": "narrow",
-          "align": "right",
-          "image": "/assets/images/beta-lite-navy-img10.webp",
-          "alt": "Low view of a golfer mid-stride, the Alma Mater lettering on her shoe sole facing the camera"
+          "size": "wide",
+          "image": "/assets/images/beta-lite-sky-fv1.webp",
+          "alt": "The heels of a pair of cream Beta Lite shoes with light blue Alma Mater marks on navy"
         },
         {
           "type": "pair",
           "images": [
             {
-              "image": "/assets/images/beta-lite-white-img4.webp",
-              "alt": "Rear view of a pair of white Beta Lite shoes with blue heel tabs"
+              "image": "/assets/images/beta-lite-olive-fv2.webp",
+              "alt": "Close-up of an olive green Beta Lite heel and its aqua spiked sole"
             },
             {
-              "image": "/assets/images/beta-lite-navy-img2.webp",
-              "alt": "Side view of a navy Beta Lite shoe on a pale grey backdrop"
+              "image": "/assets/images/beta-lite-rose-fv1.webp",
+              "alt": "A coral Beta Lite tipped up to show the Alma Mater lettering on its sole"
             }
           ]
         },
         {
           "type": "image",
-          "size": "narrow",
-          "image": "/assets/images/beta-lite-white-img12.webp",
-          "alt": "Golfer in black finishing his swing on a fairway, wearing white Beta Lite shoes"
+          "size": "wide",
+          "image": "/assets/images/beta-lite-action2.webp",
+          "alt": "A golfer in white Beta Lite shoes standing by the flag on a sunlit green"
         }
       ]
     },
     {
       "slug": "beta-longwing",
       "title": "Alma Mater – Beta Longwing",
-      "hero": {
-        "image": "/assets/images/longwing-white-img6.webp",
-        "alt": "A pair of white and cream Beta Longwing shoes with blue-striped translucent soles, seen from above on a pale grey backdrop"
+      "name": "Beta Longwing",
+      "brand": {
+        "name": "Alma Mater",
+        "logo": "/assets/brand/alma-mater-mark.webp"
       },
-      "subhead": "Classic Craftsmanship, Modern Performance",
+      "hero": {
+        "image": "/assets/images/beta-longwing-hero.webp",
+        "alt": "A pair of light blue Beta Longwing shoes on a grey backdrop"
+      },
+      "headline": "Elegant Craftsmanship. Elite Performance.",
       "description": [
-        "The Beta Longwing is a masterclass in craftsmanship and performance, blending premium leather and waterproof nubuck with modern golf technology. Inspired by classic footwear silhouettes but built for all-day comfort and stability, this shoe is equally at home on the course and beyond."
+        "A masterclass in design and performance, the Beta Longwing integrates premium leather and nubuck with advanced footwear technology – delivering elite on-course performance without compromising comfort."
       ],
-      "tagline": "Refined. Timeless. Engineered to Perform.",
       "blocks": [
         {
           "type": "image",
-          "size": "narrow",
-          "image": "/assets/images/longwing-blue-img12.webp",
-          "alt": "A pair of pale blue Beta Longwing shoes resting on a fairway"
+          "size": "wide",
+          "image": "/assets/images/beta-longwing-action1.webp",
+          "alt": "A pair of light blue Beta Longwing shoes resting on a golf course fairway"
         },
         {
           "type": "description"
         },
         {
-          "type": "image",
-          "size": "narrow",
-          "align": "right",
-          "image": "/assets/images/longwing-blue-img15.webp",
-          "alt": "Golfer in grey trousers mid-stride on the tee in white Beta Longwing shoes"
-        },
-        {
-          "type": "image",
-          "size": "narrow",
-          "align": "left",
-          "image": "/assets/images/longwing-blue-img13.jpg",
-          "alt": "Toes of pale blue Beta Longwing shoes at the edge of a hole, the flagstick angled into the cup"
-        },
-        {
           "type": "pair",
           "images": [
             {
-              "image": "/assets/images/longwing-white-img9.webp",
-              "alt": "Close-up of a white Beta Longwing tilted up, showing its cream wingtip and blue-striped translucent sole"
+              "image": "/assets/images/beta-longwing-white-fv2.webp",
+              "alt": "Close-up of a white and cream Beta Longwing with a blue-striped translucent sole"
             },
             {
-              "image": "/assets/images/longwing-white-img4.webp",
-              "alt": "Side view of a white and cream Beta Longwing on a pale grey backdrop"
+              "image": "/assets/images/beta-longwing-white-fv3.webp",
+              "alt": "A pair of white and cream Beta Longwing shoes seen from above on navy"
             }
           ]
         },
@@ -764,35 +757,71 @@
           "type": "pair",
           "images": [
             {
-              "image": "/assets/images/longwing-blue-img5.webp",
-              "alt": "Rear view of a pair of blue Beta Longwing shoes with black heel tabs"
+              "image": "/assets/images/beta-longwing-white-fv5.webp",
+              "alt": "Close-up of the translucent hexagon spikes on a Beta Longwing sole"
             },
             {
-              "image": "/assets/images/longwing-blue-img10.webp",
-              "alt": "Close-up of a blue Beta Longwing heel, with its translucent heel tab and Alma Mater lettering on the sole"
+              "image": "/assets/images/beta-longwing-white-fv4.webp",
+              "alt": "Side view of a white and cream Beta Longwing with a light blue heel on navy"
             }
           ]
+        },
+        {
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/beta-longwing-blue-fv3.webp",
+              "alt": "Close-up of the perforated light blue nubuck toe of a Beta Longwing"
+            },
+            {
+              "image": "/assets/images/beta-longwing-blue-fv4.webp",
+              "alt": "The heels of a pair of light blue Beta Longwing shoes on navy"
+            }
+          ]
+        },
+        {
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/beta-longwing-blue-fv5.webp",
+              "alt": "A light blue Beta Longwing tipped up to show the Alma Mater lettering on its sole"
+            },
+            {
+              "image": "/assets/images/beta-longwing-blue-fv6.webp",
+              "alt": "Close-up of a light blue Beta Longwing collar and Alma Mater tongue label"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "size": "wide",
+          "image": "/assets/images/beta-longwing-action2.webp",
+          "alt": "A golfer walking a fairway in light blue Beta Longwing shoes, club in hand"
         }
       ]
     },
     {
       "slug": "beta-derby",
       "title": "Alma Mater – Beta Derby",
-      "hero": {
-        "image": "/assets/images/derby-aqua-img3.webp",
-        "alt": "A white Beta Derby tipped up in mid-air, showing Alma Mater lettering across its bright aqua sole"
+      "name": "Beta Derby",
+      "brand": {
+        "name": "Alma Mater",
+        "logo": "/assets/brand/alma-mater-mark.webp"
       },
-      "subhead": "Clean Lines. Precise Performance.",
+      "hero": {
+        "image": "/assets/images/beta-derby-hero.webp",
+        "alt": "A white Beta Derby with a translucent sole tilted in mid-air on a grey backdrop"
+      },
+      "headline": "Timeless Design. Modern Technology.",
       "description": [
-        "The Beta Derby is our interpretation of one of golf’s oldest shoe designs, reinvented for the modern game. Constructed with waterproof full-grain leather, lined with genuine calfskin, and featuring craftsmanship from a different era of shoemaking. But the technology is anything but old school, featuring all of Alma Mater’s innovations."
+        "The Beta Derby is our rendition of golf’s most classic shoe design, reimagined with Alma Mater’s cutting-edge technology. Crafted from waterproof full-grain leather and built using traditional shoemaking techniques, the Beta Derby brings contemporary innovation to an iconic silhouette."
       ],
-      "tagline": "Simple. Classic. Cutting Edge Equipment.",
       "blocks": [
         {
           "type": "image",
-          "size": "narrow",
-          "image": "/assets/images/derby-white-img1.jpg",
-          "alt": "Golfer stepping out of a bunker, the sand-covered sole of a white Beta Derby showing Alma Mater lettering"
+          "size": "wide",
+          "image": "/assets/images/beta-derby-action1.webp",
+          "alt": "Hands tying the laces of a white Beta Derby on the grass"
         },
         {
           "type": "description"
@@ -801,41 +830,59 @@
           "type": "pair",
           "images": [
             {
-              "image": "/assets/images/derby-white-img4.webp",
-              "alt": "A pair of white Beta Derby shoes with translucent soles on a pale grey backdrop"
+              "image": "/assets/images/beta-derby-navy-fv1.webp",
+              "alt": "Close-up of the white leather toe of a Beta Derby"
             },
             {
-              "image": "/assets/images/derby-white-img6.webp",
-              "alt": "Side view of a white Beta Derby with a navy heel panel and translucent sole"
+              "image": "/assets/images/beta-derby-aqua-fv2.webp",
+              "alt": "A pair of white Beta Derby shoes seen from above on navy"
             }
           ]
-        },
-        {
-          "type": "image",
-          "size": "narrow",
-          "align": "right",
-          "image": "/assets/images/derby-aqua-img2.webp",
-          "alt": "Close-up of the hexagonal traction pattern on an aqua Beta Derby sole"
-        },
-        {
-          "type": "image",
-          "size": "narrow",
-          "align": "left",
-          "image": "/assets/images/derby-aqua-img3.webp",
-          "alt": "A white Beta Derby tipped up in mid-air, showing Alma Mater lettering across its bright aqua sole"
         },
         {
           "type": "pair",
           "images": [
             {
-              "image": "/assets/images/derby-white-img7.webp",
-              "alt": "Rear view of a pair of white Beta Derby shoes with navy heel logos"
+              "image": "/assets/images/beta-derby-navy-fv2.webp",
+              "alt": "Close-up of a white Beta Derby’s perforated side and navy-ridged heel"
             },
             {
-              "image": "/assets/images/derby-white-img11.webp",
-              "alt": "Close-up of the smooth white leather toe of a Beta Derby above its translucent sole"
+              "image": "/assets/images/beta-derby-navy-fv3.webp",
+              "alt": "A white Beta Derby tipped up to show its blue Alma Mater sole"
             }
           ]
+        },
+        {
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/beta-derby-navy-fv4.webp",
+              "alt": "Close-up of a white Beta Derby collar and Alma Mater tongue label"
+            },
+            {
+              "image": "/assets/images/beta-derby-aqua-fv3.webp",
+              "alt": "The heels of a pair of white Beta Derby shoes with aqua Alma Mater marks"
+            }
+          ]
+        },
+        {
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/beta-derby-aqua-fv4.webp",
+              "alt": "Close-up of a white Beta Derby heel and its aqua spiked sole"
+            },
+            {
+              "image": "/assets/images/beta-derby-aqua-fv5.webp",
+              "alt": "Side view of a white Beta Derby with an aqua sole on navy"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "size": "wide",
+          "image": "/assets/images/beta-derby-action2.webp",
+          "alt": "A golfer in white Beta Derby shoes mid-stride on a fairway"
         }
       ]
     },

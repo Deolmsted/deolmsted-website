@@ -36,7 +36,7 @@ eleventyComputed:
     {% for block in product.blocks %}
     {% if block.type == "description" and product.headline %}
     <section class="product-intro" data-reveal>
-      <img class="product-intro__logo" src="{{ product.brand.logo }}" alt="{{ product.brand.name }}" eleventy:ignore>
+      <img class="product-intro__logo product-intro__logo--{{ product.brand.name | slugify }}" src="{{ product.brand.logo }}" alt="{{ product.brand.name }}" eleventy:ignore>
       <h2 class="product-intro__headline">{{ product.headline }}</h2>
       {% for paragraph in product.description %}<p class="product-intro__text">{{ paragraph }}</p>{% endfor %}
     </section>
@@ -44,9 +44,7 @@ eleventyComputed:
     {% elif block.type == "description" %}
     <section class="product-description">
       <div class="product-description__text">
-        {% if product.subhead %}<h2 class="product-description__subhead">{{ product.subhead }}</h2>{% endif %}
         {% for paragraph in product.description %}<p>{{ paragraph }}</p>{% endfor %}
-        {% if product.tagline %}<p class="product-description__tagline">{{ product.tagline }}</p>{% endif %}
       </div>
     </section>
 
