@@ -147,7 +147,7 @@ html.is-leaving .main, html.is-leaving .footer { opacity: 0; }
   .header[data-collapsed]:not(.header--home) { transition-duration: var(--fast), var(--fast), .45s !important; }
   /* Disciplines slider motion is kept too (it is the page's navigation, like the header). */
   .is-slider .disciplines__slide, .is-slider .discipline__media img,
-  .is-slider .discipline__body, .is-slider .disciplines-hero__statement { transition-duration: 1s !important; }
+  .is-slider .discipline__body, .is-slider .disciplines-hero__title { transition-duration: 1s !important; }
   .is-slider .discipline__media { transition-duration: 1.25s !important; }
   /* Hover underlines keep drawing in from the left, as on Walker Warner's site. */
   .hover-line span::after, .person__name span { transition-duration: var(--fast) !important; }

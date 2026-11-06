@@ -334,14 +334,13 @@
   "disciplines": {
     "title": "Disciplines",
     "hero": {
-      "image": "/assets/images/disciplines-img.jpg",
-      "alt": "Runners on a night trail, their headlamps glowing blue in the dark",
-      "statement": "Disciplines Designed By De Olmsted"
+      "image": "/assets/images/disciplines-hero-fv.webp",
+      "alt": "Runners on a night trail, their headlamps glowing blue in the dark"
     },
     "sections": [
       {
         "title": "Judgment",
-        "image": "/assets/images/judgment-img.jpg",
+        "image": "/assets/images/judgment-fv.webp",
         "alt": "Two runners silhouetted on the crest of a grassy hill under a pale sky",
         "side": "left",
         "text": [
@@ -350,7 +349,7 @@
       },
       {
         "title": "Product Thought",
-        "image": "/assets/images/product-thought-img.jpg",
+        "image": "/assets/images/product-thought-fv.webp",
         "alt": "Running gear laid out on asphalt: blue Craft shoes, a hydration vest, trekking poles and a water bottle",
         "side": "right",
         "text": [
@@ -359,7 +358,7 @@
       },
       {
         "title": "Design",
-        "image": "/assets/images/design-img.jpg",
+        "image": "/assets/images/design-fv.webp",
         "alt": "A white Craft running shoe lit by streaks of blue light against black",
         "side": "left",
         "text": [
@@ -368,7 +367,7 @@
       },
       {
         "title": "Technology",
-        "image": "/assets/images/tech-img.webp",
+        "image": "/assets/images/technology-fv.webp",
         "alt": "Exploded view of a blue running shoe, its upper, midsole layers, plate and outsole floating apart",
         "side": "right",
         "text": [
@@ -377,7 +376,7 @@
       },
       {
         "title": "Development & Sourcing",
-        "image": "/assets/images/dev-source-img.jpg",
+        "image": "/assets/images/dev-sourcing-fv.webp",
         "alt": "Close-up of layered engineered mesh upper panels in cream and lavender",
         "side": "left",
         "text": [
@@ -386,7 +385,7 @@
       },
       {
         "title": "Manufacturing",
-        "image": "/assets/images/manufacturing-img.jpg",
+        "image": "/assets/images/manufacturing-fv.webp",
         "alt": "A knitted shoe upper laid flat on taped-together factory paperwork",
         "side": "right",
         "text": [
@@ -395,8 +394,8 @@
       },
       {
         "title": "Product Marketing",
-        "image": "/assets/images/promarket-img.webp",
-        "alt": "Trail runner mid-stride on a grassy ridge at dusk, seen from below",
+        "image": "/assets/images/product-marketing-fv.webp",
+        "alt": "Close-up of a white Alma Mater shoe on grass, its heel marked with the AM logo",
         "side": "left",
         "text": [
           "Product Marketing gives the product meaning. More than that, it gives the consumer a reason to embrace it. To see it as something more than a shoe. Something bigger. A true extension of themselves. We consider everything from product naming and technology descriptions to storytelling and launch content."

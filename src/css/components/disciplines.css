@@ -1,6 +1,7 @@
 /* ==========================================================================
    Disciplines page (/disciplines/):
-     hero        full-screen still with one centered statement and a down arrow
+     hero        full-screen still with the logo-style "Disciplines" (blue D from the mark)
+                 and a down arrow
      discipline  full-screen split: the image fills one half (.discipline--left or
                  --right), the title and text sit centered in the other half.
                  On phones the image stacks above the text.
@@ -22,22 +23,24 @@
   color: var(--color-on-media);
 }
 .disciplines-hero__media { position: absolute; inset: 0; }
-/* Evens out the photo so the white statement stays readable anywhere on it. */
+/* Evens out the photo so the white title stays readable anywhere on it. */
 .disciplines-hero__media::after {
   content: "";
   position: absolute; inset: 0;
   background: rgb(0 0 0 / .2);
   pointer-events: none;
 }
-.disciplines-hero__statement {
+/* Sized from mock p.4: "isciplines" ≈ 64px, the D ≈ 1.6× its height, centred on the word. */
+.disciplines-hero__title {
   position: relative;
   z-index: 1;
-  max-width: 90rem;
-  padding-inline: var(--gutter);
-  font-size: 3.6rem;
-  line-height: 4.4rem;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  font-size: 6.4rem;
+  line-height: 1;
 }
+.disciplines-hero__title svg { width: auto; height: 10.2rem; color: var(--color-accent-blue); }
 .disciplines-hero__next {
   position: absolute; bottom: 3rem; left: 50%;
   z-index: 1;
@@ -62,9 +65,25 @@
   place-items: center;
   padding: 8rem var(--gutter);
 }
-.discipline__text { max-width: 46rem; text-align: center; }
-.discipline__title { margin-bottom: 1.6rem; font-size: var(--text-lg); line-height: var(--lh-lg); }
-.discipline__text p + p { margin-top: var(--lh-body); }
+.discipline__text { text-align: center; }
+/* Big bold capitals over small blue Menlo, as in mock p.4 (the title scales with its half). */
+.discipline__title {
+  margin-bottom: 4rem;
+  font-size: min(8rem, 5.4vw);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+.discipline__text p {
+  max-width: 46rem;
+  margin-inline: auto;
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  line-height: 1.2;
+  color: var(--color-accent-blue);
+}
+.discipline__text p + p { margin-top: 1.7rem; }
 
 .disciplines__pager { display: none; }
 /* Set by main.js for the first frame after the layout switches, so it applies instantly. */
@@ -113,9 +132,9 @@
   .is-slider .discipline__body { opacity: 0; transition: opacity 1s; }
   .is-slider .discipline.is-active .discipline__body { opacity: 1; transition-delay: .6s; }
 
-  /* Hero statement lifts away once the first discipline is active. */
-  .is-slider .disciplines-hero__statement { transition: transform 1s, opacity 1s; }
-  .is-slider .disciplines-hero.is-past .disciplines-hero__statement { transform: translateY(-12rem); opacity: 0; }
+  /* Hero title lifts away once the first discipline is active. */
+  .is-slider .disciplines-hero__title { transition: transform 1s, opacity 1s; }
+  .is-slider .disciplines-hero.is-past .disciplines-hero__title { transform: translateY(-12rem); opacity: 0; }
 
   /* Dot pager down the right edge: white over the hero, ink over the sections. */
   .is-slider .disciplines__pager {
@@ -143,7 +162,9 @@
 }
 
 @media (max-width: 767px) {
-  .disciplines-hero__statement { font-size: 2.6rem; line-height: 3.4rem; }
+  .disciplines-hero__title { gap: .4rem; font-size: 4rem; }
+  .disciplines-hero__title svg { height: 6.4rem; }
+  .discipline__title { margin-bottom: 2.4rem; font-size: min(4rem, 8.4vw); }
   .discipline { grid-template-columns: 1fr; min-height: 0; }
   .discipline--right .discipline__media { order: 0; }
   .discipline__media { aspect-ratio: 4 / 5; }
