@@ -1,58 +1,43 @@
-/* Section subnav (Work: Craft / Alma Mater / Spartan).
-   Sticks directly under the header. When the header slides away on scroll-down
-   (main.js sets html.header-collapsed), the subnav slides up into its place. */
-.subnav {
-  position: sticky;
-  top: var(--header-height);
-  z-index: 50;
-  background: var(--color-bg);
-  transition: transform var(--header-show);
-}
-html.header-collapsed .subnav { transform: translateY(calc(var(--header-height) * -1)); transition: transform var(--header-hide); }
+/* Work subnav: the Craft / Alma Mater / Spartan logos, centred (mock p.2, p.3, p.7).
+   The current brand is full white and the others are dimmed; a full-width blue rule runs below.
+   Each logo has its own height, since the marks have different shapes. */
+.subnav { position: relative; }
 
-/* Thin rule along the bottom, inset to the content width. */
+/* Blue rule along the bottom, inset to the content width. */
 .subnav::after {
   content: "";
   position: absolute; left: 50%; bottom: 0;
   width: min(calc(var(--container-max) - 6rem), calc(100% - 2 * var(--gutter)));
   height: 1px;
-  background: var(--color-line);
+  background: var(--color-accent-blue);
   transform: translateX(-50%);
 }
 
 .subnav__list {
   display: flex;
   justify-content: center;
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding-inline: .5rem;
-  overflow-x: auto;
-  scrollbar-width: none;
+  align-items: center;
+  gap: 5.2rem;
+  padding: 4.8rem var(--gutter) 5.5rem;
 }
-.subnav__list::-webkit-scrollbar { display: none; }
 
 .subnav__link {
   display: block;
-  padding: 1.7rem 2.5rem;
-  font-family: var(--font-label);
-  font-weight: var(--font-label-weight);
-  font-size: var(--label-lg);
-  line-height: 2.2rem;
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--color-muted);
-  transition: color var(--slow) var(--ease);
+  opacity: .35;
+  transition: opacity var(--slow) var(--ease);
 }
 .subnav__link:hover,
 .subnav__link:focus-visible,
-.subnav__item.is-current .subnav__link { color: var(--color-ink); }
+.subnav__item.is-current .subnav__link { opacity: 1; }
+
+.subnav__logo { display: block; width: auto; }
+.subnav__logo--craft { height: 7.4rem; }
+.subnav__logo--alma-mater { height: 6.1rem; }
+.subnav__logo--spartan { height: 9.7rem; }
 
 @media (max-width: 767px) {
-  .subnav__link { padding: 1.7rem 2rem; line-height: 2.4rem; }
-}
-/* Small phones: links start at the left and scroll sideways if they don't fit. */
-@media (max-width: 519px) {
-  .subnav__list { justify-content: flex-start; gap: 1rem; padding-inline: 0; }
-  .subnav__link { padding: 1rem; }
+  .subnav__list { gap: 3rem; padding-top: 2.4rem; padding-bottom: 3rem; }
+  .subnav__logo--craft { height: 4.4rem; }
+  .subnav__logo--alma-mater { height: 3.7rem; }
+  .subnav__logo--spartan { height: 5.8rem; }
 }

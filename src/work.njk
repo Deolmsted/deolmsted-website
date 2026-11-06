@@ -21,22 +21,34 @@ eleventyComputed:
 {% include "partials/work-subnav.njk" %}
 
 {% if brand.projects.length %}
-<section class="work-grid">
-  {% for project in brand.projects %}
-  {%- set sizes = "(min-width: 768px) 32vw, 70vw" if project.orientation == "vertical" else "(min-width: 768px) 45vw, 100vw" %}
-  <article class="work-card work-card--{{ project.orientation }}{% if project.align == 'left' %} work-card--left{% endif %}{% if project.fill %} work-card--fill{% endif %}" data-reveal>
-    <a class="work-card__link" href="{{ project.href }}">
-      <div class="media media--{{ project.orientation }}">
-        <img src="{{ project.image }}" alt="{{ project.alt }}" sizes="{{ sizes }}"{% if loop.index <= 2 %} loading="eager"{% if loop.first %} fetchpriority="high"{% endif %}{% endif %}>
-      </div>
-      <div class="work-card__content">
-        <h2 class="work-card__title">{{ project.title }}</h2>
-        {% if project.info %}<p class="work-card__info">{{ project.info }}</p>{% endif %}
-      </div>
-    </a>
-  </article>
+{#- Craft is staggered: two columns of tiles at their own shape (column 1 or 2 in the data).
+    The other brands are even rows of 4:5 tiles, in reading order. #}
+{% macro tile(project, eager) %}
+<a class="work-tile" href="{{ project.href }}" data-reveal>
+  <div class="work-tile__media media{% if project.ratio %} is-cropped" style="aspect-ratio: {{ project.ratio }}{% endif %}">
+    {% if project.video %}
+    {#- Loads as it nears the screen and pauses off-screen (main.js → initLazyVideos). #}
+    <video data-src="{{ project.video }}" data-poster="{{ project.poster }}" muted loop playsinline preload="none" aria-hidden="true" data-lazy-video></video>
+    {% else %}
+    <img src="{{ project.image }}" alt="{{ project.alt }}" sizes="(min-width: 768px) 540px, 50vw"{% if eager %} loading="eager"{% endif %}>
+    {% endif %}
+  </div>
+  <p class="work-tile__caption">{{ project.caption }}</p>
+</a>
+{% endmacro %}
+{% if brand.staggered %}
+<section class="work-grid work-grid--staggered">
+  {% for column in [1, 2] %}
+  <div class="work-grid__column">
+    {% for project in brand.projects %}{% if project.column == column %}{{ tile(project, loop.index <= 2) }}{% endif %}{% endfor %}
+  </div>
   {% endfor %}
 </section>
+{% else %}
+<section class="work-grid">
+  {% for project in brand.projects %}{{ tile(project, loop.index <= 2) }}{% endfor %}
+</section>
+{% endif %}
 {% else %}
 {% set stubTitle = brand.label %}
 {% include "partials/stub.njk" %}

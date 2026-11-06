@@ -1,47 +1,44 @@
 /* ==========================================================================
-   Work page: "Featured" project grid.
-   An 8-column grid whose rows are one column-width tall, filled densely in order:
-     vertical cards   4 columns × 4 rows; the image uses 3 of the 4 columns,
-                      on the right, or on the left for every other one (.work-card--left),
-                      or all 4 with "fill": true (.work-card--fill)
-     horizontal cards 4 columns × 3 rows; full width of their space
-   Mixing 4-row and 3-row cards side by side offsets each pair by one row,
-   which produces the irregular, staggered stacking.
+   Work page: one product grid per brand, sized from the V3 mock
+   (p.2 Craft, p.3 Alma Mater, p.7 Spartan; 1080pt artboard ≈ 1440px).
+     even       two columns of 4:5 tiles, in reading order
+     staggered  Craft only (per Nic): two columns of tiles at their own shape,
+                the left one a little wider, as in the mock. A tile with a "ratio"
+                is cropped to it (.is-cropped).
+   Each tile links to its product, with a small blue caption inside, bottom-left.
    ========================================================================== */
 .work-grid {
-  --col-gap: 3rem;
-  --row-gap: 4rem;
-  --unit: calc((min(var(--content-max), 100vw) - 2 * var(--gutter) - 7 * var(--row-gap)) / 8);
+  --tile-gap: 3.5rem;
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  grid-auto-rows: var(--unit);
-  grid-auto-flow: dense;
-  gap: var(--row-gap) var(--col-gap);
-  max-width: var(--content-max);
-  margin-inline: auto;
-  padding: 4rem var(--gutter) 6rem;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--tile-gap);
+  width: min(112rem, 100% - 2 * var(--gutter));
+  margin: 5.5rem auto 12rem;
 }
-
-.work-card {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: var(--col-gap);
+.work-grid--staggered {
+  --tile-gap: 3.2rem;
+  grid-template-columns: 345fr 310fr;
+  align-items: start;
+  width: min(91rem, 100% - 2 * var(--gutter));
 }
-.work-card--vertical   { grid-column: span 4; grid-row: span 4; }
-.work-card--horizontal { grid-column: span 4; grid-row: span 3; }
+.work-grid__column { display: flex; flex-direction: column; gap: var(--tile-gap); }
 
-.work-card__link { position: relative; display: block; grid-column: 1 / -1; height: 100%; }
-.work-card--vertical .work-card__link { grid-column: 2 / -1; }
-.work-card--vertical.work-card--left .work-card__link { grid-column: 1 / -2; }
-/* Optional ("fill": true): a vertical card whose image takes all 4 columns, for when the
-   one-column gap would sit against nothing (e.g. the last card in a grid). */
-.work-card--vertical.work-card--fill .work-card__link { grid-column: 1 / -1; }
+.work-tile { position: relative; display: block; }
+.work-tile__media { aspect-ratio: 4 / 5; }
+.work-grid--staggered .work-tile__media:not(.is-cropped) { aspect-ratio: auto; }
+.work-grid--staggered .work-tile__media:not(.is-cropped) img { position: static; height: auto; }
 
-/* Images fill whatever box the grid gives them. */
-.work-card .media { height: 100%; aspect-ratio: auto; }
+.work-tile__caption {
+  position: absolute; left: .9rem; bottom: .8rem;
+  z-index: 5;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  line-height: 1.2;
+  color: var(--color-accent-blue);
+}
 
 /* Light wash on hover. */
-.work-card__link::after {
+.work-tile::after {
   content: "";
   position: absolute; inset: 0;
   z-index: 6;
@@ -50,55 +47,15 @@
   pointer-events: none;
   transition: opacity var(--fast) var(--ease);
 }
-.work-card__link:hover::after, .work-card__link:focus-visible::after { opacity: 1; }
-
-/* Title + info over the bottom of the image. */
-.work-card__content {
-  position: absolute; left: 0; bottom: 0;
-  z-index: 5;
-  display: flex;
-  flex-flow: row wrap;
-  align-items: flex-end;
-  align-content: flex-end;
-  gap: .5rem 1rem;
-  width: 100%;
-  min-height: 12rem;
-  padding: 2rem;
-  color: var(--color-on-media);
-  background-image: linear-gradient(to bottom, rgb(0 0 0 / 0), rgb(0 0 0 / .1) 45%, rgb(0 0 0 / .32));
-}
-.work-card__title { font-size: 2.2rem; line-height: 2.8rem; }
-.work-card__info {
-  font-family: var(--font-label);
-  font-weight: var(--font-label-weight);
-  font-size: var(--label-md);
-  line-height: 2.2rem;
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  color: var(--color-on-media-muted);
-}
+.work-tile:hover::after, .work-tile:focus-visible::after { opacity: 1; }
 
 /* Entrance: each card fades in while rising 4rem as it scrolls into view (main.js adds .is-revealed). */
 .js [data-reveal] { opacity: 0; }
 .js [data-reveal].is-revealed { animation: reveal-up 1.4s cubic-bezier(.215, .61, .355, 1) both; }
 @keyframes reveal-up { from { opacity: 0; transform: translate3d(0, 4rem, 0); } to { opacity: 1; transform: none; } }
 
-@media (max-width: 1023px) {
-  .work-card--vertical .work-card__content { flex-direction: column; align-items: flex-start; align-content: flex-start; justify-content: flex-end; }
-}
 @media (max-width: 767px) {
-  .work-grid { --row-gap: 3rem; grid-template-columns: 1fr; grid-auto-rows: auto; }
-  .work-card--vertical,
-  .work-card--horizontal { grid-column: auto; grid-row: auto; }
-  /* One column, every card the same width (wide cards keep their 4:3 shape, just smaller). */
-  .work-card { width: min(100% - 9.5rem, 48rem); margin-inline: auto; }
-  .work-card--vertical .work-card__link,
-  .work-card--vertical.work-card--left .work-card__link { grid-column: 1 / -1; }
-  .work-card--vertical .media { aspect-ratio: 3 / 4; }
-  .work-card--horizontal .media { aspect-ratio: 4 / 3; }
-  .work-card__title { font-size: 1.8rem; line-height: 2.6rem; }
-  .work-card__info { font-size: 1.2rem; line-height: 2rem; }
-}
-@media (max-width: 519px) {
-  .work-card__content { padding: 1rem; }
+  .work-grid { --tile-gap: 1.6rem; margin-top: 3rem; }
+  .work-grid--staggered { --tile-gap: 1.6rem; }
+  .work-tile__caption { left: .6rem; bottom: .5rem; font-size: 1rem; }
 }

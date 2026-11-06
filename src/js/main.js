@@ -78,7 +78,7 @@ function initHeader() {
       if (y <= h) header.removeAttribute('data-collapsed');
       else if (travel > 12) header.setAttribute('data-collapsed', '');
       else if (travel < -24) header.removeAttribute('data-collapsed');
-      // Lets sticky elements below the header (e.g. the Work subnav) follow it.
+      // Marks the page while the header is slid away, for anything that needs to follow it.
       root.classList.toggle('header-collapsed', header.hasAttribute('data-collapsed'));
     }
     lastY = y;

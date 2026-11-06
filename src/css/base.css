@@ -145,8 +145,6 @@ html.is-leaving .main, html.is-leaving .footer { opacity: 0; }
   /* Header slide on inner pages is kept too (client decision, like parallax). */
   .header:not(.header--home) { transition-duration: var(--fast), var(--fast), .65s !important; }
   .header[data-collapsed]:not(.header--home) { transition-duration: var(--fast), var(--fast), .45s !important; }
-  .subnav { transition-duration: .65s !important; }
-  html.header-collapsed .subnav { transition-duration: .45s !important; }
   /* Disciplines slider motion is kept too (it is the page's navigation, like the header). */
   .is-slider .disciplines__slide, .is-slider .discipline__media img,
   .is-slider .discipline__body, .is-slider .disciplines-hero__statement { transition-duration: 1s !important; }

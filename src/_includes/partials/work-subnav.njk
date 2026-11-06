@@ -1,9 +1,9 @@
-{#- Work section subnav (Craft / Alma Mater / Spartan). The item matching the current URL is highlighted. #}
+{#- Work section subnav: the Craft / Alma Mater / Spartan logos. The item matching the current URL is highlighted. #}
 <nav class="subnav" aria-label="Work">
   <ul class="subnav__list">
     {% for item in work.subnav %}
     <li class="subnav__item{% if page.url == item.href %} is-current{% endif %}">
-      <a class="subnav__link" href="{{ item.href }}"{% if page.url == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      <a class="subnav__link" href="{{ item.href }}"{% if page.url == item.href %} aria-current="page"{% endif %}><img src="{{ item.logo }}" alt="{{ item.label }}" class="subnav__logo subnav__logo--{{ item.label | slugify }}" eleventy:ignore></a>
     </li>
     {% endfor %}
   </ul>

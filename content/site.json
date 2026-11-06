@@ -146,171 +146,188 @@
         "href": "/work/",
         "projects": [
           {
-            "title": "Atmosfar 1",
-            "info": "Running shoe",
+            "caption": "Atmosfar _ 2026",
             "href": "/work/atmosfar/",
-            "image": "/assets/images/atmosfar-img5.webp",
-            "orientation": "vertical",
-            "alt": "Runner in Atmosfär 1 shoes crossing a sunlit walkway striped with shadows"
+            "image": "/assets/images/atmosfar-grid-fv8.webp",
+            "alt": "Runner in Atmosfar shoes crossing a walkway striped with sunlight and shadow",
+            "column": 1
           },
           {
-            "title": "Kype Pro",
-            "info": "Running shoe",
+            "caption": "Kype Pro _ 2025",
             "href": "/work/kype-pro/",
-            "image": "/assets/images/kype-pro-img11.webp",
-            "orientation": "horizontal",
-            "alt": "Orange Kype Pro shoe hanging by its laces in a dark locker"
+            "image": "/assets/images/kype-pro-grid-fv4.webp",
+            "alt": "The green sole and carbon plate of a Kype Pro lit from above",
+            "column": 1,
+            "ratio": "10 / 11"
           },
           {
-            "title": "Xplor",
-            "info": "Trail running shoe",
+            "caption": "Xplor Pro _ 2025",
             "href": "/work/xplor/",
-            "image": "/assets/images/xplor-img1.webp",
-            "orientation": "vertical",
-            "alt": "Runner pulling on a mud-spattered navy Xplor shoe on a misty forest trail"
+            "image": "/assets/images/xplor-pro-grid-fv1.webp",
+            "alt": "A runner on a hillside tying the laces of a pink Xplor Pro shoe",
+            "column": 1
           },
           {
-            "title": "Xplor",
-            "info": "Trail running shoe",
+            "caption": "Xplor Pro _ 2025",
             "href": "/work/xplor/",
-            "image": "/assets/images/xplor-img5.webp",
-            "orientation": "horizontal",
-            "alt": "Motion-blurred runners in dark and white Xplor shoes on a boardwalk"
+            "image": "/assets/images/xplor-pro-grid-fv2.webp",
+            "alt": "Close-up of the Vittoria tread on a black Xplor Pro sole",
+            "column": 1
           },
           {
-            "title": "Kype Pro",
-            "info": "Running shoe",
+            "caption": "Kype Pro _ 2025",
             "href": "/work/kype-pro/",
-            "image": "/assets/images/kype-pro-img3.webp",
-            "orientation": "horizontal",
-            "alt": "A neon green Kype Pro shoe floating against a dark grey backdrop"
+            "image": "/assets/images/kype-pro-grid-fv3.webp",
+            "alt": "Orange Kype Pro shoe hanging by its laces in a dark locker",
+            "column": 2
           },
           {
-            "title": "Xplor",
-            "info": "Trail running shoe",
+            "caption": "Xplor _ 2024",
             "href": "/work/xplor/",
-            "image": "/assets/images/xplor-2-img3.webp",
-            "orientation": "vertical",
-            "alt": "Runner in tan Xplor shoes and Craft socks standing on a dirt trail beside a puddle that reflects them",
-            "fill": true
+            "image": "/assets/images/xplor-grid-fv1.webp",
+            "alt": "A mud-spattered runner pulling on a navy Xplor shoe on a misty forest trail",
+            "column": 2
+          },
+          {
+            "caption": "Atmosfar _ 2026",
+            "href": "/work/atmosfar/",
+            "video": "/assets/video/atmosfar-video2.mp4",
+            "poster": "/assets/video/atmosfar-video2-poster.jpg",
+            "column": 2,
+            "ratio": "9 / 16"
+          },
+          {
+            "caption": "Kype Pro _ 2025",
+            "href": "/work/kype-pro/",
+            "image": "/assets/images/kype-pro-grid-fv5.webp",
+            "alt": "A pair of green Kype Pro shoes in an open shoebox held by a runner",
+            "column": 2
           }
-        ]
+        ],
+        "logo": "/assets/brand/craft-mark.svg",
+        "staggered": true
       },
       {
         "label": "Alma Mater",
         "href": "/work/alma-mater/",
         "projects": [
           {
-            "title": "Beta Lite",
-            "info": "Golf shoe",
+            "caption": "Beta Lite _ 2025",
             "href": "/work/beta-lite/",
-            "image": "/assets/images/beta-lite-flare-img1-grey.webp",
-            "orientation": "vertical",
+            "image": "/assets/images/beta-lite-flare-fv1.webp",
             "alt": "A black Beta Lite beside one turned over to show its coral Alma Mater sole"
           },
           {
-            "title": "Beta Longwing",
-            "info": "Golf shoe",
+            "caption": "Beta Longwing _ 2025",
             "href": "/work/beta-longwing/",
-            "image": "/assets/images/longwing-blue-img4.webp",
-            "orientation": "horizontal",
-            "alt": "Side view of a pale blue Beta Longwing on a light grey backdrop"
+            "image": "/assets/images/beta-longwing-blue-fv1.webp",
+            "alt": "Side view of a light blue Beta Longwing on grey"
           },
           {
-            "title": "Beta Derby",
-            "info": "Golf shoe",
+            "caption": "Beta Lite _ 2025",
+            "href": "/work/beta-lite/",
+            "image": "/assets/images/beta-lite-olive-fv1.webp",
+            "alt": "Close-up of a green Beta Lite with a yellow and aqua sole"
+          },
+          {
+            "caption": "Beta Lite _ 2025",
+            "href": "/work/beta-lite/",
+            "image": "/assets/images/beta-lite-lavender-fv1.webp",
+            "alt": "A pair of pink Beta Lite shoes seen from above on grey"
+          },
+          {
+            "caption": "Beta Lite _ 2025",
+            "href": "/work/beta-lite/",
+            "image": "/assets/images/beta-lite-navy-fv1.webp",
+            "alt": "Close-up of a navy and cream Beta Lite heel and its spiked sole"
+          },
+          {
+            "caption": "Beta Derby _ 2026",
             "href": "/work/beta-derby/",
-            "image": "/assets/images/derby-white-img8.webp",
-            "orientation": "vertical",
-            "alt": "A white Beta Derby tipped up to show the blue Alma Mater lettering on its sole"
+            "image": "/assets/images/beta-derby-white-fv1.webp",
+            "alt": "The heels of a pair of white Beta Derby shoes with navy Alma Mater marks"
           },
           {
-            "title": "Beta Lite",
-            "info": "Golf shoe",
+            "caption": "Beta Lite _ 2025",
             "href": "/work/beta-lite/",
-            "image": "/assets/images/beta-lite-olive-img2.jpg",
-            "orientation": "vertical",
-            "alt": "Close-up of a green Beta Lite upper above its yellow translucent sole"
+            "image": "/assets/images/beta-lite-aqua-fv1.webp",
+            "alt": "Close-up of an aqua Beta Lite"
           },
           {
-            "title": "Beta Lite",
-            "info": "Golf shoe",
-            "href": "/work/beta-lite/",
-            "image": "/assets/images/beta-lite-navy-img4.webp",
-            "orientation": "horizontal",
-            "alt": "Rear view of a pair of navy and cream Beta Lite shoes"
-          },
-          {
-            "title": "Beta Lite",
-            "info": "Golf shoe",
-            "href": "/work/beta-lite/",
-            "image": "/assets/images/beta-lite-lavendar-img2.webp",
-            "orientation": "vertical",
-            "alt": "Close-up of the pink knit toe of a Beta Lite with Alma Mater lettering"
-          },
-          {
-            "title": "Beta Longwing",
-            "info": "Golf shoe",
+            "caption": "Beta Longwing _ 2025",
             "href": "/work/beta-longwing/",
-            "image": "/assets/images/longwing-white-img10.jpg",
-            "orientation": "vertical",
-            "alt": "Close-up of a white leather Beta Longwing above its blue-ridged sole"
+            "image": "/assets/images/beta-longwing-white-fv1.webp",
+            "alt": "Close-up of the perforated cream toe of a Beta Longwing"
           },
           {
-            "title": "Beta Lite",
-            "info": "Golf shoe",
+            "caption": "Beta Derby _ 2026",
+            "href": "/work/beta-derby/",
+            "image": "/assets/images/beta-derby-white-fv2.webp",
+            "alt": "A white Beta Derby beside one turned over to show its navy Alma Mater sole"
+          },
+          {
+            "caption": "Beta Lite _ 2025",
             "href": "/work/beta-lite/",
-            "image": "/assets/images/beta-lite-navy-img11.webp",
-            "orientation": "vertical",
-            "alt": "Close-up of a navy Beta Lite heel over its translucent spiked sole"
+            "image": "/assets/images/beta-lite-flare-fv2.webp",
+            "alt": "A black Beta Lite tipped up to show the coral Alma Mater lettering on its sole"
           }
-        ]
+        ],
+        "logo": "/assets/brand/alma-mater-mark.webp"
       },
       {
         "label": "Spartan",
         "href": "/work/spartan/",
         "projects": [
           {
-            "title": "RD Pro",
-            "info": "Spartan race shoe",
+            "caption": "RD Pro _ 2019",
             "href": "/work/rd-pro/",
-            "image": "/assets/images/rd-pro-red-img2.webp",
-            "orientation": "horizontal",
-            "alt": "A pair of black and red RD Pro shoes side by side on a dark floor"
+            "image": "/assets/images/rd-pro-red-fv1.webp",
+            "alt": "Close-up of a red RD Pro with a raised Spartan helmet badge and lugged outsole"
           },
           {
-            "title": "RD Pro",
-            "info": "Spartan race shoe",
+            "caption": "RD Pro _ 2019",
             "href": "/work/rd-pro/",
-            "image": "/assets/images/rd-pro-red-img6.jpg",
-            "orientation": "vertical",
-            "alt": "Dramatic close-up of a black RD Pro, its red lugged outsole curving up toward the Spartan helmet logo"
+            "image": "/assets/images/rd-pro-yellow-fv1.webp",
+            "alt": "A pair of olive RD Pro shoes with yellow accents seen from above on grey"
           },
           {
-            "title": "Nordic Fuseknit",
-            "info": "Spartan race shoe",
+            "caption": "Nordic Fuseknit _ 2021",
             "href": "/work/nordic-fuseknit/",
-            "image": "/assets/images/fuseknit-img1.webp",
-            "orientation": "vertical",
-            "alt": "Side view of a black Nordic Fuseknit mid with a knit collar, Spartan logo and lugged outsole"
+            "image": "/assets/images/nordic-fuseknit-fv1.webp",
+            "alt": "Side view of a black Nordic Fuseknit mid with a knit collar and Spartan logo on grey"
           },
           {
-            "title": "RD Pro",
-            "info": "Spartan race shoe",
+            "caption": "RD Pro _ 2019",
             "href": "/work/rd-pro/",
-            "image": "/assets/images/rd-pro-camo-img2.jpg",
-            "orientation": "vertical",
+            "image": "/assets/images/rd-pro-black-fv1.webp",
+            "alt": "Close-up of a black RD Pro with pink laces and a pink sole"
+          },
+          {
+            "caption": "RD Pro _ 2019",
+            "href": "/work/rd-pro/",
+            "image": "/assets/images/rd-pro-camo-fv1.webp",
             "alt": "Close-up of a camouflage RD Pro upper with a raised Spartan helmet badge"
           },
           {
-            "title": "Nordic Fuseknit",
-            "info": "Spartan race shoe",
+            "caption": "Nordic Fuseknit _ 2021",
             "href": "/work/nordic-fuseknit/",
-            "image": "/assets/images/fuseknit-img4.webp",
-            "orientation": "horizontal",
-            "alt": "Hiker on a forest trail in black Nordic Fuseknit mid boots, the lugged sole of one boot raised toward the camera"
+            "image": "/assets/images/nordic-fuseknit-fv2.webp",
+            "alt": "The heels of a pair of black Nordic Fuseknit shoes with Spartan logos on grey"
+          },
+          {
+            "caption": "RD Pro _ 2019",
+            "href": "/work/rd-pro/",
+            "image": "/assets/images/rd-pro-pink-fv1.webp",
+            "alt": "Side view of a black RD Pro with a pink Spartan helmet logo on grey"
+          },
+          {
+            "caption": "RD Pro _ 2019",
+            "href": "/work/rd-pro/",
+            "image": "/assets/images/rd-pro-red-fv2.webp",
+            "alt": "Close-up of the red ribbed toe of an RD Pro"
           }
-        ]
+        ],
+        "logo": "/assets/brand/spartan-mark.webp"
       }
     ]
   },
