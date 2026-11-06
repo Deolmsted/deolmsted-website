@@ -1,8 +1,7 @@
 ---
 # One page per product in content/site.json → products, at /work/<slug>/.
-# Layout: full-screen hero, then a column of images, pairs and video with a description block.
-# V3 products (with brand + headline) get a brand badge on the hero and a centred logo,
-# headline and short description; the rest keep the V2 title and text until they move over.
+# Layout: full-screen hero with a brand badge, then a column of images, pairs and video,
+# with the brand logo, headline and short description where the "description" block sits.
 pagination:
   data: products
   size: 1
@@ -23,29 +22,16 @@ eleventyComputed:
     <div class="product-hero__media media">
       <img src="{{ product.hero.image }}" alt="{{ product.hero.alt }}" sizes="100vw" loading="eager" fetchpriority="high">
     </div>
-    {% if product.brand %}
     <h1 class="product-hero__badge"><img src="{{ product.brand.logo }}" alt="{{ product.brand.name }}" eleventy:ignore> {{ product.name }}</h1>
-    {% else %}
-    <div class="product-hero__content container">
-      <h1 class="product-hero__title">{{ product.title }}</h1>
-    </div>
-    {% endif %}
   </header>
 
   <div class="product__body">
     {% for block in product.blocks %}
-    {% if block.type == "description" and product.headline %}
+    {% if block.type == "description" %}
     <section class="product-intro" data-reveal>
       <img class="product-intro__logo product-intro__logo--{{ product.brand.name | slugify }}" src="{{ product.brand.logo }}" alt="{{ product.brand.name }}" eleventy:ignore>
       <h2 class="product-intro__headline">{{ product.headline }}</h2>
       {% for paragraph in product.description %}<p class="product-intro__text">{{ paragraph }}</p>{% endfor %}
-    </section>
-
-    {% elif block.type == "description" %}
-    <section class="product-description">
-      <div class="product-description__text">
-        {% for paragraph in product.description %}<p>{{ paragraph }}</p>{% endfor %}
-      </div>
     </section>
 
     {% elif block.type == "pair" %}

@@ -1,9 +1,7 @@
 /* ==========================================================================
    Product page (/work/<slug>/), sized from the V3 mock (p.5, 1080pt artboard ≈ 1440px):
      hero         full-screen still with a brand badge centred at the bottom
-                  (V2 products: title top-left until they move over)
      intro        brand logo, headline and short blue mono description, centred
-                  (V2 products: .product-description, one left-aligned column)
                   The logo width is per brand, since the marks have different shapes.
      blocks       a single centered column (--product-col) of images:
                     narrow  single image, natural shape (centered, or .--left/.--right)
@@ -26,24 +24,13 @@
   color: var(--color-on-media);
 }
 .product-hero__media { position: absolute; inset: 0; }
-/* Darkens the top so the header and title stay readable over light photos. */
+/* Darkens the top so the header stays readable over light photos. */
 .product-hero__media::after {
   content: "";
   position: absolute; inset: 0 0 auto;
   height: 50%;
   background-image: linear-gradient(to top, rgb(0 0 0 / 0), rgb(0 0 0 / .12) 55%, rgb(0 0 0 / .35));
   pointer-events: none;
-}
-.product-hero__content {
-  position: relative;
-  z-index: 1;
-  padding-top: calc(var(--header-height) + 3.6rem);
-}
-.product-hero__title {
-  max-width: 90rem;
-  font-size: 7.2rem;
-  line-height: 1.1;
-  letter-spacing: -.01em;
 }
 
 .product-hero__badge {
@@ -75,9 +62,6 @@
   margin-inline: auto;
 }
 
-.product-description { padding-block: 2rem; }
-.product-description__text { max-width: 50%; }
-.product-description__text p + p { margin-top: var(--lh-body); }
 
 .product-intro {
   display: flex;
@@ -88,6 +72,7 @@
 }
 .product-intro__logo { width: 23.4rem; height: auto; }
 .product-intro__logo--alma-mater { width: 27.4rem; }
+.product-intro__logo--spartan { width: 24.5rem; }
 .product-intro__headline {
   margin-top: 7.6rem;
   font-size: 2.8rem;
@@ -123,18 +108,14 @@
   .product { --product-gap: 3rem; --product-space: 6rem; }
   .product-intro__logo { width: 16rem; }
   .product-intro__logo--alma-mater { width: 18.7rem; }
+  .product-intro__logo--spartan { width: 16.7rem; }
   .product-intro__headline { margin-top: 5rem; font-size: 2.4rem; }
-  .product-hero__title { font-size: 5.2rem; }
-  .product-description__text { max-width: 66.666%; }
 }
 @media (max-width: 767px) {
-  .product-hero__content { padding-top: calc(var(--header-height) + 2rem); }
-  .product-hero__title { max-width: 80%; font-size: 3.6rem; }
-  .product-description { padding-block: 2rem; }
-  .product-description__text { max-width: none; }
   .product-media--narrow { width: min(100% - 2 * var(--gutter), 48rem); }
   .product-pair { grid-template-columns: 1fr; row-gap: var(--product-gap); }
   .product-intro__logo { width: 12rem; }
   .product-intro__logo--alma-mater { width: 14rem; }
+  .product-intro__logo--spartan { width: 12.6rem; }
   .product-intro__headline { margin-top: 4rem; font-size: 2rem; }
 }

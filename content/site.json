@@ -889,106 +889,127 @@
     {
       "slug": "rd-pro",
       "title": "Spartan – RD Pro",
+      "name": "RD Pro",
+      "brand": {
+        "name": "Spartan",
+        "logo": "/assets/brand/spartan-mark.webp"
+      },
       "hero": {
-        "image": "/assets/images/rd-pro-red-img1.jpg",
+        "image": "/assets/images/rd-pro-hero.webp",
         "alt": "A black RD Pro race shoe with red laces and a red Spartan helmet logo, lit from the side against black"
       },
+      "headline": "Spartans never stop training and racing.",
       "description": [
-        "Whether it’s in blistering heat, a howling blizzard, sand, mud or hurricanes, Spartans never stop training and racing.",
-        "At Spartan, we build the hardest races and obstacles, and run thousands of miles testing them. The RD Pro was forged to be the best mud run and OCR shoe, with indestructible features for racing fast and training hard, in weather from perfect to hurricane.",
-        "The 5mm drop RD Pro has an ARC-foam midsole that provides a fast and responsive, race-tuned ride. Hydrain evacuates water fast, while a one-piece upper made from KPU (found on safety shoes) and technical mesh provides insane-level durability, while staying flexible. The OBSTA-tech outsole rounds out a best grip shoe, including up and down while climbing."
+        "The RD Pro was forged to be the best mud run and OCR shoe, with indestructible features for racing fast and training hard. The 5mm drop ARC-foam™ midsole provides a fast and responsive, race-tuned ride. Hydrain™ evacuates water fast, while a one-piece upper provides high-level durability, while staying flexible."
       ],
       "blocks": [
         {
           "type": "image",
-          "size": "narrow",
-          "image": "/assets/images/rd-pro-red-img6.jpg",
-          "alt": "Dramatic close-up of a black RD Pro, its red lugged outsole curving up toward the Spartan helmet logo"
+          "size": "wide",
+          "image": "/assets/images/rd-pro-action1.webp",
+          "alt": "A runner mid-stride flicking up mud, the pink lugged sole of an RD Pro toward the camera"
         },
         {
           "type": "description"
         },
         {
-          "type": "image",
-          "size": "wide",
-          "image": "/assets/images/rd-pro-red-img2.webp",
-          "alt": "A pair of black and red RD Pro shoes side by side on a dark floor"
-        },
-        {
-          "type": "image",
-          "size": "narrow",
-          "align": "right",
-          "image": "/assets/images/rd-pro-pink-img3.webp",
-          "alt": "Runner mid-stride through a muddy course, the pink lugged sole of an RD Pro facing the camera"
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/rd-pro-red-fv1.webp",
+              "alt": "Close-up of a red RD Pro with a raised Spartan helmet badge and lugged outsole"
+            },
+            {
+              "image": "/assets/images/rd-pro-yellow-fv1.webp",
+              "alt": "A pair of olive RD Pro shoes with yellow accents seen from above on grey"
+            }
+          ]
         },
         {
           "type": "pair",
           "images": [
             {
-              "image": "/assets/images/rd-pro-black-img2.jpg",
-              "alt": "Close-up of a black RD Pro upper with a raised Spartan helmet badge, pink laces and ObstaTech lettering"
+              "image": "/assets/images/rd-pro-black-fv1.webp",
+              "alt": "Close-up of a black RD Pro with pink laces and a pink sole"
             },
             {
-              "image": "/assets/images/rd-pro-black-img4.jpg",
-              "alt": "Close-up of a black RD Pro side panel above a pink and orange lugged outsole"
+              "image": "/assets/images/rd-pro-pink-fv1.webp",
+              "alt": "Side view of a black RD Pro with a pink Spartan helmet logo on grey"
+            }
+          ]
+        },
+        {
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/rd-pro-camo-fv1.webp",
+              "alt": "Close-up of a camouflage RD Pro upper with a raised Spartan helmet badge"
+            },
+            {
+              "image": "/assets/images/rd-pro-red-fv2.webp",
+              "alt": "Close-up of the red ribbed toe of an RD Pro"
             }
           ]
         },
         {
           "type": "image",
-          "size": "narrow",
-          "align": "left",
-          "image": "/assets/images/rd-pro-gen-img2.jpg",
-          "alt": "A yellow and black RD Pro on wet earth with water spraying off it"
-        },
-        {
-          "type": "image",
           "size": "wide",
-          "image": "/assets/images/rd-pro-gen-img1.webp",
-          "alt": "Climbers' feet in RD Pro shoes with blue, green and red soles pressed against a rock wall"
+          "image": "/assets/images/rd-pro-action2.webp",
+          "alt": "A red RD Pro bursting through shattered white rock against black"
         }
       ]
     },
     {
       "slug": "nordic-fuseknit",
       "title": "Spartan – Nordic Fuseknit",
-      "hero": {
-        "image": "/assets/images/fuseknit-img4.webp",
-        "alt": "Hiker on a forest trail in black Nordic Fuseknit mid boots, the lugged sole of one boot raised toward the camera"
+      "name": "Nordic Fuseknit",
+      "brand": {
+        "name": "Spartan",
+        "logo": "/assets/brand/spartan-mark.webp"
       },
+      "hero": {
+        "image": "/assets/images/nordic-fuseknit-hero.webp",
+        "alt": "Low view of a runner in black Nordic Fuseknit shoes on a forest trail, one lugged sole toward the camera"
+      },
+      "headline": "Protection Without Compromise.",
       "description": [
-        "The Nordic Fuseknit Hydro Mid is an all terrain trail-running shoe from Spartan. The ultra-durable shoe provides protection while traversing rough off-road conditions without sacrificing comfort when on the road.",
-        "Built to withstand the punishing Nordic winds and snow, the Nordic Fuseknit Hydro Mid protects you from the toughest off-road terrain — without sacrificing comfort. Designed with durable materials and supreme cushioning, the Hydro Mid delivers a superior, comfortable ride with full-foot protection on any trail."
+        "The Nordic Fuseknit is an ultra-durable trail running shoe engineered to deliver exceptional protection and comfort across demanding off-road terrain. Built to withstand the punishing winds, snow, and rugged conditions of the Nordic wilderness, it provides reliable performance in even the harshest environments."
       ],
       "blocks": [
         {
           "type": "image",
-          "size": "narrow",
-          "image": "/assets/images/fuseknit-img1.webp",
-          "alt": "Side view of a black Nordic Fuseknit mid with a knit collar, Spartan logo and lugged outsole"
+          "size": "wide",
+          "image": "/assets/images/nordic-fuseknit-action2.webp",
+          "alt": "A black Nordic Fuseknit with toggle laces planted on rocky ground"
         },
         {
           "type": "description"
         },
         {
-          "type": "image",
-          "size": "narrow",
-          "align": "right",
-          "image": "/assets/images/fuseknit-img3.webp",
-          "alt": "Rear view of a pair of black Nordic Fuseknit mids with pull tabs and Spartan heel logos"
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/nordic-fuseknit-fv1.webp",
+              "alt": "Side view of a black Nordic Fuseknit mid with a knit collar and Spartan logo on grey"
+            },
+            {
+              "image": "/assets/images/nordic-fuseknit-fv2.webp",
+              "alt": "The heels of a pair of black Nordic Fuseknit shoes with Spartan logos on grey"
+            }
+          ]
         },
         {
-          "type": "image",
-          "size": "narrow",
-          "align": "left",
-          "image": "/assets/images/fuseknit-img2.webp",
-          "alt": "Inside view of a black Nordic Fuseknit mid with toggle laces"
-        },
-        {
-          "type": "image",
-          "size": "wide",
-          "image": "/assets/images/fuseknit-img5.webp",
-          "alt": "Close-up of a black Nordic Fuseknit mid on a rocky gravel trail"
+          "type": "pair",
+          "images": [
+            {
+              "image": "/assets/images/nordic-fuseknit-fv5.webp",
+              "alt": "Side view of a black Nordic Fuseknit from the inside on grey"
+            },
+            {
+              "image": "/assets/images/nordic-fuseknit-fv4.webp",
+              "alt": "A pair of black Nordic Fuseknit shoes seen from above on grey"
+            }
+          ]
         }
       ]
     }
