@@ -55,7 +55,7 @@
 @keyframes reveal-up { from { opacity: 0; transform: translate3d(0, 4rem, 0); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 767px) {
-  .work-grid { --tile-gap: 1.6rem; margin-top: 3rem; }
-  .work-grid--staggered { --tile-gap: 1.6rem; }
+  .work-grid { --tile-gap: 1.6rem; grid-template-columns: 1fr; margin-top: 3rem; }
+  .work-grid--staggered { --tile-gap: 1.6rem; grid-template-columns: 1fr; }
   .work-tile__caption { left: .6rem; bottom: .5rem; font-size: 1rem; }
 }

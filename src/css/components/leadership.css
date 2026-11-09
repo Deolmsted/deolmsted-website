@@ -1,7 +1,7 @@
 /* ==========================================================================
    Leadership index (/leadership/), after Walker Warner's People page:
    one centered row of fixed-width portrait cards (3:4), the name in bold with the
-   role in small blue Menlo underneath (mock p.12). Wraps to 4, 3 and 2 per row on smaller screens.
+   role in small blue Menlo underneath (mock p.12). Wraps to 4 and 3 per row on smaller screens, one per row on phones.
    Hovering a card draws a thin rule under the name from the left; it retracts
    to the right.
    ========================================================================== */
@@ -52,6 +52,5 @@
   .person__name { margin-top: 1.3rem; }
 }
 @media (max-width: 519px) {
-  .people { padding-inline: 1rem; }
-  .person { flex-basis: calc(50% - 1rem); }
+  .person { flex-basis: 100%; }
 }
