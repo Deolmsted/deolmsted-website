@@ -7,8 +7,18 @@
 
 /* Jost (free, SIL Open Font License): the Futura stand-in for visitors without Futura installed
    (Macs have it). If the client licenses Futura PT on Adobe Fonts, add its kit <link> or @import
-   here; "Futura PT" is already in --font-display. Menlo needs no web font (see --font-mono). */
+   here; "Futura PT" is already in --font-display. */
 @import url("https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap");
+
+/* DejaVu Sans Mono (free, Bitstream Vera license, see assets/fonts/DEJAVU-LICENSE.txt): the "techy" font
+   for every visitor, in place of Menlo (Mac-only). Menlo was drawn from it, so Macs look nearly the same. */
+@font-face {
+  font-family: "DejaVu Sans Mono";
+  src: url("../assets/fonts/dejavu-sans-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* Self-hosted / licensed fonts: put .woff2 files in assets/fonts/ and uncomment.
    Paths are relative to this file (css/). */

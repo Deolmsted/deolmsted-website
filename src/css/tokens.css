@@ -4,10 +4,10 @@
    ========================================================================== */
 :root {
   /* Fonts (loaded in fonts.css). V3: Futura for display/body, Menlo for the "techy" text.
-     Futura and Menlo are installed on Macs, so Mac visitors get the real faces; everyone else
-     gets Jost (web font, drawn after Futura) and DejaVu Sans Mono / Consolas (Menlo's base). */
+     Futura: Macs get the real face, everyone else Jost (web font, drawn after Futura).
+     Mono: DejaVu Sans Mono (self-hosted, Menlo's base) for everyone, per Nic (Nov 24). */
   --font-display: Futura, "Futura PT", Jost, "Century Gothic", sans-serif;
-  --font-mono: Menlo, "DejaVu Sans Mono", Consolas, monospace;
+  --font-mono: "DejaVu Sans Mono", Menlo, Consolas, monospace;
   --font-body: var(--font-display);
   --font-label: var(--font-mono); /* uppercase tracked labels */
   --font-label-weight: 400;
