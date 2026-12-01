@@ -20,13 +20,19 @@
 /* No photo yet: a plain dark neutral, so the white name still reads (same in both themes). */
 .profile-hero--empty, .profile-hero--empty .profile-hero__media { background-color: #4a4b45; }
 .profile-hero__media { position: fixed; inset: 0 0 auto; height: calc(var(--vh) * 100); }
-/* Darkens the lower-left corner, under the name, with no hard edge, plus a soft fade along
-   the bottom so the blue role reads on light photos (e.g. Bea's pavement). */
+/* Soft fade along the hero's bottom so the blue role reads on light photos (e.g. Bea's pavement).
+   On the hero, not the pinned photo, so it scrolls up with the name. */
+.profile-hero::before {
+  content: "";
+  position: absolute; inset: 0; z-index: 1;
+  background-image: linear-gradient(to top, rgb(0 0 0 / .45), rgb(0 0 0 / .15) 22%, rgb(0 0 0 / 0) 40%);
+  pointer-events: none;
+}
+/* Darkens the lower-left corner, under the name, with no hard edge. */
 .profile-hero__media::after {
   content: "";
   position: absolute; inset: 0;
-  background-image: linear-gradient(to top, rgb(0 0 0 / .45), rgb(0 0 0 / .15) 22%, rgb(0 0 0 / 0) 40%),
-    linear-gradient(to left bottom,
+  background-image: linear-gradient(to left bottom,
     rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0) 19%, rgb(0 0 0 / .004) 34%, rgb(0 0 0 / .01) 47%,
     rgb(0 0 0 / .027) 56.5%, rgb(0 0 0 / .047) 65%, rgb(0 0 0 / .08) 73%, rgb(0 0 0 / .12) 80.2%,
     rgb(0 0 0 / .173) 86.1%, rgb(0 0 0 / .235) 91%, rgb(0 0 0 / .333) 95.2%, rgb(0 0 0 / .455) 98.2%,
